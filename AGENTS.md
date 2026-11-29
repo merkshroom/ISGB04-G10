@@ -38,6 +38,7 @@ dygnsrapport och spara allt till fil.
 - Kommentera koden på svenska eller engelska, konsekvent.
 - Hittar du en tvetydighet i kravet: stanna och fråga, gissa inte.
 - Logga alla interaktioner i docs/ai-logg.md, med datum, relatelad backlog-post när relevant, din roll, uppdraget i sammandrag samt beslut som tagits.
+- Inkludera tidspunkt för varje loggpost i ai-loggen och lägg alltid nya rader längst ned i dokumentet.
 
 ## Får inte
 
