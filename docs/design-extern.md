@@ -1,17 +1,17 @@
 # Extern designspecifikation – Parkeringsavgifterna (K6)
 
 Projektgrupp G10, ISGB04 Programutveckling, Karlstads universitet, HT 2026
-Version 1.2, godkänd av PO 2026-11-27
+Version 1.2 (för granskning av PO), 2026-11-30
 
 **Ändringslogg**
 
 | Version | Datum | Ändring |
 |---|---|---|
-| 1.2 | 2026-11-27 | Ö2 är besvarad (beställarbeslut 4 och PO-beslut 2026-11-27) och flyttad till de besvarade frågorna. Avsnitt 1.4 heter nu "Öppna frågor till beställaren" och har den nya frågan Ö8 (sluttid 00:00). F22 har fått sin text och gäller även en kod med bara mellanslag. V3 och V11 anger att en zonkod med små bokstäver tolkas med stora och visas med versaler, och att F09 gäller även när koden bara skiljer sig i skiftläge. V11 ger F22, och F22 står bland formatfelen i felordningen. K10 visar en rättad starttid som skiljer sig från den gamla, och avsnitt 4 räknar K10 bland texterna med illustrerade värden. T16 använder fordonsbeskrivningen "Röd Volvo" från design.md avsnitt 6. |
+| 1.2 | 2026-11-30 | Ö2 är besvarad (beställarbeslut 4 och PO-beslut 2026-11-27). Avsnitt 1.4 heter nu "Öppna frågor till beställaren", och Ö2 är flyttad till de besvarade frågorna. V3 och V11 beskriver nu att stora och små bokstäver likställs i zonkoden och att koden visas med versaler. Även F09 likställer stora och små bokstäver. F22 har fått en text. K10 visar en rättad starttid. T16 använder fordonsbeskrivningen från design.md avsnitt 6. |
 | 1.1 | 2026-11-20 | PO-beslut för Ö1 och Ö3–Ö7 är införda, och markeringarna "förslag" är borttagna. Avsnitt 1.4 innehåller bara Ö2. Alla exempel bygger på direktivets räkneexempel (tillfälle 1–8), som nu finns i avsnitt 3. V18 har fått ett exempel på Ö7. F23 heter nu F22, så numreringen saknar lucka. |
 | 1.0 | 2026-11-20 | Första utkast. |
 
-Den enda öppna frågan, Ö8, finns i avsnitt 1.4. Ö2 är besvarad (beställarbeslut 4).
+Ö2 är besvarad. Se avsnitt 1.4.
 
 ---
 
@@ -80,15 +80,18 @@ Därför visas avgift och status alltid tydligt, och det finns inget fält där 
 
 ### 1.4 Öppna frågor till beställaren
 
-- **Ö8 Rapportdatum vid sluttid 00:00.** Väntar på beställarens svar. Vilket rapportdatum hör ett tillfälle till om det slutar exakt 00:00? Provisoriskt PO-beslut (design.docx avsnitt 7, 2026-11-17): tillfället hamnar i rapporten för sluttidens datum.
+Inga öppna frågor.
 
 **Besvarade frågor**
 
-- **Ö2 Zonkodens format.** Besvarad 2026-11-27 i beställarbeslut 4, med PO-beslut samma dag.
-  - Zonkoden består av bokstäver och siffror och har minst ett tecken. Å, Ä och Ö räknas som bokstäver.
-  - Mellanslag och andra tecken godtas inte, inte heller före eller efter koden. Ingen trimning görs. En ogiltig kod ger F22, också en kod med bara mellanslag. F20 gäller bara ett helt tomt fält.
-  - Stora och små bokstäver likställs: "a1" och "A1" är samma zon, och en ny zon "a1" nekas om "A1" finns (F09). Koden lagras och visas med versaler.
-  - Samma jämförelse gäller när en zonkod skrivs in vid start av ett tillfälle och när en fil öppnas.
+- **Ö2 Zonkodens format.** Besvarad i beställarbeslut 4 (2026-11-27) och PO-beslut 2026-11-27:
+  - Zonkoden består av minst ett tecken, och tecknen får bara vara bokstäver (även Å, Ä och Ö) och siffror.
+  - Mellanslag och andra tecken nekas, även före och efter koden.
+  - Stora och små bokstäver likställs, så "a1" och "A1" är samma zon.
+  - Koden lagras och visas med versaler.
+  - Samma jämförelse gäller när en zon läggs till, när ett tillfälle startas och när en fil öppnas.
+
+  Se V3, V11, F09 och F22.
 
 ---
 
@@ -196,15 +199,15 @@ Lägg till zon
 
 - **Nås från:** V2, knappen "Lägg till zon". Formuläret visas under zonlistan.
 - **Indata:**
-  - **Zonkod:** textfält. Logikdelen likställer stora och små bokstäver, så "a1" tolkas som "A1". Koden visas sedan alltid med versaler, både i kvitton, listor och förslagslistan.
+  - **Zonkod:** textfält. Stora och små bokstäver likställs, så "a1" tolkas som "A1". Koden visas med versaler i kvitton, listor och förslagslistan.
   - **Gatunamn:** textfält.
   - **Zontyp:** vallista med de zontyper som programmet känner till. Listan hämtas från logikdelen, så att framtida zontyper visas utan ändring i gränssnittet. Inget värde är förvalt, och listan visar "Välj zontyp" tills användaren har valt.
   - Knapparna **Lägg till** och **Avbryt**.
 - **Utdata:** kvitto K01. Den nya zonen syns i listan.
 - **Felmeddelanden:**
   - F20: tomt fält eller ingen vald zontyp.
-  - F09: zonkoden finns redan, även när den bara skiljer sig i skiftläge, till exempel "a1" när "A1" finns.
-  - F22: ogiltig zonkod, även en kod med bara mellanslag. F20 gäller bara ett helt tomt fält.
+  - F09: zonkoden finns redan, även när den bara skiljer sig i stora och små bokstäver (till exempel "a1" när "A1" finns).
+  - F22: ogiltig zonkod.
 
 ### V4 Ändra zon
 
@@ -297,7 +300,7 @@ Tillfällen                 [Starta tillfälle] [Visa tillfällen för ett fordo
 - **Nås från:** V10, knappen "Starta tillfälle".
 - **Indata:**
   - **Fordon:** registreringsnummer i ett textfält. Förslagslistan visar alla fordon som "AAA 111 – beskrivning".
-  - **Zon:** zonkod i ett textfält. Förslagslistan visar alla zoner som "A1 Torggatan (A)". Logikdelen likställer stora och små bokstäver, så "a1" tolkas som "A1". Koden visas sedan alltid med versaler, både i kvittot och i listan.
+  - **Zon:** zonkod i ett textfält. Förslagslistan visar alla zoner som "A1 Torggatan (A)". Stora och små bokstäver likställs, så "a1" tolkas som "A1". Koden visas med versaler i kvittot och listan.
   - **Startdatum:** ÅÅÅÅ-MM-DD.
   - **Starttid:** HH:MM.
   - Knapparna **Starta** och **Avbryt**.
@@ -305,7 +308,6 @@ Tillfällen                 [Starta tillfälle] [Visa tillfällen för ett fordo
 - **Felmeddelanden:**
   - F07: ogiltigt registreringsnummer.
   - F01: fordonet finns inte.
-  - F22: ogiltig zonkod, även en kod med bara mellanslag.
   - F03: zonkoden finns inte.
   - F06: fordonet har redan ett Pågående tillfälle.
   - F18, F19, F20.
@@ -471,11 +473,10 @@ Dygnsrapport 2026-11-24
 
 Exempelvärden inom klamrar, `{...}`, ersätts med verkliga värden när texten visas. Prefixet "Fel:" eller "Klart:" visas i meddelanderutan framför texten.
 
-Exempelvärdena följer räkneexemplet i avsnitt 3. Fyra texter beskriver lägen som inte finns i exemplet, och där är värdena bara illustrationer:
+Exempelvärdena följer räkneexemplet i avsnitt 3. Tre texter beskriver lägen som inte finns i exemplet, och där är värdena bara illustrationer:
 
 - **K03:** ingen zon i exemplet kan tas bort, eftersom alla zoner har tillfällen som är Pågående eller Avslutade.
 - **T17:** alla fordon i exemplet har tillfällen.
-- **K10:** ingen starttid rättas i exemplet. Den rättade starttiden 07:15 är påhittad.
 - **K11:** den tidigare avgiften finns inte i exemplet.
 
 ### 4.1 Rubriker, menyval och knappar
@@ -565,9 +566,9 @@ De tre felen som AK6.2 kräver är F01, F02 och F03.
 | F19 | Ogiltigt klockslag | Ogiltigt klockslag: "{9.15}". Ange klockslag som HH:MM, till exempel 09:15. |
 | F20 | Tomt obligatoriskt fält | {Gatunamn} måste fyllas i. |
 | F21 | Sparandet misslyckades | Filen kunde inte sparas: {orsak}. Inga data har ändrats. |
-| F22 | Ogiltig zonkod | Zonkoden "{A-1}" är ogiltig. Använd bara bokstäver och siffror, utan mellanslag eller andra tecken. |
+| F22 | Ogiltig zonkod | Zonkoden {A-1} är ogiltig. Använd bara bokstäver och siffror, utan mellanslag eller andra tecken. |
 
-Om ett fält kan ge flera fel visas bara det första, i den här ordningen: F20 (tomt), F18, F19, F07 eller F22 (format), F01 eller F03 (finns inte) och sist statusfelen.
+Om ett fält kan ge flera fel visas bara det första, i den här ordningen: F20 (tomt), F18, F19 eller F07 (format), F01 eller F03 (finns inte) och sist statusfelen.
 
 ---
 
