@@ -1,13 +1,13 @@
 # Extern designspecifikation – Parkeringsavgifterna (K6)
 
 Projektgrupp G10, ISGB04 Programutveckling, Karlstads universitet, HT 2026
-Version 1.2, godkänd av PO 2026-11-27
+Version 1.3 (för granskning av PO), 2026-12-01
 
 **Ändringslogg**
 
 | Version | Datum | Ändring |
 |---|---|---|
-| 1.3 | 2026-12-01 | F22 har inte längre citattecken kring zonkoden, och felet visar koden så som användaren skrev den. Sammanfattningen av Ö2 i avsnitt 1.4 nämner nu också när en zon läggs till och hänvisar till V3, V11, F09 och F22. I V20 har F08 fått två exempel på orsaker: en ogiltig zonkod och en dubblett av en zonkod som bara skiljer sig i stora och små bokstäver. |
+| 1.3 | 2026-12-01 | F22 har inte längre citattecken kring zonkoden, och felet visar koden så som användaren skrev den. Sammanfattningen av Ö2 i avsnitt 1.4 nämner nu också när en zon läggs till och hänvisar till V3, V11, F09 och F22. I V20 har F08 fått två exempel på orsaker, med de texter programmet ger: en ogiltig zonkod och en dubblett av en zonkod som bara skiljer sig i stora och små bokstäver. F08 behåller {orsak} som platshållare. |
 | 1.2 | 2026-11-27 | Ö2 är besvarad (beställarbeslut 4 och PO-beslut 2026-11-27) och flyttad till de besvarade frågorna. Avsnitt 1.4 heter nu "Öppna frågor till beställaren" och har den nya frågan Ö8 (sluttid 00:00). F22 har fått sin text och gäller även en kod med bara mellanslag. V3 och V11 anger att en zonkod med små bokstäver tolkas med stora och visas med versaler, och att F09 gäller även när koden bara skiljer sig i skiftläge. V11 ger F22, och F22 står bland formatfelen i felordningen. K10 visar en rättad starttid som skiljer sig från den gamla, och avsnitt 4 räknar K10 bland texterna med illustrerade värden. T16 använder fordonsbeskrivningen "Röd Volvo" från design.md avsnitt 6. |
 | 1.1 | 2026-11-20 | PO-beslut för Ö1 och Ö3–Ö7 är införda, och markeringarna "förslag" är borttagna. Avsnitt 1.4 innehåller bara Ö2. Alla exempel bygger på direktivets räkneexempel (tillfälle 1–8), som nu finns i avsnitt 3. V18 har fått ett exempel på Ö7. F23 heter nu F22, så numreringen saknar lucka. |
 | 1.0 | 2026-11-20 | Första utkast. |
@@ -456,9 +456,9 @@ Dygnsrapport 2026-11-24
 - **Utdata:**
   - Vid lyckad inläsning ersätts data i minnet med filens innehåll, och kvitto K13 visas.
   - Om användaren avbryter filvalet visas T20, och data är oförändrade.
-- **Felmeddelanden:** F08, vid en trasig fil. Meddelandet anger radnummer och orsak, och data i minnet är oförändrade. Två exempel på orsaker:
-  - en ogiltig zonkod, till exempel "A-1",
-  - en dubblett av en zonkod som bara skiljer sig i stora och små bokstäver, till exempel "a1" när "A1" redan finns i filen.
+- **Felmeddelanden:** F08, vid en trasig fil. Meddelandet anger radnummer och orsak, och data i minnet är oförändrade. Två exempel på orsaker, så som programmet ger dem:
+  - Ogiltig zonkod: "Ogiltig zonkod: a-1. Ange bokstäver eller siffror utan mellanslag."
+  - Dubblett av en zonkod som bara skiljer sig i stora och små bokstäver, till exempel a1 när A1 redan finns i filen: "Duplicerad zonkod: A1."
 
 ### V21 Avsluta
 
