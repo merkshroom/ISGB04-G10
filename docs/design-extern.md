@@ -575,8 +575,10 @@ De tre felen som AK6.2 kräver är F01, F02 och F03.
 | F19 | Ogiltigt klockslag | Ogiltigt klockslag: "{9.15}". Ange klockslag som HH:MM, till exempel 09:15. |
 | F20 | Tomt obligatoriskt fält | {Gatunamn} måste fyllas i. |
 | F21 | Sparandet misslyckades | Filen kunde inte sparas: {orsak}. Inga data har ändrats. |
-| F22 | Ogiltig zonkod. Koden visas så som användaren skrev den. | Zonkoden {A-1} är ogiltig. Använd bara bokstäver och siffror, utan mellanslag eller andra tecken. |
+| F22 | Ogiltig zonkod | Zonkoden {A-1} är ogiltig. Använd bara bokstäver och siffror, utan mellanslag eller andra tecken. |
 | F23 | Ogiltigt tecken i text | {Gatunamn} får inte innehålla semikolon. |
+
+Not: I F22 visas koden så som användaren skrev den.
 
 Om ett fält kan ge flera fel visas bara det första, i den här ordningen: F20 (tomt), F18, F19, F07, F22 eller F23 (format), F01 eller F03 (finns inte) och sist statusfelen.
 

@@ -12,7 +12,7 @@ Starta: npm run start Testa: npm test
 
 | Modul/paket | Innehåll | Får importera |
 | --- | --- | --- |
-| model/ | Entiteter, tillstånd, regler, varianter (K1–K3) och avgiften i K4 (Parkeringstillfällen.Beräkna_avgift) Alla regelbrott kastas som Regelfel med felkod (se avsnitt 4). | – |
+| model/ | Entiteter, tillstånd, regler, varianter (K1–K3) och avgiften i K4 (Parkeringstillfällen.Beräkna_avgift). Alla regelbrott kastas som Regelfel med felkod (se avsnitt 4). | – |
 | logic/ | Dygnsrapport i K4 (Parkeringssystem) | model |
 | storage/ | Filformat K5 | model |
 | ui/ | Gränssnitt K6 – ingen affärslogik (AK6.3) | model, logic, storage |
@@ -67,11 +67,11 @@ Vid regelbrott kastas Regelfel med kod (felets id i design-extern 4.5), varden (
 | Metod | Förvillkor | Eftervillkor | Vid regelbrott |
 | --- | --- | --- | --- |
 | Parkeringssystem.starta(regnr, zonkod, starttid) | Fordonet regnr finns. Zonkoden är giltig enligt Zon.valideraKod(). Zonen zonkod finns. Fordonet har inget tillfälle med status Pågående. Starttid är giltig enligt Tidpunkt.tolkaTidpunkt(). | Ett nytt Parkeringstillfälle skapas med ett unikt tillfällesnummer och referenser till fordonet och zonen. Status = Pågående, slut = null och avgift = null. Antalet tillfällen ökar med 1. Returnerar tillfället. | Kastar Regelfel (F20, F07, F18, F19, F22, F01, F03, F06). Systemet är oförändrat. |
-| Parkeringssystem.avsluta(nr, sluttid) | Tillfälle nr finns och har status Pågående. Sluttid är giltig enligt Tidpunkt.tolkaTidpunkt(). Sluttid ≥ starttid. | Tillfället avslutas genom Parkeringstillfalle.avsluta(). Slut = sluttid, avgift = beräknad avgift och status = Avslutat. Returnerar tillfället. | Kastar Regelfel (F18, F19, F02, F05, F16). Tillfället är oförändrat. |
+| Parkeringssystem.avsluta(nr, sluttid) | Tillfälle nr finns och har status Pågående. Sluttid är giltig enligt Tidpunkt.tolkaTidpunkt(). Sluttid ≥ starttid. | Tillfället avslutas genom Parkeringstillfalle.avsluta(). Slut = sluttid, avgift = beräknad avgift och status = Avslutat. Returnerar tillfället. | Kastar Regelfel (F20, F18, F19, F02, F05, F16). Tillfället är oförändrat. |
 | Parkeringssystem.registreraBetalning(nr) | Tillfälle nr finns och har status Avslutat. | Betalning registreras genom Parkeringstillfalle.registreraBetalning(). Status = Betalt. Övriga attribut är oförändrade. Returnerar tillfället. | Kastar Regelfel (F04, F17). Tillfället är oförändrat. |
 | Parkeringstillfälle.beraknaAvgift(sluttid) | Sluttid är ett giltigt Date-objekt. Sluttid ≥ tillfällets starttid. | Returnerar ett icke-negativt heltal i kronor: summan av zonens zontyps dygnsavgift() för varje kalenderdygn med parkeringstid inom intervallet. Tillfället är oförändrat. | Kastar Regelfel (F02) om sluttiden ligger före starttiden. Övriga regelbrott är programfel. Tillfället är oförändrat. |
 | Zontyp.dygnsavgift(minuter)<br> | Minuter är ett heltal, 1 ≤ minuter ≤ 1440. | Returnerar ett heltal i kronor enligt respektive subklass avgiftsregler. Timtaxezoner: min(⌈minuter/60⌉ × timtaxa, dygnstak). Boende: dygnstaxan. | Kastar ett undantag (programfel, visas med F00). Inget tillstånd ändras. |
-| Parkeringssystem.Dygnsrapportt(datum) | Datum är giltigt enligt Tidpunkt.valideraDatum(). | Returnerar ett objekt med tillfällen med status Avslutat eller Betalt vars sluttid ligger på angivet datum, sorterade på avgift fallande, starttid stigande och registreringsnummer stigande, samt summan av avgifterna. Om inga tillfällen finns returneras en tom lista och summan 0. Inga tillfällen ändras. | Kastar Regelfel (F18) vid ogiltigt datum. |
+| Parkeringssystem.Dygnsrapportt(datum) | Datum är giltigt enligt Tidpunkt.valideraDatum(). | Returnerar ett objekt med tillfällen med status Avslutat eller Betalt vars sluttid ligger på angivet datum, sorterade på avgift fallande, starttid stigande och registreringsnummer stigande, samt summan av avgifterna. Om inga tillfällen finns returneras en tom lista och summan 0. Inga tillfällen ändras. | Kastar Regelfel (F20, F18) vid tomt eller ogiltigt datum. |
 | Filhanterare.oppna(fil) | Filen är läsbar och uppfyller filformatets regler. Samtliga attribut, referenser och tillstånd är giltiga.<br> | Returnerar ett objekt med samlingar av Zon, Fordon och Parkeringstillfälle. Befintliga parkeringstillfällen återskapas genom Parkeringstillfalle.aterstall(). Sparade avgifter bibehålls. Systemets data i minnet ändras inte. | Kastar FilformatFel (F08) med radnummer och orsak. Data i minnet är oförändrad. |
 
 ## 5. Algoritm K4
