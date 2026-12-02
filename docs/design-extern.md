@@ -1,12 +1,13 @@
 # Extern designspecifikation – Parkeringsavgifterna (K6)
 
 Projektgrupp G10, ISGB04 Programutveckling, Karlstads universitet, HT 2026
-Version 1.3 (för granskning av PO), 2026-12-01
+Version 1.4 (för granskning av PO), 2026-12-02
 
 **Ändringslogg**
 
 | Version | Datum | Ändring |
 |---|---|---|
+| 1.4 | 2026-12-02 | Nytt fel F23 (ogiltigt tecken i text) i V3, V4, V7 och V8, i avsnitt 4.5 och bland formatfelen i felordningen. Nytt meddelande F00 i avsnitt 4.5, som visas vid ett programfel. |
 | 1.3 | 2026-12-01 | F22 har inte längre citattecken kring zonkoden, och felet visar koden så som användaren skrev den. Sammanfattningen av Ö2 i avsnitt 1.4 nämner nu också när en zon läggs till och hänvisar till V3, V11, F09 och F22. I V20 har F08 fått två exempel på orsaker, med de texter programmet ger: en ogiltig zonkod och en dubblett av en zonkod som bara skiljer sig i stora och små bokstäver. F08 behåller {orsak} som platshållare. |
 | 1.2 | 2026-11-27 | Ö2 är besvarad (beställarbeslut 4 och PO-beslut 2026-11-27) och flyttad till de besvarade frågorna. Avsnitt 1.4 heter nu "Öppna frågor till beställaren" och har den nya frågan Ö8 (sluttid 00:00). F22 har fått sin text och gäller även en kod med bara mellanslag. V3 och V11 anger att en zonkod med små bokstäver tolkas med stora och visas med versaler, och att F09 gäller även när koden bara skiljer sig i skiftläge. V11 ger F22, och F22 står bland formatfelen i felordningen. K10 visar en rättad starttid som skiljer sig från den gamla, och avsnitt 4 räknar K10 bland texterna med illustrerade värden. T16 använder fordonsbeskrivningen "Röd Volvo" från design.md avsnitt 6. |
 | 1.1 | 2026-11-20 | PO-beslut för Ö1 och Ö3–Ö7 är införda, och markeringarna "förslag" är borttagna. Avsnitt 1.4 innehåller bara Ö2. Alla exempel bygger på direktivets räkneexempel (tillfälle 1–8), som nu finns i avsnitt 3. V18 har fått ett exempel på Ö7. F23 heter nu F22, så numreringen saknar lucka. |
@@ -209,6 +210,7 @@ Lägg till zon
   - F20: tomt fält eller ingen vald zontyp.
   - F09: zonkoden finns redan, även när den bara skiljer sig i skiftläge, till exempel "a1" när "A1" finns.
   - F22: ogiltig zonkod, även en kod med bara mellanslag. F20 gäller bara ett helt tomt fält.
+  - F23: gatunamnet innehåller semikolon.
 
 ### V4 Ändra zon
 
@@ -218,7 +220,7 @@ Lägg till zon
   - **Gatunamn:** textfält, förifyllt med det nuvarande gatunamnet.
   - Knapparna **Ändra** och **Avbryt**.
 - **Utdata:** kvitto K02. Listan visar det nya gatunamnet.
-- **Felmeddelanden:** F20 (tomt gatunamn).
+- **Felmeddelanden:** F20 (tomt gatunamn), F23 (gatunamnet innehåller semikolon).
 
 ### V5 Ta bort zon
 
@@ -248,6 +250,7 @@ Lägg till zon
   - F07: ogiltigt registreringsnummer, till exempel "ABC 12D".
   - F10: fordonet finns redan.
   - F20: tomt fält.
+  - F23: beskrivningen innehåller semikolon.
 
 ### V8 Ändra fordon
 
@@ -257,7 +260,7 @@ Lägg till zon
   - **Beskrivning:** textfält, förifyllt med den nuvarande beskrivningen.
   - Knapparna **Ändra** och **Avbryt**.
 - **Utdata:** kvitto K05.
-- **Felmeddelanden:** F20.
+- **Felmeddelanden:** F20, F23 (beskrivningen innehåller semikolon).
 
 ### V9 Ta bort fordon
 
@@ -550,6 +553,7 @@ De tre felen som AK6.2 kräver är F01, F02 och F03.
 
 | Id | När | Text |
 |---|---|---|
+| F00 | Programfel, alltså ett undantag som inte är ett Regelfel | Ett oväntat fel inträffade: {meddelande}. Inga data har ändrats. |
 | F01 | Start eller visning för ett fordon som inte finns (AK6.2) | Fordonet {EEE 555} finns inte. Lägg till det under Fordon först. |
 | F02 | Sluttiden ligger före starttiden (AK6.2) | Sluttiden får inte ligga före starttiden ({2026-11-26 07:30}). |
 | F03 | Zonkoden finns inte (AK6.2) | Zonen {A9} finns inte. Välj en zon i listan eller lägg till den under Zoner. |
@@ -572,8 +576,9 @@ De tre felen som AK6.2 kräver är F01, F02 och F03.
 | F20 | Tomt obligatoriskt fält | {Gatunamn} måste fyllas i. |
 | F21 | Sparandet misslyckades | Filen kunde inte sparas: {orsak}. Inga data har ändrats. |
 | F22 | Ogiltig zonkod. Koden visas så som användaren skrev den. | Zonkoden {A-1} är ogiltig. Använd bara bokstäver och siffror, utan mellanslag eller andra tecken. |
+| F23 | Ogiltigt tecken i text | {Gatunamn} får inte innehålla semikolon. |
 
-Om ett fält kan ge flera fel visas bara det första, i den här ordningen: F20 (tomt), F18, F19, F07 eller F22 (format), F01 eller F03 (finns inte) och sist statusfelen.
+Om ett fält kan ge flera fel visas bara det första, i den här ordningen: F20 (tomt), F18, F19, F07, F22 eller F23 (format), F01 eller F03 (finns inte) och sist statusfelen.
 
 ---
 

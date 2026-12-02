@@ -12,7 +12,7 @@ Starta: npm run start Testa: npm test
 
 | Modul/paket | Innehåll | Får importera |
 | --- | --- | --- |
-| model/ | Entiteter, tillstånd, regler, varianter (K1–K3) och avgiften i K4 (Parkeringstillfällen.Beräkna_avgift) | – |
+| model/ | Entiteter, tillstånd, regler, varianter (K1–K3) och avgiften i K4 (Parkeringstillfällen.Beräkna_avgift) Alla regelbrott kastas som Regelfel med felkod (se avsnitt 4). | – |
 | logic/ | Dygnsrapport i K4 (Parkeringssystem) | model |
 | storage/ | Filformat K5 | model |
 | ui/ | Gränssnitt K6 – ingen affärslogik (AK6.3) | model, logic, storage |
@@ -55,20 +55,24 @@ Samma klasser i text. Kodagenten kan inte läsa en bild, så det är den här ta
 | ZontypB | timtaxa = 10 <br>tak = 240 | dygnsavgift(minuter) | Ärver Zontyp |
 | Boende | dygnstaxa = 30 | dygnsavgift(minuter) | Ärver Zontyp |
 | Pendlarzon | timtaxa = 5 <br>tak = 40 | dygnsavgift(minuter) | Ärver Zontyp. Visar utökningspunkten och implementeras först när beställaren begär det. |
+| Regelfel | kod: string (F01–F23)<br>varden: object | constructor(kod, varden, meddelande) | Ärver Error. Kastas av model/ och logic/. |
+| FilformatFel | kod = F08<br>varden = {rad, orsak} | – | Ärver Regelfel. |
 
 Utökningspunkt för en ny variant (AK3.3): Pendlarzon läggs till i model/ som en ny klass som ärver Zontyp och har en egen Dygnsavgift() (5 kr per påbörjad timme, tak 40 kr). En rad läggs till i Zontyps register: PENDLAR → Pendlarzon. Filhanterare och Meny hittar zontypen via registret. Zontyp A, ZontypB, Boende, Parkeringstillfällen, Parkeringssystem, Filhanterare och Meny behöver inte ändras.
 
 ## 4. Modulkontrakt (minst fem)
 
+Vid regelbrott kastas Regelfel med kod (felets id i design-extern 4.5), varden (värdena inom klamrar i felets text) och message (samma text som tidigare). ui/ slår upp texten för kod, fyller i varden och tolkar aldrig message. Ett undantag som inte är ett Regelfel är ett programfel. ui/ visar det med en allmän text (F00) och programmet fortsätter (AK6.2).
+
 | Metod | Förvillkor | Eftervillkor | Vid regelbrott |
 | --- | --- | --- | --- |
-| Parkeringssystem.starta(regnr, zonkod, starttid) | Fordonet regnr finns. Zonkoden är giltig enligt Zon.valideraKod(). Zonen zonkod finns. Fordonet har inget tillfälle med status Pågående. Starttid är giltig enligt Tidpunkt.tolkaTidpunkt(). | Ett nytt Parkeringstillfälle skapas med ett unikt tillfällesnummer och referenser till fordonet och zonen. Status = Pågående, slut = null och avgift = null. Antalet tillfällen ökar med 1. Returnerar tillfället. | Kastar ett undantag med felmeddelande. Systemet är oförändrat. |
-| Parkeringssystem.avsluta(nr, sluttid) | Tillfälle nr finns och har status Pågående. Sluttid är giltig enligt Tidpunkt.tolkaTidpunkt(). Sluttid ≥ starttid. | Tillfället avslutas genom Parkeringstillfalle.avsluta(). Slut = sluttid, avgift = beräknad avgift och status = Avslutat. Returnerar tillfället. | Kastar ett undantag med felmeddelande. Tillfället är oförändrat. |
-| Parkeringssystem.registreraBetalning(nr) | Tillfälle nr finns och har status Avslutat. | Betalning registreras genom Parkeringstillfalle.registreraBetalning(). Status = Betalt. Övriga attribut är oförändrade. Returnerar tillfället. | Kastar ett undantag med felmeddelande. Tillfället är oförändrat. |
-| Parkeringstillfälle.beraknaAvgift(sluttid) | Sluttid är ett giltigt Date-objekt. Sluttid ≥ tillfällets starttid. | Returnerar ett icke-negativt heltal i kronor: summan av zonens zontyps dygnsavgift() för varje kalenderdygn med parkeringstid inom intervallet. Tillfället är oförändrat. | Kastar ett undantag med felmeddelande. Tillfället är oförändrat. |
-| Zontyp.dygnsavgift(minuter)<br> | Minuter är ett heltal, 1 ≤ minuter ≤ 1440. | Returnerar ett heltal i kronor enligt respektive subklass avgiftsregler. Timtaxezoner: min(⌈minuter/60⌉ × timtaxa, dygnstak). Boende: dygnstaxan. | Kastar ett undantag med felmeddelande. Inget tillstånd ändras. |
-| Parkeringssystem.Dygnsrapportt(datum) | Datum är giltigt enligt Tidpunkt.valideraDatum(). | Returnerar ett objekt med tillfällen med status Avslutat eller Betalt vars sluttid ligger på angivet datum, sorterade på avgift fallande, starttid stigande och registreringsnummer stigande, samt summan av avgifterna. Om inga tillfällen finns returneras en tom lista och summan 0. Inga tillfällen ändras. | Kastar ett undantag med felmeddelande vid ogiltigt datum. |
-| Filhanterare.oppna(fil) | Filen är läsbar och uppfyller filformatets regler. Samtliga attribut, referenser och tillstånd är giltiga.<br> | Returnerar ett objekt med samlingar av Zon, Fordon och Parkeringstillfälle. Befintliga parkeringstillfällen återskapas genom Parkeringstillfalle.aterstall(). Sparade avgifter bibehålls. Systemets data i minnet ändras inte. | Kastar ett undantag med radnummer och orsak. Data i minnet är oförändrad. |
+| Parkeringssystem.starta(regnr, zonkod, starttid) | Fordonet regnr finns. Zonkoden är giltig enligt Zon.valideraKod(). Zonen zonkod finns. Fordonet har inget tillfälle med status Pågående. Starttid är giltig enligt Tidpunkt.tolkaTidpunkt(). | Ett nytt Parkeringstillfälle skapas med ett unikt tillfällesnummer och referenser till fordonet och zonen. Status = Pågående, slut = null och avgift = null. Antalet tillfällen ökar med 1. Returnerar tillfället. | Kastar Regelfel (F20, F07, F18, F19, F22, F01, F03, F06). Systemet är oförändrat. |
+| Parkeringssystem.avsluta(nr, sluttid) | Tillfälle nr finns och har status Pågående. Sluttid är giltig enligt Tidpunkt.tolkaTidpunkt(). Sluttid ≥ starttid. | Tillfället avslutas genom Parkeringstillfalle.avsluta(). Slut = sluttid, avgift = beräknad avgift och status = Avslutat. Returnerar tillfället. | Kastar Regelfel (F18, F19, F02, F05, F16). Tillfället är oförändrat. |
+| Parkeringssystem.registreraBetalning(nr) | Tillfälle nr finns och har status Avslutat. | Betalning registreras genom Parkeringstillfalle.registreraBetalning(). Status = Betalt. Övriga attribut är oförändrade. Returnerar tillfället. | Kastar Regelfel (F04, F17). Tillfället är oförändrat. |
+| Parkeringstillfälle.beraknaAvgift(sluttid) | Sluttid är ett giltigt Date-objekt. Sluttid ≥ tillfällets starttid. | Returnerar ett icke-negativt heltal i kronor: summan av zonens zontyps dygnsavgift() för varje kalenderdygn med parkeringstid inom intervallet. Tillfället är oförändrat. | Kastar Regelfel (F02) om sluttiden ligger före starttiden. Övriga regelbrott är programfel. Tillfället är oförändrat. |
+| Zontyp.dygnsavgift(minuter)<br> | Minuter är ett heltal, 1 ≤ minuter ≤ 1440. | Returnerar ett heltal i kronor enligt respektive subklass avgiftsregler. Timtaxezoner: min(⌈minuter/60⌉ × timtaxa, dygnstak). Boende: dygnstaxan. | Kastar ett undantag (programfel, visas med F00). Inget tillstånd ändras. |
+| Parkeringssystem.Dygnsrapportt(datum) | Datum är giltigt enligt Tidpunkt.valideraDatum(). | Returnerar ett objekt med tillfällen med status Avslutat eller Betalt vars sluttid ligger på angivet datum, sorterade på avgift fallande, starttid stigande och registreringsnummer stigande, samt summan av avgifterna. Om inga tillfällen finns returneras en tom lista och summan 0. Inga tillfällen ändras. | Kastar Regelfel (F18) vid ogiltigt datum. |
+| Filhanterare.oppna(fil) | Filen är läsbar och uppfyller filformatets regler. Samtliga attribut, referenser och tillstånd är giltiga.<br> | Returnerar ett objekt med samlingar av Zon, Fordon och Parkeringstillfälle. Befintliga parkeringstillfällen återskapas genom Parkeringstillfalle.aterstall(). Sparade avgifter bibehålls. Systemets data i minnet ändras inte. | Kastar FilformatFel (F08) med radnummer och orsak. Data i minnet är oförändrad. |
 
 ## 5. Algoritm K4
 
@@ -247,6 +251,7 @@ Version 2 (fylls i vid ÄB1): [nytt fält, standardvärde för version 1-filer]
 | 2026-11-17 | Avgiften sparas i filen istället för att räknas om vid inläsning | Gamla avgifter ska inte ändras om en regel ändras (ÄB1 b) | Avsnitt 6, storage |
 | 2026-11-17 | Ett tillfälle som slutar 00:00 hamnar i rapporten för sluttidens datum. Beslutet gäller tills beställaren har svarat. | Direktivet anger bara regeln för avgiften, inte för rapportdatumet | Avsnitt 5, beställarbeslut |
 | 2026-11-27 | Zonkoden består av bokstäverna A–Z, Å, Ä och Ö samt siffror, minst ett tecken. Mellanslag och andra tecken nekas, även före och efter koden. Koden görs om till versaler och lagras så. Zonkoder jämförs efter omvandlingen. En kod med bara mellanslag är ogiltig. Bara ett helt tomt värde räknas som tomt. | Beställarens svar på Ö2 (beställarbeslut 4). Å, Ä och Ö, mellanslag och lagring med versaler är PO-beslut 2026-11-27. | Zon.valideraKod, Parkeringssystem (laggTillZon, hamtaZon, starta, andraZon, taBortZon), Filhanterare.oppna (avsnitt 6), F22 i design-extern.md |
+| 2026-12-02 | Regelbrott kastas som Regelfel med felkod och värden, och ui/ tolkar aldrig meddelandet. F23 gäller semikolon i gatunamn och beskrivning. Ett undantag som inte är ett Regelfel är ett programfel och visas med F00. | Texterna i design-extern skiljer sig från kodens, strängtolkning i ui/ vore affärslogik (AK6.3), och nya fel från ÄB1 får en kod på samma sätt. | Avsnitt 2–4, model/, logic/, storage/FilformatFel, ui/, F23 och F00 i design-extern 4.5 |
 
 ### När designen är klar: textversion för kodagenten
 
