@@ -1,17 +1,31 @@
+import { Regelfel } from './Regelfel.js';
+
 export class Tidpunkt {
   static tolkaTidpunkt(text) {
-    const delar = typeof text === 'string' && text.length === 16
-      ? /^(\d{4}-\d{2}-\d{2}) (\d{2}):(\d{2})$/.exec(text)
-      : null;
-    if (!delar) {
+    if (typeof text !== 'string') {
       throw new Error(`Ogiltig tidpunkt: ${String(text)}. Ange ÅÅÅÅ-MM-DD HH:MM.`);
     }
-    Tidpunkt.valideraDatum(delar[1]);
-    const [ar, manad, dag] = delar[1].split('-').map(Number);
-    const timme = Number(delar[2]);
-    const minut = Number(delar[3]);
+    const avskiljare = text.indexOf(' ');
+    const datum = avskiljare === -1 ? text : text.slice(0, avskiljare);
+    const klockslag = avskiljare === -1 ? '' : text.slice(avskiljare + 1);
+    const formatGiltigt = text.length === 16 && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(text);
+    const formatfel = `Ogiltig tidpunkt: ${text}. Ange ÅÅÅÅ-MM-DD HH:MM.`;
+    try {
+      Tidpunkt.valideraDatum(datum);
+    } catch (fel) {
+      if (fel instanceof Regelfel && !formatGiltigt) {
+        throw new Regelfel(fel.kod, fel.varden, formatfel);
+      }
+      throw fel;
+    }
+    if (klockslag.length !== 5 || !/^\d{2}:\d{2}$/.test(klockslag)) {
+      throw new Regelfel(klockslag === '' ? 'F20' : 'F19',
+        klockslag === '' ? { falt: 'klockslag' } : { klockslag }, formatfel);
+    }
+    const [ar, manad, dag] = datum.split('-').map(Number);
+    const [timme, minut] = klockslag.split(':').map(Number);
     if (timme > 23 || minut > 59) {
-      throw new Error(`Ogiltigt klockslag i tidpunkten: ${text}.`);
+      throw new Regelfel('F19', { klockslag }, `Ogiltigt klockslag i tidpunkten: ${text}.`);
     }
     const tidpunkt = new Date(Date.UTC(ar, manad - 1, 1, timme, minut));
     tidpunkt.setUTCFullYear(ar, manad - 1, dag);
@@ -31,7 +45,8 @@ export class Tidpunkt {
   static valideraDatum(datum) {
     if (typeof datum !== 'string' || datum.length !== 10
       || !/^\d{4}-\d{2}-\d{2}$/.test(datum)) {
-      throw new Error(`Ogiltigt datum: ${String(datum)}. Ange ÅÅÅÅ-MM-DD.`);
+      throw new Regelfel(datum === '' ? 'F20' : 'F18', datum === '' ? { falt: 'datum' } : { datum },
+        `Ogiltigt datum: ${String(datum)}. Ange ÅÅÅÅ-MM-DD.`);
     }
     const [ar, manad, dag] = datum.split('-').map(Number);
     const tidpunkt = new Date(Date.UTC(ar, manad - 1, 1));
@@ -39,7 +54,7 @@ export class Tidpunkt {
     if (tidpunkt.getUTCFullYear() !== ar
       || tidpunkt.getUTCMonth() !== manad - 1
       || tidpunkt.getUTCDate() !== dag) {
-      throw new Error(`Ogiltigt datum: ${datum}. Datumet finns inte.`);
+      throw new Regelfel('F18', { datum }, `Ogiltigt datum: ${datum}. Datumet finns inte.`);
     }
   }
 
@@ -50,7 +65,8 @@ export class Tidpunkt {
       }
     }
     if (slut.getTime() < start.getTime()) {
-      throw new Error(`Sluttiden ${Tidpunkt.formateraTidpunkt(slut)} får inte ligga före starttiden ${Tidpunkt.formateraTidpunkt(start)}.`);
+      throw new Regelfel('F02', { starttid: Tidpunkt.formateraTidpunkt(start) },
+        `Sluttiden ${Tidpunkt.formateraTidpunkt(slut)} får inte ligga före starttiden ${Tidpunkt.formateraTidpunkt(start)}.`);
     }
   }
 }
