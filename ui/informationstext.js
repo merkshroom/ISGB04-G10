@@ -33,3 +33,11 @@ export function obetaldaAvgifterRubrik() {
 export function visaObetaldaAvgifterText() {
   return 'Visa obetalda avgifter';
 }
+
+export function exporteraCsvText() {
+  return 'Exportera CSV';
+}
+
+export function exporteraText() {
+  return 'Exportera';
+}

@@ -1,18 +1,34 @@
 import { useState } from 'react';
 import { Tidpunkt } from '../model/Tidpunkt.js';
 import { useInmatningsformular } from './useInmatningsformular.js';
-import { dygnsrapportText, tomRapportText } from './informationstext.js';
+import { dygnsrapportText, tomRapportText, exporteraCsvText } from './informationstext.js';
+import { rapportExporterad } from './kvittotext.js';
+import { exporteraRapport } from './exporteraRapport.js';
+import Exportformular from './Exportformular.jsx';
 
-export default function Dygnsrapportvy({ system, onFel, onRensa }) {
+export default function Dygnsrapportvy({ system, onFel, onRensa, onKvitto }) {
   const [rapport, setRapport] = useState(null);
+  const [visarExport, setVisarExport] = useState(false);
   const { formularRef, felFalt, hanteraSpara } = useInmatningsformular({
     onFel,
     onSpara({ datum }) {
       const resultat = system.dygnsrapport(datum);
       onRensa();
       setRapport({ datum, ...resultat });
+      setVisarExport(false);
     },
   });
+
+  function visaExport(visa) {
+    onRensa();
+    setVisarExport(visa);
+  }
+
+  function exportera({ filnamn }) {
+    exporteraRapport(rapport.datum, rapport, filnamn);
+    onKvitto(rapportExporterad(rapport.datum, filnamn));
+    setVisarExport(false);
+  }
   return (
     <>
       <form ref={formularRef} noValidate onSubmit={hanteraSpara}>
@@ -23,6 +39,9 @@ export default function Dygnsrapportvy({ system, onFel, onRensa }) {
         <button type="submit">Visa rapport</button>
       </form>
       {rapport && <Rapporttabell rapport={rapport} />}
+      {rapport && <button type="button" onClick={() => visaExport(true)}>{exporteraCsvText()}</button>}
+      {rapport && visarExport && <Exportformular datum={rapport.datum} onSpara={exportera}
+        onFel={onFel} onAvbryt={() => visaExport(false)} />}
     </>
   );
 }
