@@ -27,6 +27,10 @@ export function useProgramflode(system) {
   function visaKvitto(text, osparat = true) {
     setOsparadeAndringar(osparat);
     setRevision((revision) => revision + 1);
+    visaBesked(text);
+  }
+
+  function visaBesked(text) {
     setMeddelande({ typ: 'klart', text });
   }
 
@@ -94,7 +98,7 @@ export function useProgramflode(system) {
   return {
     vy, valjVy, osparadeAndringar, meddelande, filnamn, sparvy, avslutat,
     dialog, stangDialog, bekrafta, filval, spara, avbrytSpara,
-    vyProps: { system, onAndring: visaKvitto, onFel: visaFel,
+    vyProps: { system, onAndring: visaKvitto, onKvitto: visaBesked, onFel: visaFel,
       onRensa: rensaMeddelande, onBekrafta: visaDialog },
   };
 }

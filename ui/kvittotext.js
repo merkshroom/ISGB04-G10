@@ -51,3 +51,7 @@ export function sluttidAndrad(tillfalle, tidigareAvgift) {
 export function filSparad(filnamn) {
   return `Klart: Data har sparats till ${filnamn}.`;
 }
+
+export function rapportExporterad(datum, filnamn) {
+  return `Klart: Dygnsrapporten för ${datum} har exporterats till ${filnamn}.`;
+}
