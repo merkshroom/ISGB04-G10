@@ -39,3 +39,23 @@
   padding: 0.75rem;
   border: 1px solid #c5c5c5;
 }
+
+.meddelanderuta.klart {
+  color: #17622d;
+}
+
+.meddelanderuta.fel {
+  color: #a01818;
+}
+
+.app-skal table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.app-skal th,
+.app-skal td {
+  padding: 0.5rem;
+  border: 1px solid #c5c5c5;
+  text-align: left;
+}

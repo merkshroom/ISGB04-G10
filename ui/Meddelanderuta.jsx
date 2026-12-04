@@ -1,3 +1,3 @@
-export default function Meddelanderuta({ meddelande }) {
-  return <div className="meddelanderuta" role="status">{meddelande}</div>;
+export default function Meddelanderuta({ meddelande, typ = 'neutral' }) {
+  return <div className={`meddelanderuta ${typ}`} role="status">{meddelande}</div>;
 }
