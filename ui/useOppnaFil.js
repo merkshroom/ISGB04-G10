@@ -1,11 +1,8 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { Filhanterare } from '../storage/Filhanterare.js';
-import { feltext } from './feltext.js';
 
-export function useOppnaFil(system) {
+export function useOppnaFil(system, onOppnad, onFel) {
   const filvaljare = useRef(null);
-  const [meddelande, setMeddelande] = useState(null);
-  const [osparadeAndringar, setOsparadeAndringar] = useState(false);
 
   async function oppnaFil(event) {
     const falt = event.currentTarget;
@@ -14,13 +11,9 @@ export function useOppnaFil(system) {
     try {
       const data = await new Filhanterare().oppna(fil);
       system.ersattData(data);
-      setOsparadeAndringar(false);
-      setMeddelande({
-        typ: 'klart',
-        text: `Klart: Filen ${fil.name} har öppnats: ${system.zoner.length} zoner, ${system.fordon.length} fordon och ${system.tillfallen.length} tillfällen.`,
-      });
+      onOppnad(fil.name);
     } catch (fel) {
-      setMeddelande({ typ: 'fel', text: feltext(fel, fil.name) });
+      onFel(fel, fil.name);
     } finally {
       falt.value = '';
     }
@@ -30,5 +23,5 @@ export function useOppnaFil(system) {
     filvaljare.current.click();
   }
 
-  return { filvaljare, oppnaFil, oppnaFilvaljare, meddelande, setMeddelande, osparadeAndringar };
+  return { filvaljare, oppnaFil, oppnaFilvaljare };
 }

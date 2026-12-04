@@ -59,3 +59,30 @@
   border: 1px solid #c5c5c5;
   text-align: left;
 }
+
+.app-skal form {
+  margin-top: 1rem;
+}
+
+.app-skal label {
+  display: flex;
+  flex-direction: column;
+  max-width: 24rem;
+  margin-bottom: 0.75rem;
+}
+
+.app-skal input,
+.app-skal select {
+  padding: 0.5rem;
+  font: inherit;
+}
+
+.app-skal [aria-invalid="true"] {
+  border: 2px solid #a01818;
+  outline-color: #a01818;
+}
+
+.formular-knappar {
+  display: flex;
+  gap: 0.5rem;
+}
