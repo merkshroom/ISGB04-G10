@@ -3,7 +3,10 @@ import Tillfallesvy from './Tillfallesvy.jsx';
 import Tillfallesdetaljer from './Tillfallesdetaljer.jsx';
 import Startformular from './Startformular.jsx';
 import Avslutsformular from './Avslutsformular.jsx';
-import { tillfalleStartat, tillfalleAvslutat, betalningRegistrerad } from './kvittotext.js';
+import Tidsrattningsformular from './Tidsrattningsformular.jsx';
+import {
+  tillfalleStartat, tillfalleAvslutat, betalningRegistrerad, starttidRattad, sluttidAndrad,
+} from './kvittotext.js';
 import { betalningText } from './dialogtext.js';
 import { fordonstillfallenText } from './informationstext.js';
 
@@ -41,14 +44,34 @@ export default function Tillfallesomrade({ system, regnr, onAndring, onFel, onRe
     }, 'Registrera betalning');
   }
 
+  function rattaStarttid(indata) {
+    const tillfalle = system.andraStarttid(valtNr, `${indata.datum} ${indata.klockslag}`);
+    onAndring(starttidRattad(tillfalle));
+    setFormular(null);
+  }
+
+  function andraSluttid(indata) {
+    const tidigareAvgift = system.hamtaTillfalle(valtNr).avgift;
+    const tillfalle = system.andraSluttid(valtNr, `${indata.datum} ${indata.klockslag}`);
+    onAndring(sluttidAndrad(tillfalle, tidigareAvgift));
+    setFormular(null);
+  }
+
   if (valtNr !== null) {
     const tillfalle = system.hamtaTillfalle(valtNr);
     return (
       <>
         <Tillfallesdetaljer tillfalle={tillfalle} onAvsluta={() => visaFormular('avsluta')}
+          onRattaStarttid={() => visaFormular('rattaStarttid')}
+          onAndraSluttid={() => visaFormular('andraSluttid')}
           onBetala={() => betala(tillfalle)} onTillbaka={() => valjTillfalle(null)} />
         {formular === 'avsluta' && <Avslutsformular tillfalle={tillfalle}
           onSpara={avsluta} onFel={onFel} onAvbryt={() => visaFormular(null)} />}
+        {(formular === 'rattaStarttid' || formular === 'andraSluttid') &&
+          <Tidsrattningsformular key={formular} tillfalle={tillfalle}
+            typ={formular === 'rattaStarttid' ? 'start' : 'slut'}
+            onSpara={formular === 'rattaStarttid' ? rattaStarttid : andraSluttid}
+            onFel={onFel} onAvbryt={() => visaFormular(null)} />}
       </>
     );
   }

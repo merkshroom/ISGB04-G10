@@ -1,7 +1,9 @@
 import { Tidpunkt } from '../model/Tidpunkt.js';
 import { Status } from '../model/Status.js';
 
-export default function Tillfallesdetaljer({ tillfalle, onAvsluta, onBetala, onTillbaka }) {
+export default function Tillfallesdetaljer({
+  tillfalle, onAvsluta, onBetala, onTillbaka, onRattaStarttid, onAndraSluttid,
+}) {
   const statusar = [
     [Status.PAGAENDE, 'Pågående'], [Status.AVSLUTAT, 'Avslutat'], [Status.BETALT, 'Betalt'],
   ];
@@ -26,8 +28,8 @@ export default function Tillfallesdetaljer({ tillfalle, onAvsluta, onBetala, onT
       <div className="formular-knappar">
         <button type="button" onClick={onAvsluta}>Avsluta tillfälle</button>
         <button type="button" onClick={onBetala}>Registrera betalning</button>
-        <button type="button">Rätta starttid</button>
-        <button type="button">Ändra sluttid</button>
+        <button type="button" onClick={onRattaStarttid}>Rätta starttid</button>
+        <button type="button" onClick={onAndraSluttid}>Ändra sluttid</button>
         <button type="button" onClick={onTillbaka}>Tillbaka</button>
       </div>
     </section>

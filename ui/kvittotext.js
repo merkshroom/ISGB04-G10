@@ -1,3 +1,5 @@
+import { Tidpunkt } from '../model/Tidpunkt.js';
+
 export function zonTillagd(zon) {
   return `Klart: Zonen ${zon.kod} ${zon.gatunamn} (${zon.zontyp.kod}) har lagts till.`;
 }
@@ -36,4 +38,12 @@ export function tillfalleAvslutat(tillfalle) {
 
 export function betalningRegistrerad(tillfalle) {
   return `Klart: Betalning har registrerats för tillfälle ${tillfalle.nr}.`;
+}
+
+export function starttidRattad(tillfalle) {
+  return `Klart: Starttiden för tillfälle ${tillfalle.nr} har rättats till ${Tidpunkt.formateraTidpunkt(tillfalle.start)}.`;
+}
+
+export function sluttidAndrad(tillfalle, tidigareAvgift) {
+  return `Klart: Sluttiden för tillfälle ${tillfalle.nr} har ändrats. Ny avgift: ${tillfalle.avgift} kr (tidigare ${tidigareAvgift} kr).`;
 }
