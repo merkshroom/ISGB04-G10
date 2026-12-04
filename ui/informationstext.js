@@ -17,3 +17,19 @@ export function avslutatText() {
 export function oppnaAvbrotsText() {
   return 'Öppna avbröts. Data i programmet är oförändrade.';
 }
+
+export function tomTillfalleslistaText() {
+  return 'Inga tillfällen finns. Välj Starta tillfälle.';
+}
+
+export function tomObetaldaAvgifterText() {
+  return 'Inga obetalda avgifter.';
+}
+
+export function obetaldaAvgifterRubrik() {
+  return 'Obetalda avgifter';
+}
+
+export function visaObetaldaAvgifterText() {
+  return 'Visa obetalda avgifter';
+}
