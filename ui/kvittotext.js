@@ -47,3 +47,7 @@ export function starttidRattad(tillfalle) {
 export function sluttidAndrad(tillfalle, tidigareAvgift) {
   return `Klart: Sluttiden för tillfälle ${tillfalle.nr} har ändrats. Ny avgift: ${tillfalle.avgift} kr (tidigare ${tidigareAvgift} kr).`;
 }
+
+export function filSparad(filnamn) {
+  return `Klart: Data har sparats till ${filnamn}.`;
+}

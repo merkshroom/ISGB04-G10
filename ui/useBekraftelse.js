@@ -3,18 +3,18 @@ import { useState } from 'react';
 export function useBekraftelse(onFel, onRensa) {
   const [dialog, setDialog] = useState(null);
 
-  function visaDialog(text, atgard, knapptext = 'Ta bort') {
+  function visaDialog(text, atgard, knapptext = 'Ta bort', flerKnappar = []) {
     onRensa();
-    setDialog({ text, atgard, knapptext });
+    setDialog({ text, knappar: [{ text: knapptext, atgard }, ...flerKnappar] });
   }
 
   function stangDialog() {
     setDialog(null);
   }
 
-  function bekrafta() {
+  function bekrafta(atgard) {
     try {
-      dialog.atgard();
+      atgard();
     } catch (fel) {
       onFel(fel);
     } finally {

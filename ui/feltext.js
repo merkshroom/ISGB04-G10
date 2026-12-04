@@ -6,7 +6,7 @@ export function feltext(fel, filnamn, etiketter = {}) {
   if (!mall) return programfeltext(fel);
   const faltetiketter = {
     zonkod: 'Zonkod', gatunamn: 'Gatunamn', zontyp: 'Zontyp', regnr: 'Registreringsnummer',
-    beskrivning: 'Beskrivning', datum: 'Datum', klockslag: 'Klockslag',
+    beskrivning: 'Beskrivning', datum: 'Datum', klockslag: 'Klockslag', filnamn: 'Filnamn',
     ...etiketter,
   };
   const varden = { ...fel.varden, filnamn };

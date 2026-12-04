@@ -9,3 +9,11 @@ export function taBortFordonText(fordon) {
 export function betalningText(tillfalle) {
   return `Registrera betalning för tillfälle ${tillfalle.nr}, ${tillfalle.fordon.regnr} i zon ${tillfalle.zon.kod}, ${tillfalle.avgift ?? '–'} kr?`;
 }
+
+export function avslutaMedAndringarText() {
+  return 'Det finns osparade ändringar. Vill du spara innan du avslutar?';
+}
+
+export function avslutaText() {
+  return 'Vill du avsluta programmet?';
+}

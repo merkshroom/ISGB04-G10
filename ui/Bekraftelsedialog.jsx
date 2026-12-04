@@ -1,8 +1,7 @@
 import { useEffect, useId, useRef } from 'react';
 
-export default function Bekraftelsedialog({ text, knapptext, onBekrafta, onAvbryt }) {
+export default function Bekraftelsedialog({ text, knappar, onBekrafta, onAvbryt }) {
   const avbrytRef = useRef(null);
-  const taBortRef = useRef(null);
   const textId = useId();
 
   useEffect(() => {
@@ -17,8 +16,10 @@ export default function Bekraftelsedialog({ text, knapptext, onBekrafta, onAvbry
       onAvbryt();
     } else if (event.key === 'Tab') {
       event.preventDefault();
-      const nasta = document.activeElement === avbrytRef.current ? taBortRef : avbrytRef;
-      nasta.current.focus();
+      const dialogknappar = [...event.currentTarget.querySelectorAll('button')];
+      const index = dialogknappar.indexOf(document.activeElement);
+      const steg = event.shiftKey ? -1 : 1;
+      dialogknappar[(index + steg + dialogknappar.length) % dialogknappar.length].focus();
     }
   }
 
@@ -28,7 +29,11 @@ export default function Bekraftelsedialog({ text, knapptext, onBekrafta, onAvbry
         className="bekraftelsedialog" onKeyDown={hanteraTangent}>
         <p id={textId}>{text}</p>
         <div className="formular-knappar">
-          <button ref={taBortRef} type="button" onClick={onBekrafta}>{knapptext}</button>
+          {knappar.map((knapp) => (
+            <button key={knapp.text} type="button" onClick={() => onBekrafta(knapp.atgard)}>
+              {knapp.text}
+            </button>
+          ))}
           <button ref={avbrytRef} type="button" onClick={onAvbryt}>Avbryt</button>
         </div>
       </div>
