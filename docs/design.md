@@ -13,8 +13,8 @@ Starta: npm run start Testa: npm test
 | Modul/paket | Innehåll | Får importera |
 | --- | --- | --- |
 | model/ | Entiteter, tillstånd, regler, varianter (K1–K3) och avgiften i K4 (Parkeringstillfällen.Beräkna_avgift). Alla regelbrott kastas som Regelfel med felkod (se avsnitt 4). | – |
-| logic/ | Dygnsrapport i K4 (Parkeringssystem) | model |
-| storage/ | Filformat K5 | model |
+| logic/ | Dygnsrapport i K4 och obetalda avgifter i K8 (Parkeringssystem) | model |
+| storage/ | Filformat K5 och export av dygnsrapporten till CSV i K9 (Rapportexport) | model |
 | ui/ | Gränssnitt K6 – ingen affärslogik (AK6.3) | model, logic, storage |
 | tests/ | Tester | alla |
 
@@ -38,13 +38,16 @@ Returtyper som anges i diagrammet är `Date` för `Tidpunkt.tolkaTidpunkt(text)`
 
 Diagrammet anger dessutom returtypen `string` för `Filhanterare.spara(data)`, `Promise<Parkeringsdata>` för `Filhanterare.oppna(fil)` och `string[]` för `Zontyp.listaZontyper()`.
 
+Klassdiagrammets bild visar ännu inte Parkeringssystem.obetaldaAvgifter() (K8) eller klassen Rapportexport i storage/ med den publika metoden csv(datum, rapport) (K9). De ritas in vid nästa omritning. Tills dess gäller tabellen nedan, där App också använder Rapportexport.
+
 Samma klasser i text. Kodagenten kan inte läsa en bild, så det är den här tabellen den följer:
 
 | Klass | Attribut | Metoder | Relationer (multiplicitet, arv/gränssnitt) |
 | --- | --- | --- | --- |
-| App |  | React-komponent | Använder Parkeringsystem och Filhanterare |
+| App |  | React-komponent | Använder Parkeringsystem, Filhanterare och Rapportexport |
 | Filhanterare |  | spara(),<br>öppna() | Använder Fordon, Zon, Parkeringstillfälle, Zontyp och Tidpunkt |
-| Parkeringssystem | zoner: Zon[]<br>fordon: Fordon[]<br>tillfallen: Parkeringstillfalle[] | laggTillZon(kod, gatunamn, zontypkod) <br>laggTillFordon(regnr, beskrivning) <br>hamtaZon(kod) <br>hamtaFordon(regnr) <br>hamtaTillfalle(nr) <br>starta(regnr, zonkod, starttid) <br>avsluta(nr, sluttid) <br>registreraBetalning(nr) <br>dygnsrapport(datum) <br>ersattData(data) <br>genereraTillfallesnummer()<br>andraZon(kod, gatunamn)<br>andraFordon(regnr, beskrivning)<br>taBortZon(kod)<br>taBortFordon(regnr)<br>andraStarttid(nr, starttid)<br>andraSluttid(nr, sluttid)<br>listaTillfallen(regnr) | Har 0..* Zon, 0..* Fordon och 0..* Parkeringstillfälle. Använder Tidpunkt och Zontyp. |
+| Rapportexport |  | csv(datum, rapport) | Hjälpmodul i storage/ (K9). Tar emot resultatet från Parkeringssystem.dygnsrapport(datum). Använder Tidpunkt. |
+| Parkeringssystem | zoner: Zon[]<br>fordon: Fordon[]<br>tillfallen: Parkeringstillfalle[] | laggTillZon(kod, gatunamn, zontypkod) <br>laggTillFordon(regnr, beskrivning) <br>hamtaZon(kod) <br>hamtaFordon(regnr) <br>hamtaTillfalle(nr) <br>starta(regnr, zonkod, starttid) <br>avsluta(nr, sluttid) <br>registreraBetalning(nr) <br>dygnsrapport(datum) <br>ersattData(data) <br>genereraTillfallesnummer()<br>andraZon(kod, gatunamn)<br>andraFordon(regnr, beskrivning)<br>taBortZon(kod)<br>taBortFordon(regnr)<br>andraStarttid(nr, starttid)<br>andraSluttid(nr, sluttid)<br>listaTillfallen(regnr)<br>obetaldaAvgifter() | Har 0..* Zon, 0..* Fordon och 0..* Parkeringstillfälle. Använder Tidpunkt och Zontyp. |
 | Zon | kod: string <br>gatunamn: string <br>zontyp: Zontyp | constructor(kod, gatunamn, zontyp) <br>valideraKod(kod)  valideraGatunamn(gatunamn)<br>andraGatunamn(gatunamn) | Har 1 Zontyp och 0..* Parkeringstillfälle. |
 | Fordon | regnr: string <br><br> beskrivning: string | constructor(regnr, beskrivning) <br>valideraRegnr(regnr) <br>valideraBeskrivning(beskrivning)<br>andraBeskrivning(beskrivning) | Har 0..* Parkeringstillfälle, varav maximalt ett med status Pågående. |
 | Parkeringstillfälle | nr: number <br>fordon: Fordon <br>zon: Zon <br>start: Date <br>slut: Date eller null <br>avgift: number eller null <br>status: Status | constructor(nr, fordon, zon, start) <br>avsluta(sluttid) <br>registreraBetalning() <br>beraknaAvgift(sluttid) <br>aterstall(nr, fordon, zon, start, slut, status, avgift)<br>andraStarttid(starttid)<br>andraSluttid(sluttid) | Hör till exakt 1 Fordon och 1 Zon. Har 1 Status. Använder Tidpunkt. |
@@ -73,6 +76,8 @@ Vid regelbrott kastas Regelfel med kod (felets id i design-extern 4.5), varden (
 | Zontyp.dygnsavgift(minuter)<br> | Minuter är ett heltal, 1 ≤ minuter ≤ 1440. | Returnerar ett heltal i kronor enligt respektive subklass avgiftsregler. Timtaxezoner: min(⌈minuter/60⌉ × timtaxa, dygnstak). Boende: dygnstaxan. | Kastar ett undantag (programfel, visas med F00). Inget tillstånd ändras. |
 | Parkeringssystem.Dygnsrapportt(datum) | Datum är giltigt enligt Tidpunkt.valideraDatum(). | Returnerar ett objekt med tillfällen med status Avslutat eller Betalt vars sluttid ligger på angivet datum, sorterade på avgift fallande, starttid stigande och registreringsnummer stigande, samt summan av avgifterna. Om inga tillfällen finns returneras en tom lista och summan 0. Inga tillfällen ändras. | Kastar Regelfel (F20, F18) vid tomt eller ogiltigt datum. |
 | Filhanterare.oppna(fil) | Filen är läsbar och uppfyller filformatets regler. Samtliga attribut, referenser och tillstånd är giltiga.<br> | Returnerar ett objekt med samlingar av Zon, Fordon och Parkeringstillfälle. Befintliga parkeringstillfällen återskapas genom Parkeringstillfalle.aterstall(). Sparade avgifter bibehålls. Systemets data i minnet ändras inte. | Kastar FilformatFel (F08) med radnummer och orsak. Data i minnet är oförändrad. |
+| Parkeringssystem.obetaldaAvgifter() | Inga. | Returnerar en lista med { fordon, tillfallen, summa } för varje fordon som har minst ett tillfälle med status Avslutat. tillfallen är fordonets Avslutade tillfällen sorterade på Nr. summa är deras sammanlagda avgift. Listan sorteras på summa i fallande ordning och sedan på registreringsnummer i stigande ordning. Pågående och Betalda tillfällen räknas inte. Inga data ändras. | Inga regelbrott, eftersom metoden saknar förvillkor. Ett undantag är ett programfel (F00). |
+| Rapportexport.csv(datum, rapport) | datum är det datum som rapporten gäller. rapport är resultatet från Parkeringssystem.dygnsrapport(datum). | Returnerar CSV-texten. Texten börjar med BOM (U+FEFF) och kodas som UTF-8, raderna avslutas med CRLF, fälten skiljs åt med semikolon och inga citattecken används. Första raden är Plac;Fordon;Zon;Start;Slut;Avgift. Därefter kommer en rad per tillfälle i rapportens ordning, där Plac är radens löpnummer, Start och Slut skrivs som ÅÅÅÅ-MM-DD HH:MM och avgiften som heltal utan "kr". Sista raden är Summa;;;;;{summa}. En tom rapport ger bara rubrikraden och Summa;;;;;0. Inga data ändras, och inga avgiftsregler tolkas. | Inga regelbrott. Ett undantag är ett programfel (F00). |
 
 ## 5. Algoritm K4
 
@@ -253,6 +258,10 @@ Version 2 (fylls i vid ÄB1): [nytt fält, standardvärde för version 1-filer]
 | 2026-11-27 | Zonkoden består av bokstäverna A–Z, Å, Ä och Ö samt siffror, minst ett tecken. Mellanslag och andra tecken nekas, även före och efter koden. Koden görs om till versaler och lagras så. Zonkoder jämförs efter omvandlingen. En kod med bara mellanslag är ogiltig. Bara ett helt tomt värde räknas som tomt. | Beställarens svar på Ö2 (beställarbeslut 4). Å, Ä och Ö, mellanslag och lagring med versaler är PO-beslut 2026-11-27. | Zon.valideraKod, Parkeringssystem (laggTillZon, hamtaZon, starta, andraZon, taBortZon), Filhanterare.oppna (avsnitt 6), F22 i design-extern.md |
 | 2026-12-02 | Regelbrott kastas som Regelfel med felkod och värden, och ui/ tolkar aldrig meddelandet. F23 gäller semikolon i gatunamn och beskrivning. Ett undantag som inte är ett Regelfel är ett programfel och visas med F00. | Texterna i design-extern skiljer sig från kodens, strängtolkning i ui/ vore affärslogik (AK6.3), och nya fel från ÄB1 får en kod på samma sätt. | Avsnitt 2–4, model/, logic/, storage/FilformatFel, ui/, F23 och F00 i design-extern 4.5 |
 | 2026-12-03 | Gatunamn och beskrivning med bara mellanslag räknas som tomma och ger F20. En zonkod med bara mellanslag ger fortfarande F22. | Koden nekar redan sådana värden, men felkoden var inte bestämd. | model/Zon, model/Fordon, F20 i design-extern 4.5 |
+| 2026-12-04 | Zonlistan sorteras i svensk alfabetisk ordning. | Zonkoder får innehålla Å, Ä och Ö, och vakten förväntar sig svensk ordning. | design-extern V2 |
+| 2026-12-04 | K8 nås via knappen Visa obetalda avgifter i V10, som öppnar den nya vyn V22. K9 nås via knappen Exportera CSV i V18. Menyraden och T03 är oförändrade. | Funktionerna hör till befintliga vyer: obetalda avgifter till tillfällena och exporten till dygnsrapporten. En oförändrad menyrad behåller samma mönster i alla vyer. | design-extern V10, V18, V22 och avsnitt 4, Parkeringssystem.obetaldaAvgifter, ui/ |
+| 2026-12-04 | CSV-formatet: semikolon som avgränsare, rubrikraden Plac;Fordon;Zon;Start;Slut;Avgift, Start och Slut alltid som ÅÅÅÅ-MM-DD HH:MM, avgiften som heltal utan "kr" och sista raden Summa;;;;;{summa}. En tom rapport har bara rubrikraden och Summa;;;;;0. Filen är UTF-8 med BOM, har CRLF som radslut och inga citattecken. | Semikolon och BOM gör att filen öppnas rätt i Excel med svenska inställningar. Fullständiga tidpunkter och avgifter utan "kr" gör värdena lätta att läsa in och summera. | storage/Rapportexport, design-extern V18 |
+| 2026-12-04 | Zontypen visas med sin kod (BOENDE). | Koden kommer från logikdelen och sparas i filen, och framtida zontyper visas utan ändring i ui/ (AK3.3). | design-extern V2, V3 och K01 |
 
 ### När designen är klar: textversion för kodagenten
 
