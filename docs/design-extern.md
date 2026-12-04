@@ -1,13 +1,13 @@
 # Extern designspecifikation – Parkeringsavgifterna (K6)
 
 Projektgrupp G10, ISGB04 Programutveckling, Karlstads universitet, HT 2026
-Version 1.4, godkänd av PO 2026-12-03
+Version 1.5 (för granskning av PO), 2026-12-04
 
 **Ändringslogg**
 
 | Version | Datum | Ändring |
 |---|---|---|
-| 1.5 | 2026-12-04 | V2: zonlistan sorteras på zonkod i svensk alfabetisk ordning, med Å, Ä och Ö sist (PO-beslut 2026-12-04). Zontypen visas med sin kod, BOENDE i stället för Boende, i avsnitt 3 (Exempeldata och V2) och i 5.3 (PO-beslut 2026-12-04). K8: V10 har fått knappen Visa obetalda avgifter, som öppnar den nya vyn V22 Obetalda avgifter. K9: V18 har fått knappen Exportera CSV med fältet Filnamn och knapparna Exportera och Avbryt. Navigeringsöversikten i avsnitt 2 visar V22. Avsnitt 4 har nya texter i T04, T05 och T08 och de nya id:na T22 och K14 (PO-beslut 2026-12-04). |
+| 1.5 | 2026-12-04 | V2: zonlistan sorteras på zonkod i svensk alfabetisk ordning, med Å, Ä och Ö sist (PO-beslut 2026-12-04). Zontypen visas med sin kod, BOENDE i stället för Boende, i avsnitt 3 (Exempeldata och V2) och i 5.3, och V3 anger att alternativen i Zontyp visas med zontypens kod (PO-beslut 2026-12-04). K8: V10 har fått knappen Visa obetalda avgifter, som öppnar den nya vyn V22 Obetalda avgifter. K9: V18 har fått knappen Exportera CSV med fältet Filnamn och knapparna Exportera och Avbryt. Navigeringsöversikten i avsnitt 2 visar V22. Avsnitt 4 har nya texter i T04, T05 och T08 och de nya id:na T22 och K14 (PO-beslut 2026-12-04). |
 | 1.4 | 2026-12-02 | Nytt fel F23 (ogiltigt tecken i text) i V3, V4, V7 och V8, i avsnitt 4.5 och bland formatfelen i felordningen. Nytt meddelande F00 i avsnitt 4.5, som visas vid ett programfel. Noter om F20 och F22 har tillkommit i avsnitt 4.5. |
 | 1.3 | 2026-12-01 | F22 har inte längre citattecken kring zonkoden, och felet visar koden så som användaren skrev den. Sammanfattningen av Ö2 i avsnitt 1.4 nämner nu också när en zon läggs till och hänvisar till V3, V11, F09 och F22. I V20 har F08 fått två exempel på orsaker, med de texter programmet ger: en ogiltig zonkod och en dubblett av en zonkod som bara skiljer sig i stora och små bokstäver. F08 behåller {orsak} som platshållare. |
 | 1.2 | 2026-11-27 | Ö2 är besvarad (beställarbeslut 4 och PO-beslut 2026-11-27) och flyttad till de besvarade frågorna. Avsnitt 1.4 heter nu "Öppna frågor till beställaren" och har den nya frågan Ö8 (sluttid 00:00). F22 har fått sin text och gäller även en kod med bara mellanslag. V3 och V11 anger att en zonkod med små bokstäver tolkas med stora och visas med versaler, och att F09 gäller även när koden bara skiljer sig i skiftläge. V11 ger F22, och F22 står bland formatfelen i felordningen. K10 visar en rättad starttid som skiljer sig från den gamla, och avsnitt 4 räknar K10 bland texterna med illustrerade värden. T16 använder fordonsbeskrivningen "Röd Volvo" från design.md avsnitt 6. |
@@ -205,7 +205,7 @@ Lägg till zon
 - **Indata:**
   - **Zonkod:** textfält. Logikdelen likställer stora och små bokstäver, så "a1" tolkas som "A1". Koden visas sedan alltid med versaler, både i kvitton, listor och förslagslistan.
   - **Gatunamn:** textfält.
-  - **Zontyp:** vallista med de zontyper som programmet känner till. Listan hämtas från logikdelen, så att framtida zontyper visas utan ändring i gränssnittet. Inget värde är förvalt, och listan visar "Välj zontyp" tills användaren har valt.
+  - **Zontyp:** vallista med de zontyper som programmet känner till. Listan hämtas från logikdelen, så att framtida zontyper visas utan ändring i gränssnittet. Inget värde är förvalt, och listan visar "Välj zontyp" tills användaren har valt. Alternativen visas med zontypens kod, till exempel A, B och BOENDE, i den ordning logikdelen returnerar dem.
   - Knapparna **Lägg till** och **Avbryt**.
 - **Utdata:** kvitto K01. Den nya zonen syns i listan.
 - **Felmeddelanden:**

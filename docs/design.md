@@ -261,6 +261,7 @@ Version 2 (fylls i vid ÄB1): [nytt fält, standardvärde för version 1-filer]
 | 2026-12-04 | Zonlistan sorteras i svensk alfabetisk ordning. | Zonkoder får innehålla Å, Ä och Ö, och vakten förväntar sig svensk ordning. | design-extern V2 |
 | 2026-12-04 | K8 nås via knappen Visa obetalda avgifter i V10, som öppnar den nya vyn V22. K9 nås via knappen Exportera CSV i V18. Menyraden och T03 är oförändrade. | Funktionerna hör till befintliga vyer: obetalda avgifter till tillfällena och exporten till dygnsrapporten. En oförändrad menyrad behåller samma mönster i alla vyer. | design-extern V10, V18, V22 och avsnitt 4, Parkeringssystem.obetaldaAvgifter, ui/ |
 | 2026-12-04 | CSV-formatet: semikolon som avgränsare, rubrikraden Plac;Fordon;Zon;Start;Slut;Avgift, Start och Slut alltid som ÅÅÅÅ-MM-DD HH:MM, avgiften som heltal utan "kr" och sista raden Summa;;;;;{summa}. En tom rapport har bara rubrikraden och Summa;;;;;0. Filen är UTF-8 med BOM, har CRLF som radslut och inga citattecken. | Semikolon och BOM gör att filen öppnas rätt i Excel med svenska inställningar. Fullständiga tidpunkter och avgifter utan "kr" gör värdena lätta att läsa in och summera. | storage/Rapportexport, design-extern V18 |
+| 2026-12-04 | Zontypen visas med sin kod (BOENDE). | Koden kommer från logikdelen och sparas i filen, och framtida zontyper visas utan ändring i ui/ (AK3.3). | design-extern V2, V3 och K01 |
 
 ### När designen är klar: textversion för kodagenten
 
