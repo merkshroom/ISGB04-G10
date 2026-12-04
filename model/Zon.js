@@ -1,4 +1,5 @@
 import { Zontyp } from './zontyper.js';
+import { Regelfel } from './Regelfel.js';
 
 export class Zon {
   #kod;
@@ -31,7 +32,8 @@ export class Zon {
   static valideraKod(kod) {
     const normaliseradKod = typeof kod === 'string' ? kod.toUpperCase() : '';
     if (/^[A-ZÅÄÖ0-9]+$/.exec(normaliseradKod)?.[0] !== normaliseradKod) {
-      throw new Error(`Ogiltig zonkod: ${String(kod)}. Ange bokstäver eller siffror utan mellanslag.`);
+      throw new Regelfel(kod === '' ? 'F20' : 'F22', kod === '' ? { falt: 'zonkod' } : { zonkod: kod },
+        `Ogiltig zonkod: ${String(kod)}. Ange bokstäver eller siffror utan mellanslag.`);
     }
     return normaliseradKod;
   }
@@ -39,7 +41,12 @@ export class Zon {
   static valideraGatunamn(gatunamn) {
     if (typeof gatunamn !== 'string' || gatunamn.trim() === ''
       || /[;\r\n]/.test(gatunamn)) {
-      throw new Error(`Ogiltigt gatunamn: ${String(gatunamn)}. Ange text utan semikolon eller radbrytning.`);
+      const meddelande = `Ogiltigt gatunamn: ${String(gatunamn)}. Ange text utan semikolon eller radbrytning.`;
+      if (typeof gatunamn === 'string') {
+        if (gatunamn.trim() === '') throw new Regelfel('F20', { falt: 'gatunamn' }, meddelande);
+        if (gatunamn.includes(';')) throw new Regelfel('F23', { falt: 'gatunamn' }, meddelande);
+      }
+      throw new Error(meddelande);
     }
   }
 

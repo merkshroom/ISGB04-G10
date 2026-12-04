@@ -2,6 +2,7 @@ import { Status } from './Status.js';
 import { Tidpunkt } from './Tidpunkt.js';
 import { Fordon } from './Fordon.js';
 import { Zon } from './Zon.js';
+import { Regelfel } from './Regelfel.js';
 
 export class Parkeringstillfalle {
   #nr;
@@ -97,8 +98,10 @@ export class Parkeringstillfalle {
   }
 
   avsluta(sluttid) {
+    Tidpunkt.valideraTidsintervall(this.#start, sluttid);
     if (this.#status !== Status.PAGAENDE) {
-      throw new Error(`Tillfälle ${this.#nr} har status ${this.#status} och kan inte avslutas.`);
+      throw new Regelfel(this.#status === Status.BETALT ? 'F05' : 'F16', { nr: this.#nr },
+        `Tillfälle ${this.#nr} har status ${this.#status} och kan inte avslutas.`);
     }
     const avgift = this.beraknaAvgift(sluttid);
     const slut = new Date(sluttid.getTime());
@@ -109,22 +112,26 @@ export class Parkeringstillfalle {
 
   registreraBetalning() {
     if (this.#status !== Status.AVSLUTAT) {
-      throw new Error(`Tillfälle ${this.#nr} har status ${this.#status} och kan inte betalas.`);
+      throw new Regelfel(this.#status === Status.PAGAENDE ? 'F04' : 'F17', { nr: this.#nr },
+        `Tillfälle ${this.#nr} har status ${this.#status} och kan inte betalas.`);
     }
     this.#status = Status.BETALT;
   }
 
   andraStarttid(starttid) {
-    if (this.#status !== Status.PAGAENDE) {
-      throw new Error(`Starttiden kan inte ändras för tillfälle ${this.#nr} med status ${this.#status}.`);
-    }
     Tidpunkt.valideraTidsintervall(starttid, starttid);
+    if (this.#status !== Status.PAGAENDE) {
+      throw new Regelfel(this.#status === Status.BETALT ? 'F13' : 'F14', { nr: this.#nr },
+        `Starttiden kan inte ändras för tillfälle ${this.#nr} med status ${this.#status}.`);
+    }
     this.#start = new Date(starttid.getTime());
   }
 
   andraSluttid(sluttid) {
+    Tidpunkt.valideraTidsintervall(this.#start, sluttid);
     if (this.#status !== Status.AVSLUTAT) {
-      throw new Error(`Sluttiden kan inte ändras för tillfälle ${this.#nr} med status ${this.#status}.`);
+      throw new Regelfel(this.#status === Status.BETALT ? 'F13' : 'F15', { nr: this.#nr },
+        `Sluttiden kan inte ändras för tillfälle ${this.#nr} med status ${this.#status}.`);
     }
     const avgift = this.beraknaAvgift(sluttid);
     const slut = new Date(sluttid.getTime());

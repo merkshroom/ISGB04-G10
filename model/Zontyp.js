@@ -1,3 +1,5 @@
+import { Regelfel } from './Regelfel.js';
+
 export class Zontyp {
   static register = new Map();
 
@@ -10,6 +12,9 @@ export class Zontyp {
   static skapa(zontypkod) {
     const Zontypklass = Zontyp.register.get(zontypkod);
     if (!Zontypklass) {
+      if (zontypkod === '') {
+        throw new Regelfel('F20', { falt: 'zontyp' }, `Okänd zontypkod: ${zontypkod}.`);
+      }
       throw new Error(`Okänd zontypkod: ${zontypkod}.`);
     }
     return new Zontypklass();

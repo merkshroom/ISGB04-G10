@@ -1,0 +1,133 @@
+.app-skal {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  color: #202020;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.rubrikrad {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.app-skal nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+}
+
+.app-skal button {
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.app-skal button[aria-current="page"] {
+  font-weight: bold;
+  background: #e4edf5;
+  border: 2px solid #244e70;
+}
+
+.meddelanderuta {
+  min-height: 1.5em;
+  padding: 0.75rem;
+  border: 1px solid #c5c5c5;
+}
+
+.meddelanderuta.klart {
+  color: #17622d;
+}
+
+.meddelanderuta.fel {
+  color: #a01818;
+}
+
+.app-skal table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.app-skal th,
+.app-skal td {
+  padding: 0.5rem;
+  border: 1px solid #c5c5c5;
+  text-align: left;
+}
+
+.app-skal form {
+  margin-top: 1rem;
+}
+
+.app-skal label {
+  display: flex;
+  flex-direction: column;
+  max-width: 24rem;
+  margin-bottom: 0.75rem;
+}
+
+.app-skal input,
+.app-skal select {
+  padding: 0.5rem;
+  font: inherit;
+}
+
+.app-skal [aria-invalid="true"] {
+  border: 2px solid #a01818;
+  outline-color: #a01818;
+}
+
+.formular-knappar {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.app-skal td.radknappar {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.radknappar button + button {
+  margin-left: 0.5rem;
+}
+
+.dialog-bakgrund {
+  position: fixed;
+  inset: 0;
+  background: #0008;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.bekraftelsedialog {
+  max-width: 32rem;
+  padding: 1.5rem;
+  background: white;
+  border: 2px solid #244e70;
+}
+
+.app-skal button:disabled {
+  cursor: default;
+}
+
+.app-skal [aria-current="step"] {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.app-skal dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+}
+
+.app-skal dd {
+  margin: 0;
+}
