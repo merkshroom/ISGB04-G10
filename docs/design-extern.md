@@ -1,12 +1,13 @@
 # Extern designspecifikation – Parkeringsavgifterna (K6)
 
 Projektgrupp G10, ISGB04 Programutveckling, Karlstads universitet, HT 2026
-Version 1.5 (för granskning av PO), 2026-12-04
+Version 1.6 (för granskning av PO), 2026-12-04
 
 **Ändringslogg**
 
 | Version | Datum | Ändring |
 |---|---|---|
+| 1.6 | 2026-12-04 | ÄB1 (#10), PO-beslut 2026-12-04 och beställarbeslut 6–8. V3: Laddzon visas med koden LADD via registret. V6: ny kolumn Miljöklass. V7: vallistan Miljöklass med Övrig förvald. V8: vallistan Miljöklass med fordonets aktuella klass och texten T23 om BB8, och kvittot K15 när miljöklassen ändras. V16: avgiften räknas med fordonets aktuella miljöklass (provisoriskt, Ö10.1). V20: en fil i version 1 räknas om enligt BB6. Avsnitt 1.4 har den nya öppna frågan Ö10.1. Avsnitt 4: Miljöklass i T06 och T08, de nya texterna T23, T24 och K15 och felkoden F24 (ogiltig miljöklass), som också står i felordningen. |
 | 1.5 | 2026-12-04 | V2: zonlistan sorteras på zonkod i svensk alfabetisk ordning, med Å, Ä och Ö sist (PO-beslut 2026-12-04). Zontypen visas med sin kod, BOENDE i stället för Boende, i avsnitt 3 (Exempeldata och V2) och i 5.3, och V3 anger att alternativen i Zontyp visas med zontypens kod (PO-beslut 2026-12-04). K8: V10 har fått knappen Visa obetalda avgifter, som öppnar den nya vyn V22 Obetalda avgifter. K9: V18 har fått knappen Exportera CSV med fältet Filnamn och knapparna Exportera och Avbryt. Navigeringsöversikten i avsnitt 2 visar V22. Avsnitt 4 har nya texter i T04, T05 och T08 och de nya id:na T22 och K14 (PO-beslut 2026-12-04). Ö8 är besvarad (beställarbeslut 5) och flyttad till de besvarade frågorna i avsnitt 1.4, och raden under ändringsloggen säger att inga frågor är öppna. Meningen efter exempeldatan i avsnitt 3 säger att tillfälle 6 hör till rapporten för 2026-11-26, och exemplet under V18 visar båda raderna och Summa 120 kr. |
 | 1.4 | 2026-12-02 | Nytt fel F23 (ogiltigt tecken i text) i V3, V4, V7 och V8, i avsnitt 4.5 och bland formatfelen i felordningen. Nytt meddelande F00 i avsnitt 4.5, som visas vid ett programfel. Noter om F20 och F22 har tillkommit i avsnitt 4.5. |
 | 1.3 | 2026-12-01 | F22 har inte längre citattecken kring zonkoden, och felet visar koden så som användaren skrev den. Sammanfattningen av Ö2 i avsnitt 1.4 nämner nu också när en zon läggs till och hänvisar till V3, V11, F09 och F22. I V20 har F08 fått två exempel på orsaker, med de texter programmet ger: en ogiltig zonkod och en dubblett av en zonkod som bara skiljer sig i stora och små bokstäver. F08 behåller {orsak} som platshållare. |
@@ -14,7 +15,7 @@ Version 1.5 (för granskning av PO), 2026-12-04
 | 1.1 | 2026-11-20 | PO-beslut för Ö1 och Ö3–Ö7 är införda, och markeringarna "förslag" är borttagna. Avsnitt 1.4 innehåller bara Ö2. Alla exempel bygger på direktivets räkneexempel (tillfälle 1–8), som nu finns i avsnitt 3. V18 har fått ett exempel på Ö7. F23 heter nu F22, så numreringen saknar lucka. |
 | 1.0 | 2026-11-20 | Första utkast. |
 
-Det finns inga öppna frågor. Ö2 och Ö8 är besvarade (beställarbeslut 4 och 5), se avsnitt 1.4.
+Den enda öppna frågan, Ö10.1, finns i avsnitt 1.4. Ö2 och Ö8 är besvarade (beställarbeslut 4 och 5).
 
 ---
 
@@ -83,7 +84,7 @@ Därför visas avgift och status alltid tydligt, och det finns inget fält där 
 
 ### 1.4 Öppna frågor till beställaren
 
-Inga öppna frågor.
+- **Ö10.1 Miljöklass vid ändrad sluttid.** Väntar på beställarens svar. Om sluttiden ändras på ett Avslutat tillfälle efter att fordonets miljöklass har ändrats, ska avgiften räknas med den miljöklass fordonet hade när tillfället avslutades eller med den aktuella? Provisoriskt PO-beslut 2026-12-04: med fordonets aktuella miljöklass. Se V16.
 
 **Besvarade frågor**
 
@@ -207,7 +208,7 @@ Lägg till zon
 - **Indata:**
   - **Zonkod:** textfält. Logikdelen likställer stora och små bokstäver, så "a1" tolkas som "A1". Koden visas sedan alltid med versaler, både i kvitton, listor och förslagslistan.
   - **Gatunamn:** textfält.
-  - **Zontyp:** vallista med de zontyper som programmet känner till. Listan hämtas från logikdelen, så att framtida zontyper visas utan ändring i gränssnittet. Inget värde är förvalt, och listan visar "Välj zontyp" tills användaren har valt. Alternativen visas med zontypens kod, till exempel A, B och BOENDE, i den ordning logikdelen returnerar dem.
+  - **Zontyp:** vallista med de zontyper som programmet känner till. Listan hämtas från logikdelen, så att framtida zontyper visas utan ändring i gränssnittet. Inget värde är förvalt, och listan visar "Välj zontyp" tills användaren har valt. Alternativen visas med zontypens kod, till exempel A, B och BOENDE, i den ordning logikdelen returnerar dem. Laddzon visas med koden LADD, eftersom listan hämtas från registret.
   - Knapparna **Lägg till** och **Avbryt**.
 - **Utdata:** kvitto K01. Den nya zonen syns i listan.
 - **Felmeddelanden:**
@@ -238,7 +239,7 @@ Lägg till zon
 - **Nås från:** menyvalet "Fordon".
 - **Indata:** inga. Knappen **Lägg till fordon** öppnar V7. Radknapparna **Tillfällen**, **Ändra** och **Ta bort** öppnar V17, V8 och V9.
 - **Utdata:**
-  - Tabell med kolumnerna Registreringsnummer och Beskrivning, sorterad på registreringsnummer.
+  - Tabell med kolumnerna Registreringsnummer, Beskrivning och Miljöklass, sorterad på registreringsnummer.
   - En tom lista visar T14.
 - **Felmeddelanden:** inga.
 
@@ -248,6 +249,7 @@ Lägg till zon
 - **Indata:**
   - **Registreringsnummer:** textfält med platshållaren "AAA 111".
   - **Beskrivning:** textfält.
+  - **Miljöklass:** vallista med alternativen i T24. Övrig är förvald.
   - Knapparna **Lägg till** och **Avbryt**.
 - **Utdata:** kvitto K04, där numret visas med versaler och mellanslag. Fordonet syns i listan.
 - **Felmeddelanden:**
@@ -255,6 +257,7 @@ Lägg till zon
   - F10: fordonet finns redan.
   - F20: tomt fält.
   - F23: beskrivningen innehåller semikolon.
+  - F24: ogiltig miljöklass.
 
 ### V8 Ändra fordon
 
@@ -262,9 +265,10 @@ Lägg till zon
 - **Indata:**
   - **Registreringsnummer** visas men är låst.
   - **Beskrivning:** textfält, förifyllt med den nuvarande beskrivningen.
+  - **Miljöklass:** vallista med alternativen i T24, förifylld med fordonets aktuella miljöklass. Under fältet visas T23, eftersom en ändring inte räknar om tillfällen som redan är Avslutade eller Betalda (BB8).
   - Knapparna **Ändra** och **Avbryt**.
-- **Utdata:** kvitto K05.
-- **Felmeddelanden:** F20, F23 (beskrivningen innehåller semikolon).
+- **Utdata:** kvitto K05. Har miljöklassen ändrats visas K15 i stället.
+- **Felmeddelanden:** F20, F23 (beskrivningen innehåller semikolon), F24 (ogiltig miljöklass).
 
 ### V9 Ta bort fordon
 
@@ -385,7 +389,7 @@ Tillfälle 3
   - Starttiden visas.
   - **Slutdatum** och **Sluttid**, förifyllda med de nuvarande värdena.
   - Knapparna **Ändra sluttid** och **Avbryt**.
-- **Utdata:** kvitto K11 med den nya avgiften, som logikdelen har räknat om, och den tidigare avgiften.
+- **Utdata:** kvitto K11 med den nya avgiften, som logikdelen har räknat om, och den tidigare avgiften. Avgiften räknas med fordonets aktuella miljöklass (provisoriskt PO-beslut 2026-12-04 i väntan på beställarens svar på Ö10.1).
 - **Felmeddelanden:**
   - F15: tillfället är Pågående.
   - F13: tillfället är Betalt.
@@ -472,6 +476,7 @@ Filnamn [dygnsrapport-2026-11-24.csv]  [Exportera] [Avbryt]
 - **Utdata:**
   - Vid lyckad inläsning ersätts data i minnet med filens innehåll, och kvitto K13 visas.
   - Om användaren avbryter filvalet visas T20, och data är oförändrade.
+  - En fil i version 1 läses med miljöklassen Övrig för alla fordon, och avgifterna för Avslutade och Betalda tillfällen räknas om med de nya reglerna innan data ersätts (BB6). Status, nummer och tider är oförändrade. En fil i version 2 behåller sina sparade avgifter.
 - **Felmeddelanden:** F08, vid en trasig fil. Meddelandet anger radnummer och orsak, och data i minnet är oförändrade. Två exempel på orsaker, så som programmet ger dem:
   - Ogiltig zonkod: "Ogiltig zonkod: a-1. Ange bokstäver eller siffror utan mellanslag."
   - Dubblett av en zonkod som bara skiljer sig i stora och små bokstäver, till exempel a1 när A1 redan finns i filen: "Duplicerad zonkod: A1."
@@ -530,9 +535,9 @@ Exempelvärdena följer räkneexemplet i avsnitt 3. Fyra texter beskriver lägen
 | T03 | Menyval: Start · Zoner · Fordon · Tillfällen · Dygnsrapport · Spara · Öppna · Avsluta |
 | T04 | Vyrubriker: Start · Zoner · Lägg till zon · Ändra zon · Fordon · Lägg till fordon · Ändra fordon · Tillfällen · Starta tillfälle · Tillfälle {3} · Avsluta tillfälle {3} · Rätta starttid för tillfälle {3} · Ändra sluttid för tillfälle {3} · Tillfällen för ett fordon · Dygnsrapport · Spara · Öppna · Avsluta · Obetalda avgifter |
 | T05 | Knappar: Lägg till zon · Lägg till fordon · Lägg till · Ändra · Ta bort · Tillfällen · Starta tillfälle · Starta · Visa tillfällen för ett fordon · Välj · Avsluta tillfälle · Registrera betalning · Rätta starttid · Ändra sluttid · Tillbaka · Visa · Visa rapport · Spara till fil · Fortsätt utan att spara · Spara och avsluta · Avsluta utan att spara · Avsluta · Avbryt · Visa obetalda avgifter · Exportera CSV · Exportera |
-| T06 | Fältetiketter: Zonkod · Gatunamn · Zontyp · Registreringsnummer · Beskrivning · Fordon · Zon · Startdatum · Starttid · Slutdatum · Sluttid · Datum · Filnamn |
+| T06 | Fältetiketter: Zonkod · Gatunamn · Zontyp · Registreringsnummer · Beskrivning · Fordon · Zon · Startdatum · Starttid · Slutdatum · Sluttid · Datum · Filnamn · Miljöklass |
 | T07 | Platshållare: "ÅÅÅÅ-MM-DD" · "HH:MM" · "AAA 111" · "Välj zontyp" |
-| T08 | Kolumnrubriker: Zonkod · Gatunamn · Zontyp · Registreringsnummer · Beskrivning · Nr · Fordon · Zon · Start · Slut · Avgift · Status · Plac · Tillfällen · Summa |
+| T08 | Kolumnrubriker: Zonkod · Gatunamn · Zontyp · Registreringsnummer · Beskrivning · Nr · Fordon · Zon · Start · Slut · Avgift · Status · Plac · Tillfällen · Summa · Miljöklass |
 | T09 | Statustexter: Pågående · Avslutat · Betalt. Tom cell: – |
 
 ### 4.2 Informationstexter
@@ -552,6 +557,8 @@ Exempelvärdena följer räkneexemplet i avsnitt 3. Fyra texter beskriver lägen
 | T20 | Öppna avbröts. Data i programmet är oförändrade. |
 | T21 | Programmet är avslutat. Du kan nu stänga fliken. |
 | T22 | Inga obetalda avgifter. |
+| T23 | En ändrad miljöklass gäller tillfällen som avslutas därefter. Avslutade och Betalda tillfällen räknas inte om. |
+| T24 | Miljöklasser: El · Hybrid · Övrig |
 
 ### 4.3 Bekräftelsedialoger
 
@@ -582,6 +589,7 @@ Exempelvärdena följer räkneexemplet i avsnitt 3. Fyra texter beskriver lägen
 | K12 | Data har sparats till {parkering.txt}. |
 | K13 | Filen {parkering.txt} har öppnats: {3} zoner, {4} fordon och {8} tillfällen. |
 | K14 | Dygnsrapporten för {2026-11-24} har exporterats till {dygnsrapport-2026-11-24.csv}. |
+| K15 | Fordonet {DDD 444} har ändrats. Miljöklass: {El}. |
 
 ### 4.5 Felmeddelanden (prefix "Fel:")
 
@@ -613,12 +621,13 @@ De tre felen som AK6.2 kräver är F01, F02 och F03.
 | F21 | Sparandet misslyckades | Filen kunde inte sparas: {orsak}. Inga data har ändrats. |
 | F22 | Ogiltig zonkod | Zonkoden {A-1} är ogiltig. Använd bara bokstäver och siffror, utan mellanslag eller andra tecken. |
 | F23 | Ogiltigt tecken i text | {Gatunamn} får inte innehålla semikolon. |
+| F24 | Ogiltig miljöklass | Ogiltig miljöklass: "{Grön}". Välj El, Hybrid eller Övrig. |
 
 Not: I F22 visas koden så som användaren skrev den.
 
 Not: F20 gäller även gatunamn och beskrivning med bara mellanslag. En zonkod med bara mellanslag ger F22.
 
-Om ett fält kan ge flera fel visas bara det första, i den här ordningen: F20 (tomt), F18, F19, F07, F22 eller F23 (format), F01 eller F03 (finns inte) och sist statusfelen.
+Om ett fält kan ge flera fel visas bara det första, i den här ordningen: F20 (tomt), F18, F19, F07, F22, F23 eller F24 (format), F01 eller F03 (finns inte) och sist statusfelen.
 
 ---
 

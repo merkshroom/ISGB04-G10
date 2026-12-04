@@ -12,33 +12,33 @@ Starta: npm run start Testa: npm test
 
 | Modul/paket | Innehåll | Får importera |
 | --- | --- | --- |
-| model/ | Entiteter, tillstånd, regler, varianter (K1–K3) och avgiften i K4 (Parkeringstillfällen.Beräkna_avgift). Alla regelbrott kastas som Regelfel med felkod (se avsnitt 4). | – |
-| logic/ | Dygnsrapport i K4 och obetalda avgifter i K8 (Parkeringssystem) | model |
-| storage/ | Filformat K5 och export av dygnsrapporten till CSV i K9 (Rapportexport) | model |
+| model/ | Entiteter, tillstånd, regler, varianter (K1–K3) och avgiften i K4 (Parkeringstillfällen.Beräkna_avgift). Alla regelbrott kastas som Regelfel med felkod (se avsnitt 4). Miljöklassen i Fordon och zontypen Laddzon hör hit (K10). | – |
+| logic/ | Parkeringssystem samordnar och delegerar dygnsrapporten i K4 till Dygnsrapport, obetalda avgifter i K8 till ObetaldaAvgifter och migreringen av filer i version 1 i K10 till Filmigrering. Modulnamnen Dygnsrapport, ObetaldaAvgifter och Filmigrering är förslag som PO bekräftar innan modulerna skapas i steg 10.3. | model |
+| storage/ | Filformat K5 i version 1 och 2 och export av dygnsrapporten till CSV i K9 (Rapportexport) | model |
 | ui/ | Gränssnitt K6 – ingen affärslogik (AK6.3) | model, logic, storage |
 | tests/ | Tester | alla |
 
 ## 3. Klassdiagram (K1–K3, K6)
 
-`App` är en React-komponent som använder `Parkeringssystem` och `Filhanterare` samt listar zontyper genom `Zontyp`.
+`App` är en React-komponent som använder `Parkeringssystem`, `Filhanterare` och `Rapportexport` samt listar zontyper genom `Zontyp`.
 
-`Parkeringssystem` består av 0..* zoner, 0..* fordon och 0..* parkeringstillfällen. Varje sådan instans hör till ett system. Systemet använder hjälpmodulen `Tidpunkt` och skapar zontyper genom `Zontyp`.
+`Parkeringssystem` består av 0..* zoner, 0..* fordon och 0..* parkeringstillfällen. Varje sådan instans hör till ett system. Systemet använder hjälpmodulen `Tidpunkt` och skapar zontyper genom `Zontyp`. Det delegerar dygnsrapporten till `Dygnsrapport`, obetalda avgifter till `ObetaldaAvgifter` och migreringen av filer i version 1 till `Filmigrering`, som alla ligger i logic/.
 
 Varje `Parkeringstillfälle` hör till exakt ett `Fordon` och exakt en `Zon`, använder `Tidpunkt` och har ett värde ur enumerationen `Status`: `PAGAENDE`, `AVSLUTAT` eller `BETALT`. Ett fordon och en zon kan vardera ha 0..* parkeringstillfällen. Ett fordon får ha maximalt ett pågående parkeringstillfälle. Slut och avgift är `null` vid pågående parkering.
 
-Varje `Zon` har exakt en `Zontyp`; en zontyp kan användas av 0..* zoner. `Zontyp` är en abstrakt basklass. `ZontypA`, `ZontypB` och `Boende` ärver `Zontyp`. `Pendlarzon` visas som en framtida variant med framtida arv från `Zontyp`.
+Varje `Zon` har exakt en `Zontyp`; en zontyp kan användas av 0..* zoner. `Zontyp` är en abstrakt basklass. `ZontypA`, `ZontypB`, `Boende` och `Laddzon` ärver `Zontyp`. `Pendlarzon` visas som en framtida variant med framtida arv från `Zontyp`.
 
-`Filhanterare` använder `Zon`, `Fordon`, `Parkeringstillfälle`, `Zontyp` och `Tidpunkt`. Dess publika metoder är `spara(data)` och `oppna(fil)`.
+`Filhanterare` använder `Zon`, `Fordon`, `Parkeringstillfälle`, `Zontyp` och `Tidpunkt`. Dess publika metoder är `spara(data)` och `oppna(fil)`. `Fordon` har attributet `miljoklass` med värdet `El`, `Hybrid` eller `Övrig` och metoden `andraMiljoklass(miljoklass)`.
 
-Attributen är privata i diagrammet utom `Zontyp.kod`, som är publik. Metoderna är publika utom `Parkeringssystem.genereraTillfallesnummer()`, som är privat. De understrukna medlemmarna är statiska: `Zon.valideraKod(kod)`, `Zon.valideraGatunamn(gatunamn)`, `Fordon.valideraRegnr(regnr)`, `Fordon.valideraBeskrivning(beskrivning)`, `Parkeringstillfälle.aterstall(nr, fordon, zon, start, slut, status, avgift)`, `Zontyp.register`, `Zontyp.skapa(zontypkod)` och `Zontyp.listaZontyper()`.
+Attributen är privata i diagrammet utom `Zontyp.kod`, som är publik. Metoderna är publika utom `Parkeringssystem.genereraTillfallesnummer()`, som är privat. De understrukna medlemmarna är statiska: `Zon.valideraKod(kod)`, `Zon.valideraGatunamn(gatunamn)`, `Fordon.valideraRegnr(regnr)`, `Fordon.valideraBeskrivning(beskrivning)`, `Fordon.valideraMiljoklass(miljoklass)`, `Parkeringstillfälle.aterstall(nr, fordon, zon, start, slut, status, avgift)`, `Zontyp.register`, `Zontyp.skapa(zontypkod)` och `Zontyp.listaZontyper()`.
 
-Diagrammet visar även `Parkeringssystem.listaTillfallen(regnr)` samt `Parkeringstillfälle.andraStarttid(starttid)` och `Parkeringstillfälle.andraSluttid(sluttid)`. `Zontyp` har attributet `kod: string`. Subklassernas koder är `A` för `ZontypA`, `B` för `ZontypB`, `BOENDE` för `Boende` och `PENDLAR` för den framtida varianten `Pendlarzon`.
+Diagrammet visar även `Parkeringssystem.listaTillfallen(regnr)`, `Parkeringssystem.obetaldaAvgifter()`, `Rapportexport.csv(datum, rapport)` samt `Parkeringstillfälle.andraStarttid(starttid)` och `Parkeringstillfälle.andraSluttid(sluttid)`. `Zontyp` har attributet `kod: string`. Subklassernas koder är `A` för `ZontypA`, `B` för `ZontypB`, `BOENDE` för `Boende`, `LADD` för `Laddzon` och `PENDLAR` för den framtida varianten `Pendlarzon`.
 
 Returtyper som anges i diagrammet är `Date` för `Tidpunkt.tolkaTidpunkt(text)`, `string` för `Tidpunkt.formateraTidpunkt(tidpunkt)`, `Zontyp` för `Zontyp.skapa(zontypkod)` samt `number` för `Parkeringstillfälle.beraknaAvgift(sluttid)` och samtliga `dygnsavgift(minuter)`. Klasser, attribut, metoder och relationer återges i tabellen nedan.
 
 Diagrammet anger dessutom returtypen `string` för `Filhanterare.spara(data)`, `Promise<Parkeringsdata>` för `Filhanterare.oppna(fil)` och `string[]` för `Zontyp.listaZontyper()`.
 
-Klassdiagrammets bild visar ännu inte Parkeringssystem.obetaldaAvgifter() (K8) eller klassen Rapportexport i storage/ med den publika metoden csv(datum, rapport) (K9). De ritas in vid nästa omritning. Tills dess gäller tabellen nedan, där App också använder Rapportexport.
+Klassdiagrammets bild ritades om 2026-12-04 för ÄB1. Den visar även Parkeringssystem.obetaldaAvgifter() (K8), Rapportexport i storage/ med csv(datum, rapport) (K9), Fordon.miljoklass, Laddzon och modulerna Dygnsrapport, ObetaldaAvgifter och Filmigrering i logic/ (K10). Modulnamnen Dygnsrapport, ObetaldaAvgifter och Filmigrering är förslag som PO bekräftar innan modulerna skapas i steg 10.3.
 
 Samma klasser i text. Kodagenten kan inte läsa en bild, så det är den här tabellen den följer:
 
@@ -47,21 +47,25 @@ Samma klasser i text. Kodagenten kan inte läsa en bild, så det är den här ta
 | App |  | React-komponent | Använder Parkeringsystem, Filhanterare och Rapportexport |
 | Filhanterare |  | spara(),<br>öppna() | Använder Fordon, Zon, Parkeringstillfälle, Zontyp och Tidpunkt |
 | Rapportexport |  | csv(datum, rapport) | Hjälpmodul i storage/ (K9). Tar emot resultatet från Parkeringssystem.dygnsrapport(datum). Använder Tidpunkt. |
-| Parkeringssystem | zoner: Zon[]<br>fordon: Fordon[]<br>tillfallen: Parkeringstillfalle[] | laggTillZon(kod, gatunamn, zontypkod) <br>laggTillFordon(regnr, beskrivning) <br>hamtaZon(kod) <br>hamtaFordon(regnr) <br>hamtaTillfalle(nr) <br>starta(regnr, zonkod, starttid) <br>avsluta(nr, sluttid) <br>registreraBetalning(nr) <br>dygnsrapport(datum) <br>ersattData(data) <br>genereraTillfallesnummer()<br>andraZon(kod, gatunamn)<br>andraFordon(regnr, beskrivning)<br>taBortZon(kod)<br>taBortFordon(regnr)<br>andraStarttid(nr, starttid)<br>andraSluttid(nr, sluttid)<br>listaTillfallen(regnr)<br>obetaldaAvgifter() | Har 0..* Zon, 0..* Fordon och 0..* Parkeringstillfälle. Använder Tidpunkt och Zontyp. |
+| Dygnsrapport |  | dygnsrapport(tillfallen, datum) | Modul i logic/ (K4). Ren funktion utan eget tillstånd. Parkeringssystem.dygnsrapport(datum) delegerar hit. |
+| ObetaldaAvgifter |  | obetaldaAvgifter(tillfallen) | Modul i logic/ (K8). Ren funktion utan eget tillstånd. Parkeringssystem.obetaldaAvgifter() delegerar hit. |
+| Filmigrering |  | migreraVersion1(data) | Modul i logic/ (K10, BB6). Räknar om avgifterna i temporära data från en fil i version 1 innan Parkeringssystem.ersattData(data) anropas. Använder Parkeringstillfälle. |
+| Parkeringssystem | zoner: Zon[]<br>fordon: Fordon[]<br>tillfallen: Parkeringstillfalle[] | laggTillZon(kod, gatunamn, zontypkod) <br>laggTillFordon(regnr, beskrivning, miljoklass) <br>hamtaZon(kod) <br>hamtaFordon(regnr) <br>hamtaTillfalle(nr) <br>starta(regnr, zonkod, starttid) <br>avsluta(nr, sluttid) <br>registreraBetalning(nr) <br>dygnsrapport(datum) <br>ersattData(data) <br>genereraTillfallesnummer()<br>andraZon(kod, gatunamn)<br>andraFordon(regnr, beskrivning, miljoklass)<br>taBortZon(kod)<br>taBortFordon(regnr)<br>andraStarttid(nr, starttid)<br>andraSluttid(nr, sluttid)<br>listaTillfallen(regnr)<br>obetaldaAvgifter() | Har 0..* Zon, 0..* Fordon och 0..* Parkeringstillfälle. Använder Tidpunkt och Zontyp. Delegerar till Dygnsrapport, ObetaldaAvgifter och Filmigrering. |
 | Zon | kod: string <br>gatunamn: string <br>zontyp: Zontyp | constructor(kod, gatunamn, zontyp) <br>valideraKod(kod)  valideraGatunamn(gatunamn)<br>andraGatunamn(gatunamn) | Har 1 Zontyp och 0..* Parkeringstillfälle. |
-| Fordon | regnr: string <br><br> beskrivning: string | constructor(regnr, beskrivning) <br>valideraRegnr(regnr) <br>valideraBeskrivning(beskrivning)<br>andraBeskrivning(beskrivning) | Har 0..* Parkeringstillfälle, varav maximalt ett med status Pågående. |
+| Fordon | regnr: string <br>beskrivning: string<br>miljoklass: string (El, Hybrid eller Övrig) | constructor(regnr, beskrivning, miljoklass = Övrig) <br>valideraRegnr(regnr) <br>valideraBeskrivning(beskrivning)<br>valideraMiljoklass(miljoklass)<br>andraBeskrivning(beskrivning)<br>andraMiljoklass(miljoklass) | Har 0..* Parkeringstillfälle, varav maximalt ett med status Pågående. |
 | Parkeringstillfälle | nr: number <br>fordon: Fordon <br>zon: Zon <br>start: Date <br>slut: Date eller null <br>avgift: number eller null <br>status: Status | constructor(nr, fordon, zon, start) <br>avsluta(sluttid) <br>registreraBetalning() <br>beraknaAvgift(sluttid) <br>aterstall(nr, fordon, zon, start, slut, status, avgift)<br>andraStarttid(starttid)<br>andraSluttid(sluttid) | Hör till exakt 1 Fordon och 1 Zon. Har 1 Status. Använder Tidpunkt. |
 | Tidpunkt |  | tolkaTidpunkt(text)<br>formateraTidpunkt(tidpunkt) <br>valideraDatum(datum) <br>valideraTidsintervall(start, slut) | Hjälpmodul som används av Parkeringssystem, Parkeringstillfälle och Filhanterare. |
 | Status | PAGAENDE AVSLUTAT <br>BETALT | - | Enumeration som används av Parkeringstillfälle. |
 | Zontyp | kod: string<br>register: Map (zontypkod → klass) | skapa(zontypkod) <br>dygnsavgift(minuter)<br>listaZontyper() | Abstrakt basklass för samtliga zontyper. |
-| ZontypA | timtaxa = 20 <br>tak = 160 | dygnsavgift(minuter) | Ärver Zontyp |
-| ZontypB | timtaxa = 10 <br>tak = 240 | dygnsavgift(minuter) | Ärver Zontyp |
+| ZontypA | kod = A<br>halvtimtaxa = 10 <br>tak = 160 | dygnsavgift(minuter) | Ärver Zontyp |
+| ZontypB | kod = B<br>halvtimtaxa = 5 <br>tak = 240 | dygnsavgift(minuter) | Ärver Zontyp |
 | Boende | dygnstaxa = 30 | dygnsavgift(minuter) | Ärver Zontyp |
+| Laddzon | kod = LADD<br>halvtimtaxa = 7,50 för halvtimme 1–8<br>halvtimtaxa = 20 från halvtimme 9<br>tak = 300 | dygnsavgift(minuter) | Ärver Zontyp. Registreras i Zontyps register: LADD → Laddzon. El ger 50 % rabatt i Laddzon (se Parkeringstillfälle.beraknaAvgift). |
 | Pendlarzon | timtaxa = 5 <br>tak = 40 | dygnsavgift(minuter) | Ärver Zontyp. Visar utökningspunkten och implementeras först när beställaren begär det. |
-| Regelfel | kod: string (F01–F23)<br>varden: object | constructor(kod, varden, meddelande) | Ärver Error. Kastas av model/ och logic/. |
+| Regelfel | kod: string (F01–F24)<br>varden: object | constructor(kod, varden, meddelande) | Ärver Error. Kastas av model/ och logic/. |
 | FilformatFel | kod = F08<br>varden = {rad, orsak} | – | Ärver Regelfel. |
 
-Utökningspunkt för en ny variant (AK3.3): Pendlarzon läggs till i model/ som en ny klass som ärver Zontyp och har en egen Dygnsavgift() (5 kr per påbörjad timme, tak 40 kr). En rad läggs till i Zontyps register: PENDLAR → Pendlarzon. Filhanterare och Meny hittar zontypen via registret. Zontyp A, ZontypB, Boende, Parkeringstillfällen, Parkeringssystem, Filhanterare och Meny behöver inte ändras.
+Utökningspunkt för en ny variant (AK3.3): Pendlarzon läggs till i model/ som en ny klass som ärver Zontyp och har en egen Dygnsavgift() (5 kr per påbörjad timme, tak 40 kr). En rad läggs till i Zontyps register: PENDLAR → Pendlarzon. Filhanterare och Meny hittar zontypen via registret. Zontyp A, ZontypB, Boende, Parkeringstillfällen, Parkeringssystem, Filhanterare och Meny behöver inte ändras. Laddzon (K10) har lagts till på samma sätt, med raden LADD → Laddzon i registret.
 
 ## 4. Modulkontrakt (minst fem)
 
@@ -72,10 +76,17 @@ Vid regelbrott kastas Regelfel med kod (felets id i design-extern 4.5), varden (
 | Parkeringssystem.starta(regnr, zonkod, starttid) | Fordonet regnr finns. Zonkoden är giltig enligt Zon.valideraKod(). Zonen zonkod finns. Fordonet har inget tillfälle med status Pågående. Starttid är giltig enligt Tidpunkt.tolkaTidpunkt(). | Ett nytt Parkeringstillfälle skapas med ett unikt tillfällesnummer och referenser till fordonet och zonen. Status = Pågående, slut = null och avgift = null. Antalet tillfällen ökar med 1. Returnerar tillfället. | Kastar Regelfel (F20, F07, F18, F19, F22, F01, F03, F06). Systemet är oförändrat. |
 | Parkeringssystem.avsluta(nr, sluttid) | Tillfälle nr finns och har status Pågående. Sluttid är giltig enligt Tidpunkt.tolkaTidpunkt(). Sluttid ≥ starttid. | Tillfället avslutas genom Parkeringstillfalle.avsluta(). Slut = sluttid, avgift = beräknad avgift och status = Avslutat. Returnerar tillfället. | Kastar Regelfel (F20, F18, F19, F02, F05, F16). Tillfället är oförändrat. |
 | Parkeringssystem.registreraBetalning(nr) | Tillfälle nr finns och har status Avslutat. | Betalning registreras genom Parkeringstillfalle.registreraBetalning(). Status = Betalt. Övriga attribut är oförändrade. Returnerar tillfället. | Kastar Regelfel (F04, F17). Tillfället är oförändrat. |
-| Parkeringstillfälle.beraknaAvgift(sluttid) | Sluttid är ett giltigt Date-objekt. Sluttid ≥ tillfällets starttid. | Returnerar ett icke-negativt heltal i kronor: summan av zonens zontyps dygnsavgift() för varje kalenderdygn med parkeringstid inom intervallet. Tillfället är oförändrat. | Kastar Regelfel (F02) om sluttiden ligger före starttiden. Övriga regelbrott är programfel. Tillfället är oförändrat. |
-| Zontyp.dygnsavgift(minuter)<br> | Minuter är ett heltal, 1 ≤ minuter ≤ 1440. | Returnerar ett heltal i kronor enligt respektive subklass avgiftsregler. Timtaxezoner: min(⌈minuter/60⌉ × timtaxa, dygnstak). Boende: dygnstaxan. | Kastar ett undantag (programfel, visas med F00). Inget tillstånd ändras. |
+| Fordon(regnr, beskrivning, miljoklass) | Regnr är giltigt enligt Fordon.valideraRegnr(). Beskrivningen är giltig enligt Fordon.valideraBeskrivning(). Miljoklass saknas eller är El, Hybrid eller Övrig. | Ett fordon skapas med registreringsnumret i normaliserad form, beskrivningen och miljöklassen. Saknas miljoklass blir miljöklassen Övrig. | Kastar Regelfel (F20, F07, F23, F24). Inget fordon skapas. |
+| Fordon.andraMiljoklass(miljoklass) | Miljoklass är El, Hybrid eller Övrig. | Fordonets miljöklass = miljoklass. Inga tillfällen räknas om: Avslutade och Betalda tillfällen behåller sin avgift (BB8). Ett Pågående tillfälle får avgiften med den miljöklass fordonet har när tillfället avslutas. | Kastar Regelfel (F24). Fordonet är oförändrat. |
+| Parkeringssystem.laggTillFordon(regnr, beskrivning, miljoklass) | Inget fordon med samma registreringsnummer finns. Värdena är giltiga enligt Fordons konstruktor. Miljoklass får saknas. | Ett nytt fordon läggs till med miljöklassen miljoklass, eller Övrig om miljoklass saknas. Antalet fordon ökar med 1. Returnerar fordonet. | Kastar Regelfel (F20, F07, F23, F24, F10). Systemet är oförändrat. |
+| Parkeringssystem.andraFordon(regnr, beskrivning, miljoklass) | Fordonet regnr finns. Beskrivningen är giltig enligt Fordon.valideraBeskrivning(). Miljoklass är El, Hybrid eller Övrig. | Båda värdena kontrolleras innan något ändras. Därefter ändras fordonets beskrivning och miljöklass genom andraBeskrivning() och andraMiljoklass(). Inga tillfällen räknas om (BB8). Returnerar fordonet. | Kastar Regelfel (F20, F07, F01, F23, F24). Fordonet är oförändrat. |
+| Parkeringstillfälle.beraknaAvgift(sluttid) | Sluttid är ett giltigt Date-objekt. Sluttid ≥ tillfällets starttid. | Returnerar ett icke-negativt heltal i kronor. För varje kalenderdygn med parkeringstid inom intervallet beräknas d = zonens zontyps dygnsavgift(minuter). Om zonens zontyp är Laddzon och fordonets aktuella miljöklass är El blir d = d × 0,5. Varje dygns avgift avrundas uppåt till hela kronor, ⌈d⌉, innan dygnen summeras. Avgiften för Avslutade och Betalda tillfällen räknas inte om när fordonets miljöklass ändras (BB8). Den räknas bara när tillfället avslutas, när sluttiden ändras och när en fil i version 1 migreras. Tillfället är oförändrat. | Kastar Regelfel (F02) om sluttiden ligger före starttiden. Övriga regelbrott är programfel. Tillfället är oförändrat. |
+| Parkeringstillfälle.andraSluttid(sluttid) | Tillfället har status Avslutat. Sluttid är ett giltigt Date-objekt. Sluttid ≥ tillfällets starttid. | Slut = sluttid och avgift = beraknaAvgift(sluttid). Avgiften räknas med fordonets aktuella miljöklass (provisoriskt PO-beslut 2026-12-04 i väntan på beställarens svar på Ö10.1). Status är fortfarande Avslutat. | Kastar Regelfel (F15, F13, F02). Tillfället är oförändrat. |
+| Zontyp.dygnsavgift(minuter) | Minuter är ett heltal, 1 ≤ minuter ≤ 1440. | Returnerar avgiften i kronor för ett kalenderdygn enligt respektive subklass avgiftsregler, före rabatt och avrundning. Halvtimmar h = ⌈minuter/30⌉. ZontypA: min(h × 10, 160). ZontypB: min(h × 5, 240). Laddzon: min(7,5 × min(h, 8) + 20 × max(h − 8, 0), 300). Laddzons avgift kan vara ett decimaltal, till exempel 7,5 för en halvtimme. Boende: dygnstaxan 30. | Kastar ett undantag (programfel, visas med F00). Inget tillstånd ändras. |
 | Parkeringssystem.Dygnsrapportt(datum) | Datum är giltigt enligt Tidpunkt.valideraDatum(). | Returnerar ett objekt med tillfällen med status Avslutat eller Betalt vars sluttid ligger på angivet datum, sorterade på avgift fallande, starttid stigande och registreringsnummer stigande, samt summan av avgifterna. Om inga tillfällen finns returneras en tom lista och summan 0. Inga tillfällen ändras. | Kastar Regelfel (F20, F18) vid tomt eller ogiltigt datum. |
-| Filhanterare.oppna(fil) | Filen är läsbar och uppfyller filformatets regler. Samtliga attribut, referenser och tillstånd är giltiga.<br> | Returnerar ett objekt med samlingar av Zon, Fordon och Parkeringstillfälle. Befintliga parkeringstillfällen återskapas genom Parkeringstillfalle.aterstall(). Sparade avgifter bibehålls. Systemets data i minnet ändras inte. | Kastar FilformatFel (F08) med radnummer och orsak. Data i minnet är oförändrad. |
+| Filhanterare.oppna(fil) | Filen är läsbar, har versionsraden PARKERING;1 eller PARKERING;2 och uppfyller den versionens regler (avsnitt 6). Samtliga attribut, referenser och tillstånd är giltiga. | Returnerar ett objekt med samlingar av Zon, Fordon och Parkeringstillfälle och filens version. Fordon i version 1 får miljöklassen Övrig. Parkeringstillfällen återskapas genom Parkeringstillfalle.aterstall() med de sparade avgifterna. I version 2 bibehålls de sparade avgifterna. I version 1 räknas avgifterna för Avslutade och Betalda tillfällen om av Filmigrering.migreraVersion1(data) innan data ersätts (BB6). Systemets data i minnet ändras inte. | Kastar FilformatFel (F08) med radnummer och orsak. Data i minnet är oförändrad. |
+| Filhanterare.spara(data) | Data innehåller samlingar av giltiga zoner, fordon och parkeringstillfällen. | Returnerar texten i filformat version 2: versionsraden PARKERING;2 och fordonsraderna regnr;beskrivning;miljoklass. Lagrade avgifter, tillfällesnummer och statusvärden bibehålls, och ingen avgiftsberäkning görs. Data ändras inte. | Inga regelbrott. Ett undantag är ett programfel (F00). |
+| Filmigrering.migreraVersion1(data) | Data är resultatet från Filhanterare.oppna() för en fil i version 1. Samlingarna är temporära och är inte systemets data. | Varje tillfälle med status Avslutat eller Betalt återskapas genom Parkeringstillfalle.aterstall() med avgiften beraknaAvgift(slut) enligt de nya reglerna (BB6). Fordonen har miljöklassen Övrig. Status, nummer, tider och referenser är oförändrade, och Pågående tillfällen har fortfarande slut och avgift null. Returnerar data, som därefter lämnas till Parkeringssystem.ersattData(data). Systemets data i minnet ändras inte. | Inga regelbrott. Ett undantag är ett programfel (F00), och systemets data är då oförändrade. |
 | Parkeringssystem.obetaldaAvgifter() | Inga. | Returnerar en lista med { fordon, tillfallen, summa } för varje fordon som har minst ett tillfälle med status Avslutat. tillfallen är fordonets Avslutade tillfällen sorterade på Nr. summa är deras sammanlagda avgift. Listan sorteras på summa i fallande ordning och sedan på registreringsnummer i stigande ordning. Pågående och Betalda tillfällen räknas inte. Inga data ändras. | Inga regelbrott, eftersom metoden saknar förvillkor. Ett undantag är ett programfel (F00). |
 | Rapportexport.csv(datum, rapport) | datum är det datum som rapporten gäller. rapport är resultatet från Parkeringssystem.dygnsrapport(datum). | Returnerar CSV-texten. Texten börjar med BOM (U+FEFF) och kodas som UTF-8, raderna avslutas med CRLF, fälten skiljs åt med semikolon och inga citattecken används. Första raden är Plac;Fordon;Zon;Start;Slut;Avgift. Därefter kommer en rad per tillfälle i rapportens ordning, där Plac är radens löpnummer, Start och Slut skrivs som ÅÅÅÅ-MM-DD HH:MM och avgiften som heltal utan "kr". Sista raden är Summa;;;;;{summa}. En tom rapport ger bara rubrikraden och Summa;;;;;0. Inga data ändras, och inga avgiftsregler tolkas. | Inga regelbrott. Ett undantag är ett programfel (F00). |
 
@@ -93,15 +104,25 @@ Parkeringstillfalle.beraknaAvgift(sluttid):
         minuter ← min(sluttid, dygnslut)
                    − max(start, dygnstart), i minuter
         OM minuter > 0:
-            summa ← summa + zon.zontyp.dygnsavgift(minuter)
+            dygnsavgift ← zon.zontyp.dygnsavgift(minuter)
+            OM zon.zontyp är Laddzon OCH fordon.miljoklass == El:
+                dygnsavgift ← dygnsavgift × 0,5
+            summa ← summa + ⌈dygnsavgift⌉
         dygnstart ← dygnslut
     RETURNERA summa
 ZontypA / ZontypB.dygnsavgift(minuter):
     OM minuter inte är ett heltal ELLER minuter < 1
        ELLER minuter > 1440:
         KASTA undantag
-    timmar ← (minuter + 59) heltalsdivision 60
-    RETURNERA min(timmar × timtaxa, tak)
+    halvtimmar ← (minuter + 29) heltalsdivision 30
+    RETURNERA min(halvtimmar × halvtimtaxa, tak)
+Laddzon.dygnsavgift(minuter):
+    OM minuter inte är ett heltal ELLER minuter < 1
+       ELLER minuter > 1440:
+        KASTA undantag
+    halvtimmar ← (minuter + 29) heltalsdivision 30
+    belopp ← 7,5 × min(halvtimmar, 8) + 20 × max(halvtimmar − 8, 0)
+    RETURNERA min(belopp, tak)
 Boende.dygnsavgift(minuter):
     OM minuter inte är ett heltal ELLER minuter < 1
        ELLER minuter > 1440:
@@ -128,7 +149,7 @@ Parkeringssystem.dygnsrapport(datum):
     RETURNERA {tillfallen: urval, summa: summa}
 ```
 
-Parkeringstillfället delas upp per kalenderdygn. Antalet parkerade minuter inom respektive kalenderdygn beräknas och skickas till zonens zontyps metod dygnsavgift(minuter). Varje dygn beräknas separat enligt zontypens avgiftsregler, varefter dygnsavgifterna summeras.
+Parkeringstillfället delas upp per kalenderdygn. Antalet parkerade minuter inom respektive kalenderdygn beräknas och skickas till zonens zontyps metod dygnsavgift(minuter). Varje dygn beräknas separat enligt zontypens avgiftsregler, varefter dygnsavgifterna summeras. Timtaxezonerna räknar påbörjade halvtimmar (ÄB1). I Laddzon ger miljöklassen El 50 % rabatt, och varje dygns avgift avrundas uppåt till hela kronor innan dygnen summeras.
 
 Avgiftsberäkningen sker oberoende av parkeringstillfällets status och utgår från tillfällets starttid samt den sluttid som skickas som parameter. Metoden ändrar inte tillfällets tillstånd eller lagrade avgift.
 
@@ -142,7 +163,7 @@ Dygnsrapporten omfattar avslutade och betalda parkeringstillfällen vars sluttid
 
 ## 6. Filformat K5
 
-Versionsrad: PARKERING;1.
+Versionsrad: PARKERING;2 när filen sparas. Filer med PARKERING;1 och PARKERING;2 kan läsas.
 
 Sektioner: [ZONER], [FORDON] och [TILLFALLEN], i den ordningen.
 
@@ -150,7 +171,7 @@ Radformat:
 
 Zon: kod;gatunamn;zontypkod
 
-Fordon: regnr;beskrivning
+Fordon: regnr;beskrivning;miljoklass (i version 1: regnr;beskrivning)
 
 Tillfälle: nr;regnr;zonkod;start;slut;status;avgift
 
@@ -158,16 +179,18 @@ Start- och sluttider anges i formatet ÅÅÅÅ-MM-DD HH:MM. Avgifter anges som i
 
 Tillåtna statusvärden är PAGAENDE, AVSLUTAT och BETALT.
 
+Tillåtna miljöklasser är El, Hybrid och Övrig. Övrig är standard.
+
 ### Exempel
 
 ```text
-PARKERING;1
+PARKERING;2
 [ZONER]
 A1;Torggatan;A
 B2;Pendlarvägen;B
 BO;Strandvägen;BOENDE
 [FORDON]
-AAA 111;Röd Volvo
+AAA 111;Röd Volvo;Övrig
 [TILLFALLEN]
 1;AAA 111;A1;2026-11-24 10:00;2026-11-24 12:00;BETALT;40
 7;AAA 111;A1;2026-11-26 07:30;-;PAGAENDE;-
@@ -177,21 +200,21 @@ AAA 111;Röd Volvo
 
 Filhanterare.oppna(fil) ansvarar för att läsa, tolka och validera filens innehåll. Filens data läses in till temporära samlingar av zoner, fordon och parkeringstillfällen.
 
-Zontyper skapas genom Zontyp.skapa(zontypkod). Zoner och fordon skapas genom respektive klass konstruktor, vilket innebär att samma valideringsregler används vid inläsning som vid manuell registrering.
+Zontyper skapas genom Zontyp.skapa(zontypkod). Zoner och fordon skapas genom respektive klass konstruktor, vilket innebär att samma valideringsregler används vid inläsning som vid manuell registrering. I version 1 får varje fordon miljöklassen Övrig.
 
-Start- och sluttider tolkas och valideras genom den gemensamma hjälpmodulen Tidpunkt. Parkeringstillfällen återskapas genom Parkeringstillfalle.aterstall(), vilket innebär att sparad status, sluttid och avgift bibehålls utan ny avgiftsberäkning.
+Start- och sluttider tolkas och valideras genom den gemensamma hjälpmodulen Tidpunkt. Parkeringstillfällen återskapas genom Parkeringstillfalle.aterstall(), vilket innebär att sparad status, sluttid och avgift bibehålls utan ny avgiftsberäkning. I version 2 är de sparade avgifterna slutgiltiga. I version 1 räknas avgifterna för Avslutade och Betalda tillfällen om i nästa steg (BB6).
 
 Vid inläsning kontrolleras även att samtliga referenser är giltiga, att identifierare är unika och att varje fordon har maximalt ett pågående parkeringstillfälle.
 
-Först när hela filen har lästs och validerats returnerar Filhanterare de temporära samlingarna. Därefter anropas Parkeringssystem.ersattData(data), som kontrollerar samlingarnas giltighet och ersätter systemets befintliga data i sin helhet.
+Först när hela filen har lästs och validerats returnerar Filhanterare de temporära samlingarna och filens version. Om versionen är 1 räknar Filmigrering.migreraVersion1(data) i logic/ om avgifterna för Avslutade och Betalda tillfällen i de temporära samlingarna med de nya reglerna. Status, nummer och tider är oförändrade, och Pågående tillfällen har fortfarande slut och avgift null. Därefter anropas Parkeringssystem.ersattData(data), som kontrollerar samlingarnas giltighet och ersätter systemets befintliga data i sin helhet.
 
 Vid fel under inläsning eller ersättning förblir systemets befintliga data oförändrad.
 
 ### Sparning
 
-Filhanterare.spara(data) ansvarar för att serialisera systemets samlingar enligt det definierade filformatet.
+Filhanterare.spara(data) ansvarar för att serialisera systemets samlingar enligt filformat version 2.
 
-Zoner sparas med respektive zontypkod. Parkeringstillfällen sparas med referenser till fordonets registreringsnummer och zonens kod. Tidpunkter formateras genom Tidpunkt.formateraTidpunkt().
+Zoner sparas med respektive zontypkod och fordon med sin miljöklass. Parkeringstillfällen sparas med referenser till fordonets registreringsnummer och zonens kod. Tidpunkter formateras genom Tidpunkt.formateraTidpunkt().
 
 Parkeringstillfällenas lagrade avgifter, tillfällesnummer och statusvärden bibehålls. Ingen ny avgiftsberäkning utförs vid sparning.
 
@@ -235,6 +258,8 @@ Ogiltig avgift.
 
 Flera pågående parkeringstillfällen för samma fordon.
 
+Okänd miljöklass eller fel antal fält för versionen.
+
 Vid fel kastas FilformatFel med information om radnummer, där det är tillämpligt, samt orsak. Ingen data returneras från inläsningen och systemets befintliga data påverkas inte.
 
 ### Motivering av formatvalet
@@ -245,9 +270,9 @@ Genom att använda modellklassernas konstruktorer och valideringsmetoder undviks
 
 Filhanteraren ansvarar endast för tolkning, validering och serialisering av data. Parkeringssystemet ansvarar för att ersätta sitt eget tillstånd. Därmed behöver modulen storage/ inte importera logic/.
 
-Avgiften sparas i filen så att tidigare avgifter inte ändras om avgiftsreglerna ändras. Versionsraden gör det möjligt att utöka formatet och samtidigt behålla stöd för tidigare filversioner.
+Avgiften sparas i filen. En fil i version 2 behåller sina sparade avgifter, också om ett fordons miljöklass ändras senare (BB8). För en fil i version 1 gäller beställarbeslut 6: avgifterna räknas om med de nya reglerna, och beloppen i filen används inte. Versionsraden gör det möjligt att utöka formatet och samtidigt behålla stöd för tidigare filversioner.
 
-Version 2 (fylls i vid ÄB1): [nytt fält, standardvärde för version 1-filer]
+Version 2 (ÄB1): fordonsraderna har fältet miljoklass. När en fil i version 1 läses får fordonen miljöklassen Övrig, och avgifterna för Avslutade och Betalda tillfällen räknas om (BB6). En fil sparas alltid i version 2.
 
 ## 7. Designbeslut och ändringar
 
@@ -262,6 +287,13 @@ Version 2 (fylls i vid ÄB1): [nytt fält, standardvärde för version 1-filer]
 | 2026-12-04 | K8 nås via knappen Visa obetalda avgifter i V10, som öppnar den nya vyn V22. K9 nås via knappen Exportera CSV i V18. Menyraden och T03 är oförändrade. | Funktionerna hör till befintliga vyer: obetalda avgifter till tillfällena och exporten till dygnsrapporten. En oförändrad menyrad behåller samma mönster i alla vyer. | design-extern V10, V18, V22 och avsnitt 4, Parkeringssystem.obetaldaAvgifter, ui/ |
 | 2026-12-04 | CSV-formatet: semikolon som avgränsare, rubrikraden Plac;Fordon;Zon;Start;Slut;Avgift, Start och Slut alltid som ÅÅÅÅ-MM-DD HH:MM, avgiften som heltal utan "kr" och sista raden Summa;;;;;{summa}. En tom rapport har bara rubrikraden och Summa;;;;;0. Filen är UTF-8 med BOM, har CRLF som radslut och inga citattecken. | Semikolon och BOM gör att filen öppnas rätt i Excel med svenska inställningar. Fullständiga tidpunkter och avgifter utan "kr" gör värdena lätta att läsa in och summera. | storage/Rapportexport, design-extern V18 |
 | 2026-12-04 | Zontypen visas med sin kod (BOENDE). | Koden kommer från logikdelen och sparas i filen, och framtida zontyper visas utan ändring i ui/ (AK3.3). | design-extern V2, V3 och K01 |
+| 2026-12-04 | Ersätter beslutet 2026-11-17 om att sparade avgifter alltid bibehålls. När en fil i version 1 öppnas räknas avgifterna för Avslutade och Betalda tillfällen om med de nya reglerna, och beloppen i filen används inte. Filer i version 2 behåller sina sparade avgifter. | Beställarbeslut 6: de nya reglerna gäller alla tillfällen, också dem som redan är Avslutade eller Betalda. | Avsnitt 4 (Filhanterare.oppna, Filmigrering.migreraVersion1) och 6, storage/, logic/Filmigrering |
+| 2026-12-04 | Ett tillfälle som slutar exakt 00:00 hör till rapporten för sluttidens datum. Beslutet 2026-11-17 gäller nu slutgiltigt. | Beställarbeslut 5. Regel 1 i K4 styr bara avgiften: tillfället debiteras för dygnet före. | Avsnitt 5, logic/Dygnsrapport, design-extern V18 |
+| 2026-12-04 | Laddzon har registerkoden LADD och läggs till i Zontyps register: LADD → Laddzon. | Koden sparas i filen och visas i gränssnittet. Registret gör att inga andra klasser behöver ändras (AK3.3). | model/Laddzon, Zontyp.register, design-extern V3 |
+| 2026-12-04 | Avgiften räknas per kalenderdygn. A: 10 kr per påbörjad halvtimme, högst 160 kr. B: 5 kr per påbörjad halvtimme, högst 240 kr. Laddzon: 7,50 kr per halvtimme för de första 8 halvtimmarna och därefter 20 kr per halvtimme, högst 300 kr. El ger 50 % rabatt, men bara i Laddzon. Varje dygns avgift avrundas uppåt till hela kronor innan dygnen summeras. Boendes avgift är oförändrad. | ÄB1 och beställarbeslut 7. | Avsnitt 3–5, ZontypA, ZontypB, Laddzon, Parkeringstillfälle.beraknaAvgift |
+| 2026-12-04 | Filformat version 2: första raden är PARKERING;2, och fordonsraderna är regnr;beskrivning;miljoklass. Miljöklassen är El, Hybrid eller Övrig, och Övrig är standard. Filer i version 1 läses med miljöklassen Övrig, och avgifterna för Avslutade och Betalda tillfällen räknas om med de nya reglerna (BB6). Status, nummer och tider är oförändrade. Filer i version 2 behåller de sparade avgifterna. | ÄB1 kräver miljöklass i filen, och versionsraden skiljer formaten åt. | Avsnitt 4 och 6, storage/Filhanterare, storage/Radtolkning, logic/Filmigrering |
+| 2026-12-04 | Provisoriskt, i väntan på beställarens svar på Ö10.1: när sluttiden ändras på ett Avslutat tillfälle räknas avgiften med fordonets aktuella miljöklass. | Så länge frågan är öppen behöver ingen historisk miljöklass sparas på tillfället. | Parkeringstillfälle.andraSluttid, design-extern V16 |
+| 2026-12-04 | När ett fordons miljöklass ändras räknas tillfällen som redan är Avslutade eller Betalda inte om. | Beställarbeslut 8. | Fordon.andraMiljoklass, Parkeringssystem.andraFordon, design-extern V8 |
 
 ### När designen är klar: textversion för kodagenten
 
