@@ -3,7 +3,8 @@ import { useOppnaFil } from './useOppnaFil.js';
 import { useBekraftelse } from './useBekraftelse.js';
 import { feltext } from './feltext.js';
 import { filOppnad, filSparad } from './kvittotext.js';
-import { avslutaText, avslutaMedAndringarText } from './dialogtext.js';
+import { avslutaText, avslutaMedAndringarText, oppnaMedAndringarText } from './dialogtext.js';
+import { oppnaAvbrotsText } from './informationstext.js';
 import { sparaFil } from './sparaFil.js';
 
 export function useProgramflode(system) {
@@ -21,7 +22,7 @@ export function useProgramflode(system) {
     setFilnamn(namn);
     visaKvitto(filOppnad(namn, system), false);
     setVy((foregaende) => ({ ...foregaende, regnr: null, nyckel: foregaende.nyckel + 1 }));
-  }, visaFel);
+  }, visaFel, () => setMeddelande({ typ: 'neutral', text: oppnaAvbrotsText() }));
 
   function visaKvitto(text, osparat = true) {
     setOsparadeAndringar(osparat);
@@ -70,9 +71,17 @@ export function useProgramflode(system) {
     }
   }
 
+  function fragaOmOppna() {
+    if (osparadeAndringar) {
+      visaDialog(oppnaMedAndringarText(), filval.oppnaFilvaljare, 'Fortsätt utan att spara');
+    } else {
+      filval.oppnaFilvaljare();
+    }
+  }
+
   function valjVy(namn, regnr = null) {
     rensaMeddelande();
-    if (namn === 'Öppna') filval.oppnaFilvaljare();
+    if (namn === 'Öppna') fragaOmOppna();
     else if (namn === 'Spara') visaSpara();
     else if (namn === 'Avsluta') fragaOmAvslut();
     else {

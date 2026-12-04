@@ -17,3 +17,7 @@ export function avslutaMedAndringarText() {
 export function avslutaText() {
   return 'Vill du avsluta programmet?';
 }
+
+export function oppnaMedAndringarText() {
+  return 'Det finns osparade ändringar. Om du öppnar en annan fil försvinner de.';
+}

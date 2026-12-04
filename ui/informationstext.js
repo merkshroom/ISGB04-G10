@@ -13,3 +13,7 @@ export function tomRapportText() {
 export function avslutatText() {
   return 'Programmet är avslutat. Du kan nu stänga fliken.';
 }
+
+export function oppnaAvbrotsText() {
+  return 'Öppna avbröts. Data i programmet är oförändrade.';
+}

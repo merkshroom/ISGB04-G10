@@ -32,7 +32,8 @@ export default function App() {
     <div className="app-skal">
       <Rubrikrad osparadeAndringar={osparadeAndringar} />
       <Menyrad aktivVy={sparvy ? 'Spara' : aktivVy} onVal={valjVy} sparrad={Boolean(dialog) || avslutat} />
-      <Filvaljare filvaljareRef={filval.filvaljare} onChange={filval.oppnaFil} />
+      <Filvaljare filvaljareRef={filval.filvaljare} onChange={filval.oppnaFil}
+        onAvbrutet={filval.avbrytFilval} />
       <Meddelanderuta meddelande={meddelande?.text ?? ''} typ={meddelande?.typ} />
       <main inert={Boolean(dialog)}>
         <div hidden={sparvy || avslutat}>

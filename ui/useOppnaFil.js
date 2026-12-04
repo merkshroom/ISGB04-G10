@@ -1,13 +1,16 @@
 import { useRef } from 'react';
 import { Filhanterare } from '../storage/Filhanterare.js';
 
-export function useOppnaFil(system, onOppnad, onFel) {
+export function useOppnaFil(system, onOppnad, onFel, onAvbrutet) {
   const filvaljare = useRef(null);
 
   async function oppnaFil(event) {
     const falt = event.currentTarget;
     const fil = falt.files[0];
-    if (!fil) return;
+    if (!fil) {
+      onAvbrutet();
+      return;
+    }
     try {
       const data = await new Filhanterare().oppna(fil);
       system.ersattData(data);
@@ -23,5 +26,5 @@ export function useOppnaFil(system, onOppnad, onFel) {
     filvaljare.current.click();
   }
 
-  return { filvaljare, oppnaFil, oppnaFilvaljare };
+  return { filvaljare, oppnaFil, oppnaFilvaljare, avbrytFilval: onAvbrutet };
 }
