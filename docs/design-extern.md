@@ -7,6 +7,7 @@ Version 1.4, godkänd av PO 2026-12-03
 
 | Version | Datum | Ändring |
 |---|---|---|
+| 1.5 | 2026-12-04 | V2: zonlistan sorteras på zonkod i svensk alfabetisk ordning, med Å, Ä och Ö sist (PO-beslut 2026-12-04). |
 | 1.4 | 2026-12-02 | Nytt fel F23 (ogiltigt tecken i text) i V3, V4, V7 och V8, i avsnitt 4.5 och bland formatfelen i felordningen. Nytt meddelande F00 i avsnitt 4.5, som visas vid ett programfel. Noter om F20 och F22 har tillkommit i avsnitt 4.5. |
 | 1.3 | 2026-12-01 | F22 har inte längre citattecken kring zonkoden, och felet visar koden så som användaren skrev den. Sammanfattningen av Ö2 i avsnitt 1.4 nämner nu också när en zon läggs till och hänvisar till V3, V11, F09 och F22. I V20 har F08 fått två exempel på orsaker, med de texter programmet ger: en ogiltig zonkod och en dubblett av en zonkod som bara skiljer sig i stora och små bokstäver. F08 behåller {orsak} som platshållare. |
 | 1.2 | 2026-11-27 | Ö2 är besvarad (beställarbeslut 4 och PO-beslut 2026-11-27) och flyttad till de besvarade frågorna. Avsnitt 1.4 heter nu "Öppna frågor till beställaren" och har den nya frågan Ö8 (sluttid 00:00). F22 har fått sin text och gäller även en kod med bara mellanslag. V3 och V11 anger att en zonkod med små bokstäver tolkas med stora och visas med versaler, och att F09 gäller även när koden bara skiljer sig i skiftläge. V11 ger F22, och F22 står bland formatfelen i felordningen. K10 visar en rättad starttid som skiljer sig från den gamla, och avsnitt 4 räknar K10 bland texterna med illustrerade värden. T16 använder fordonsbeskrivningen "Röd Volvo" från design.md avsnitt 6. |
@@ -177,7 +178,7 @@ Tillfälle 6 slutar exakt 00:00. Vilket rapportdatum det hör till väntar på b
 - **Nås från:** menyvalet "Zoner".
 - **Indata:** inga. Knappen **Lägg till zon** öppnar V3. Radknapparna **Ändra** och **Ta bort** öppnar V4 och V5.
 - **Utdata:**
-  - Tabell med kolumnerna Zonkod, Gatunamn och Zontyp, sorterad på zonkod.
+  - Tabell med kolumnerna Zonkod, Gatunamn och Zontyp, sorterad på zonkod i svensk alfabetisk ordning (Å, Ä och Ö sist).
   - Varje zon visar sin zontyp (AK3.2). Alla zontyper visas i samma tabell på samma sätt, både A, B, Boende och framtida typer.
   - En tom lista visar T13.
 - **Felmeddelanden:** inga.
