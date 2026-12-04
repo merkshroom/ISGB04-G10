@@ -1,32 +1,56 @@
 import { useState } from 'react';
 import Fordonsformular from './Fordonsformular.jsx';
+import { fordonTillagt, fordonAndrat, fordonBorttaget } from './kvittotext.js';
 
-export default function Fordonsvy({ system, onAndring, onFel, onRensa }) {
-  const [visarFormular, setVisarFormular] = useState(false);
-  const fordon = system.fordon.sort((a, b) => a.regnr < b.regnr ? -1 : a.regnr > b.regnr ? 1 : 0);
+export default function Fordonsvy({ system, onAndring, onFel, onRensa, onBekrafta }) {
+  const [formular, setFormular] = useState(null);
+  const fordon = system.fordon.sort((a, b) => a.regnr.localeCompare(b.regnr, 'sv'));
 
   function spara(indata) {
-    const nyttFordon = system.laggTillFordon(indata.regnr, indata.beskrivning);
-    onAndring('K04', nyttFordon);
-    setVisarFormular(false);
+    if (formular.fordon) {
+      const andratFordon = system.andraFordon(formular.fordon.regnr, indata.beskrivning);
+      onAndring(fordonAndrat(andratFordon));
+    } else {
+      const nyttFordon = system.laggTillFordon(indata.regnr, indata.beskrivning);
+      onAndring(fordonTillagt(nyttFordon));
+    }
+    setFormular(null);
   }
 
-  function visaFormular(visa) {
+  function visaFormular(nasta) {
     onRensa();
-    setVisarFormular(visa);
+    setFormular(nasta);
+  }
+
+  function taBort(objekt) {
+    setFormular(null);
+    onBekrafta(`Ta bort fordonet ${objekt.regnr}? Betalda tillfällen för fordonet tas också bort. Det går inte att ångra.`, () => {
+      const antalFore = system.tillfallen.length;
+      system.taBortFordon(objekt.regnr);
+      onAndring(fordonBorttaget(objekt, antalFore - system.tillfallen.length));
+    });
   }
 
   return (
     <>
       {fordon.length === 0 && <p>Inga fordon finns. Välj Lägg till fordon.</p>}
       <table>
-        <thead><tr><th scope="col">Registreringsnummer</th><th scope="col">Beskrivning</th></tr></thead>
+        <thead><tr><th scope="col">Registreringsnummer</th><th scope="col">Beskrivning</th><td /></tr></thead>
         <tbody>
-          {fordon.map((f) => <tr key={f.regnr}><td>{f.regnr}</td><td>{f.beskrivning}</td></tr>)}
+          {fordon.map((f) => (
+            <tr key={f.regnr}>
+              <td>{f.regnr}</td><td>{f.beskrivning}</td>
+              <td className="radknappar">
+                <button type="button" onClick={() => visaFormular({ fordon: f })}>Ändra</button>
+                <button type="button" onClick={() => taBort(f)}>Ta bort</button>
+              </td>
+            </tr>
+          ))}
         </tbody>
       </table>
-      <button type="button" onClick={() => visaFormular(true)}>Lägg till fordon</button>
-      {visarFormular && <Fordonsformular onSpara={spara} onFel={onFel} onAvbryt={() => visaFormular(false)} />}
+      <button type="button" onClick={() => visaFormular({})}>Lägg till fordon</button>
+      {formular && <Fordonsformular key={formular.fordon?.regnr ?? 'ny'} fordon={formular.fordon}
+        onSpara={spara} onFel={onFel} onAvbryt={() => visaFormular(null)} />}
     </>
   );
 }

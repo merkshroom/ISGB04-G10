@@ -19,7 +19,9 @@ export async function oppnaRakneexempel() {
 
 export function tabellrader() {
   return within(screen.getByRole('table')).getAllByRole('row').slice(1)
-    .map((rad) => within(rad).getAllByRole('cell').map((cell) => cell.textContent));
+    .map((rad) => within(rad).getAllByRole('cell')
+      .filter((cell) => !cell.classList.contains('radknappar'))
+      .map((cell) => cell.textContent));
 }
 
 export function fyllZon(kod, gatunamn, zontyp) {
