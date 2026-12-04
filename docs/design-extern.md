@@ -7,14 +7,14 @@ Version 1.5 (för granskning av PO), 2026-12-04
 
 | Version | Datum | Ändring |
 |---|---|---|
-| 1.5 | 2026-12-04 | V2: zonlistan sorteras på zonkod i svensk alfabetisk ordning, med Å, Ä och Ö sist (PO-beslut 2026-12-04). Zontypen visas med sin kod, BOENDE i stället för Boende, i avsnitt 3 (Exempeldata och V2) och i 5.3, och V3 anger att alternativen i Zontyp visas med zontypens kod (PO-beslut 2026-12-04). K8: V10 har fått knappen Visa obetalda avgifter, som öppnar den nya vyn V22 Obetalda avgifter. K9: V18 har fått knappen Exportera CSV med fältet Filnamn och knapparna Exportera och Avbryt. Navigeringsöversikten i avsnitt 2 visar V22. Avsnitt 4 har nya texter i T04, T05 och T08 och de nya id:na T22 och K14 (PO-beslut 2026-12-04). |
+| 1.5 | 2026-12-04 | V2: zonlistan sorteras på zonkod i svensk alfabetisk ordning, med Å, Ä och Ö sist (PO-beslut 2026-12-04). Zontypen visas med sin kod, BOENDE i stället för Boende, i avsnitt 3 (Exempeldata och V2) och i 5.3, och V3 anger att alternativen i Zontyp visas med zontypens kod (PO-beslut 2026-12-04). K8: V10 har fått knappen Visa obetalda avgifter, som öppnar den nya vyn V22 Obetalda avgifter. K9: V18 har fått knappen Exportera CSV med fältet Filnamn och knapparna Exportera och Avbryt. Navigeringsöversikten i avsnitt 2 visar V22. Avsnitt 4 har nya texter i T04, T05 och T08 och de nya id:na T22 och K14 (PO-beslut 2026-12-04). Ö8 är besvarad (beställarbeslut 5) och flyttad till de besvarade frågorna i avsnitt 1.4, och raden under ändringsloggen säger att inga frågor är öppna. Meningen efter exempeldatan i avsnitt 3 säger att tillfälle 6 hör till rapporten för 2026-11-26, och exemplet under V18 visar båda raderna och Summa 120 kr. |
 | 1.4 | 2026-12-02 | Nytt fel F23 (ogiltigt tecken i text) i V3, V4, V7 och V8, i avsnitt 4.5 och bland formatfelen i felordningen. Nytt meddelande F00 i avsnitt 4.5, som visas vid ett programfel. Noter om F20 och F22 har tillkommit i avsnitt 4.5. |
 | 1.3 | 2026-12-01 | F22 har inte längre citattecken kring zonkoden, och felet visar koden så som användaren skrev den. Sammanfattningen av Ö2 i avsnitt 1.4 nämner nu också när en zon läggs till och hänvisar till V3, V11, F09 och F22. I V20 har F08 fått två exempel på orsaker, med de texter programmet ger: en ogiltig zonkod och en dubblett av en zonkod som bara skiljer sig i stora och små bokstäver. F08 behåller {orsak} som platshållare. |
 | 1.2 | 2026-11-27 | Ö2 är besvarad (beställarbeslut 4 och PO-beslut 2026-11-27) och flyttad till de besvarade frågorna. Avsnitt 1.4 heter nu "Öppna frågor till beställaren" och har den nya frågan Ö8 (sluttid 00:00). F22 har fått sin text och gäller även en kod med bara mellanslag. V3 och V11 anger att en zonkod med små bokstäver tolkas med stora och visas med versaler, och att F09 gäller även när koden bara skiljer sig i skiftläge. V11 ger F22, och F22 står bland formatfelen i felordningen. K10 visar en rättad starttid som skiljer sig från den gamla, och avsnitt 4 räknar K10 bland texterna med illustrerade värden. T16 använder fordonsbeskrivningen "Röd Volvo" från design.md avsnitt 6. |
 | 1.1 | 2026-11-20 | PO-beslut för Ö1 och Ö3–Ö7 är införda, och markeringarna "förslag" är borttagna. Avsnitt 1.4 innehåller bara Ö2. Alla exempel bygger på direktivets räkneexempel (tillfälle 1–8), som nu finns i avsnitt 3. V18 har fått ett exempel på Ö7. F23 heter nu F22, så numreringen saknar lucka. |
 | 1.0 | 2026-11-20 | Första utkast. |
 
-Den enda öppna frågan, Ö8, finns i avsnitt 1.4. Ö2 är besvarad (beställarbeslut 4).
+Det finns inga öppna frågor. Ö2 och Ö8 är besvarade (beställarbeslut 4 och 5), se avsnitt 1.4.
 
 ---
 
@@ -83,7 +83,7 @@ Därför visas avgift och status alltid tydligt, och det finns inget fält där 
 
 ### 1.4 Öppna frågor till beställaren
 
-- **Ö8 Rapportdatum vid sluttid 00:00.** Väntar på beställarens svar. Vilket rapportdatum hör ett tillfälle till om det slutar exakt 00:00? Provisoriskt PO-beslut (design.docx avsnitt 7, 2026-11-17): tillfället hamnar i rapporten för sluttidens datum.
+Inga öppna frågor.
 
 **Besvarade frågor**
 
@@ -95,6 +95,8 @@ Därför visas avgift och status alltid tydligt, och det finns inget fält där 
   - Samma jämförelse gäller när en zon läggs till, när ett tillfälle startas och när en fil öppnas.
 
   Se V3, V11, F09 och F22.
+
+- **Ö8 Rapportdatum vid sluttid 00:00.** Besvarad i beställarbeslut 5. Ett tillfälle som slutar exakt 00:00 hör till rapporten för sluttidens datum. Tillfälle 6 (2026-11-25 23:00 till 2026-11-26 00:00) står alltså i rapporten för 2026-11-26. Avgiften påverkas inte: tillfället debiteras för dygnet före och kostar 30 kr. Se V18.
 
 ---
 
@@ -155,7 +157,7 @@ Felmeddelanden anges med id. Den ordagranna texten finns i avsnitt 4.
 | 7 | AAA 111 | A1 | 2026-11-26 07:30 | – | Pågående | – |
 | 8 | CCC 333 | A1 | 2026-11-24 07:00 | 2026-11-24 08:10 | Betalt | 40 kr |
 
-Tillfälle 6 slutar exakt 00:00. Vilket rapportdatum det hör till väntar på beställarens svar, så det finns inte med i något rapportexempel.
+Tillfälle 6 slutar exakt 00:00. Enligt beställarbeslut 5 hör det till rapporten för sluttidens datum, alltså Dygnsrapport 2026-11-26.
 
 **Fält som återkommer i flera vyer**
 
@@ -438,14 +440,17 @@ Dygnsrapport 2026-11-24
 Filnamn [dygnsrapport-2026-11-24.csv]  [Exportera] [Avbryt]
 ```
 
-**Exempel på Start som ligger ett annat datum.** Utdraget visar bara raden för tillfälle 4 i Dygnsrapport 2026-11-26. Summaraden är utelämnad eftersom tillfälle 6 inte tas med (se Exempeldata).
+**Exempel på Start som ligger ett annat datum.** Utdraget visar Dygnsrapport 2026-11-26.
 
 ```
 ┌──────┬─────────┬─────┬──────────────────┬───────┬────────┐
 │ Plac │ Fordon  │ Zon │ Start            │ Slut  │ Avgift │
 ├──────┼─────────┼─────┼──────────────────┼───────┼────────┤
 │ 1    │ DDD 444 │ BO  │ 2026-11-24 18:00 │ 09:00 │  90 kr │
-└──────┴─────────┴─────┴──────────────────┴───────┴────────┘
+│ 2    │ CCC 333 │ BO  │ 2026-11-25 23:00 │ 00:00 │  30 kr │
+├──────┴─────────┴─────┴──────────────────┴───────┼────────┤
+│ Summa                                           │ 120 kr │
+└─────────────────────────────────────────────────┴────────┘
 ```
 
 ### V19 Spara
