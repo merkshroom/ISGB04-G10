@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import Fordonsformular from './Fordonsformular.jsx';
 import { fordonTillagt, fordonAndrat, fordonBorttaget } from './kvittotext.js';
+import { taBortFordonText } from './dialogtext.js';
 
-export default function Fordonsvy({ system, onAndring, onFel, onRensa, onBekrafta }) {
+export default function Fordonsvy({ system, onAndring, onFel, onRensa, onBekrafta, onTillfallen }) {
   const [formular, setFormular] = useState(null);
   const fordon = system.fordon.sort((a, b) => a.regnr.localeCompare(b.regnr, 'sv'));
 
@@ -24,7 +25,7 @@ export default function Fordonsvy({ system, onAndring, onFel, onRensa, onBekraft
 
   function taBort(objekt) {
     setFormular(null);
-    onBekrafta(`Ta bort fordonet ${objekt.regnr}? Betalda tillfällen för fordonet tas också bort. Det går inte att ångra.`, () => {
+    onBekrafta(taBortFordonText(objekt), () => {
       const antalFore = system.tillfallen.length;
       system.taBortFordon(objekt.regnr);
       onAndring(fordonBorttaget(objekt, antalFore - system.tillfallen.length));
@@ -41,6 +42,7 @@ export default function Fordonsvy({ system, onAndring, onFel, onRensa, onBekraft
             <tr key={f.regnr}>
               <td>{f.regnr}</td><td>{f.beskrivning}</td>
               <td className="radknappar">
+                <button type="button" onClick={() => onTillfallen(f.regnr)}>Tillfällen</button>
                 <button type="button" onClick={() => visaFormular({ fordon: f })}>Ändra</button>
                 <button type="button" onClick={() => taBort(f)}>Ta bort</button>
               </td>

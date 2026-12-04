@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Regelfel } from '../model/Regelfel.js';
 
-export function useInmatningsformular({ onSpara, onAvbryt, onFel }) {
+export function useInmatningsformular({ onSpara, onAvbryt, onFel, faltetiketter }) {
   const formularRef = useRef(null);
   const [felFalt, setFelFalt] = useState(null);
 
@@ -12,7 +12,7 @@ export function useInmatningsformular({ onSpara, onAvbryt, onFel }) {
     } catch (fel) {
       const falt = faltForFel(fel);
       setFelFalt(falt);
-      onFel(fel);
+      onFel(fel, undefined, faltetiketter);
       if (falt) formularRef.current.elements.namedItem(falt)?.focus();
     }
   }
@@ -29,6 +29,9 @@ export function useInmatningsformular({ onSpara, onAvbryt, onFel }) {
 
 function faltForFel(fel) {
   if (!(fel instanceof Regelfel)) return null;
-  const kodTillFalt = { F07: 'regnr', F10: 'regnr', F09: 'zonkod', F22: 'zonkod' };
+  const kodTillFalt = {
+    F01: 'regnr', F07: 'regnr', F10: 'regnr', F03: 'zonkod', F09: 'zonkod',
+    F22: 'zonkod', F02: 'klockslag', F18: 'datum', F19: 'klockslag',
+  };
   return fel.varden.falt ?? kodTillFalt[fel.kod] ?? null;
 }

@@ -1,12 +1,13 @@
 import { Regelfel } from '../model/Regelfel.js';
 
-export function feltext(fel, filnamn) {
+export function feltext(fel, filnamn, etiketter = {}) {
   if (!(fel instanceof Regelfel)) return programfeltext(fel);
   const mall = felmallar()[fel.kod];
   if (!mall) return programfeltext(fel);
   const faltetiketter = {
     zonkod: 'Zonkod', gatunamn: 'Gatunamn', zontyp: 'Zontyp', regnr: 'Registreringsnummer',
     beskrivning: 'Beskrivning', datum: 'Datum', klockslag: 'Klockslag',
+    ...etiketter,
   };
   const varden = { ...fel.varden, filnamn };
   if (varden.falt) varden.falt = faltetiketter[varden.falt];

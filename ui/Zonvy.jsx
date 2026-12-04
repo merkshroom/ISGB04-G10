@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Zonformular from './Zonformular.jsx';
 import { zonTillagd, zonAndrad, zonBorttagen } from './kvittotext.js';
+import { taBortZonText } from './dialogtext.js';
 
 export default function Zonvy({ system, onAndring, onFel, onRensa, onBekrafta }) {
   const [formular, setFormular] = useState(null);
@@ -24,7 +25,7 @@ export default function Zonvy({ system, onAndring, onFel, onRensa, onBekrafta })
 
   function taBort(zon) {
     setFormular(null);
-    onBekrafta(`Ta bort zonen ${zon.kod} ${zon.gatunamn} (${zon.zontyp.kod})? Betalda tillfällen i zonen tas också bort. Det går inte att ångra.`, () => {
+    onBekrafta(taBortZonText(zon), () => {
       const antalFore = system.tillfallen.length;
       system.taBortZon(zon.kod);
       onAndring(zonBorttagen(zon, antalFore - system.tillfallen.length));

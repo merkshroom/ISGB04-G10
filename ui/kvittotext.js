@@ -25,3 +25,15 @@ export function fordonBorttaget(fordon, antal) {
 export function filOppnad(filnamn, system) {
   return `Klart: Filen ${filnamn} har öppnats: ${system.zoner.length} zoner, ${system.fordon.length} fordon och ${system.tillfallen.length} tillfällen.`;
 }
+
+export function tillfalleStartat(tillfalle) {
+  return `Klart: Tillfälle ${tillfalle.nr} har startats för ${tillfalle.fordon.regnr} i zon ${tillfalle.zon.kod}.`;
+}
+
+export function tillfalleAvslutat(tillfalle) {
+  return `Klart: Tillfälle ${tillfalle.nr} har avslutats. Avgift: ${tillfalle.avgift} kr.`;
+}
+
+export function betalningRegistrerad(tillfalle) {
+  return `Klart: Betalning har registrerats för tillfälle ${tillfalle.nr}.`;
+}

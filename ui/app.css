@@ -85,6 +85,7 @@
 .formular-knappar {
   display: flex;
   gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .app-skal td.radknappar {
@@ -114,4 +115,19 @@
 
 .app-skal button:disabled {
   cursor: default;
+}
+
+.app-skal [aria-current="step"] {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.app-skal dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+}
+
+.app-skal dd {
+  margin: 0;
 }

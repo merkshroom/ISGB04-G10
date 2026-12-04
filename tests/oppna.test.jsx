@@ -4,6 +4,7 @@ import { File } from 'node:buffer';
 import { afterEach, expect, test } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import App from '../ui/App.jsx';
+import { tabellrader } from './uiTesthjalp.js';
 
 afterEach(cleanup);
 
@@ -44,6 +45,6 @@ test('test_AK6_1_oppna', async () => {
   ]);
   const rader = within(tabell).getAllByRole('row').slice(1);
   expect(rader).toHaveLength(8);
-  expect(rader.map((rad) => within(rad).getAllByRole('cell').map((cell) => cell.textContent)))
+  expect(tabellrader())
     .toEqual(forvantadeTillfallen());
 });

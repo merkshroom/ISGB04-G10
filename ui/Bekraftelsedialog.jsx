@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef } from 'react';
 
-export default function Bekraftelsedialog({ text, onBekrafta, onAvbryt }) {
+export default function Bekraftelsedialog({ text, knapptext, onBekrafta, onAvbryt }) {
   const avbrytRef = useRef(null);
   const taBortRef = useRef(null);
   const textId = useId();
@@ -28,7 +28,7 @@ export default function Bekraftelsedialog({ text, onBekrafta, onAvbryt }) {
         className="bekraftelsedialog" onKeyDown={hanteraTangent}>
         <p id={textId}>{text}</p>
         <div className="formular-knappar">
-          <button ref={taBortRef} type="button" onClick={onBekrafta}>Ta bort</button>
+          <button ref={taBortRef} type="button" onClick={onBekrafta}>{knapptext}</button>
           <button ref={avbrytRef} type="button" onClick={onAvbryt}>Avbryt</button>
         </div>
       </div>
