@@ -7,7 +7,7 @@ Version 1.4, godkänd av PO 2026-12-03
 
 | Version | Datum | Ändring |
 |---|---|---|
-| 1.5 | 2026-12-04 | V2: zonlistan sorteras på zonkod i svensk alfabetisk ordning, med Å, Ä och Ö sist (PO-beslut 2026-12-04). |
+| 1.5 | 2026-12-04 | V2: zonlistan sorteras på zonkod i svensk alfabetisk ordning, med Å, Ä och Ö sist (PO-beslut 2026-12-04). Zontypen visas med sin kod, BOENDE i stället för Boende, i avsnitt 3 (Exempeldata och V2) och i 5.3 (PO-beslut 2026-12-04). K8: V10 har fått knappen Visa obetalda avgifter, som öppnar den nya vyn V22 Obetalda avgifter. K9: V18 har fått knappen Exportera CSV med fältet Filnamn och knapparna Exportera och Avbryt. Navigeringsöversikten i avsnitt 2 visar V22. Avsnitt 4 har nya texter i T04, T05 och T08 och de nya id:na T22 och K14 (PO-beslut 2026-12-04). |
 | 1.4 | 2026-12-02 | Nytt fel F23 (ogiltigt tecken i text) i V3, V4, V7 och V8, i avsnitt 4.5 och bland formatfelen i felordningen. Nytt meddelande F00 i avsnitt 4.5, som visas vid ett programfel. Noter om F20 och F22 har tillkommit i avsnitt 4.5. |
 | 1.3 | 2026-12-01 | F22 har inte längre citattecken kring zonkoden, och felet visar koden så som användaren skrev den. Sammanfattningen av Ö2 i avsnitt 1.4 nämner nu också när en zon läggs till och hänvisar till V3, V11, F09 och F22. I V20 har F08 fått två exempel på orsaker, med de texter programmet ger: en ogiltig zonkod och en dubblett av en zonkod som bara skiljer sig i stora och små bokstäver. F08 behåller {orsak} som platshållare. |
 | 1.2 | 2026-11-27 | Ö2 är besvarad (beställarbeslut 4 och PO-beslut 2026-11-27) och flyttad till de besvarade frågorna. Avsnitt 1.4 heter nu "Öppna frågor till beställaren" och har den nya frågan Ö8 (sluttid 00:00). F22 har fått sin text och gäller även en kod med bara mellanslag. V3 och V11 anger att en zonkod med små bokstäver tolkas med stora och visas med versaler, och att F09 gäller även när koden bara skiljer sig i skiftläge. V11 ger F22, och F22 står bland formatfelen i felordningen. K10 visar en rättad starttid som skiljer sig från den gamla, och avsnitt 4 räknar K10 bland texterna med illustrerade värden. T16 använder fordonsbeskrivningen "Röd Volvo" från design.md avsnitt 6. |
@@ -112,8 +112,9 @@ V2 Zoner  V6 Fordon    V10 Tillfällen    V18 Dygnsrapport  V19 Spara V20 Öppna
   │         │              │                                                   │
   ├ V3 Lägg till zon       ├ V11 Starta tillfälle                              ▼
   ├ V4 Ändra zon           ├ V17 Tillfällen för ett fordon ──┐            Avslutat
-  └ V5 Ta bort zon         └ V12 Hantera tillfälle Nr ◄──────┘          (fliken kan
-            │                    ├ V13 Avsluta tillfälle                  stängas)
+  │                        ├ V22 Obetalda avgifter           │          (fliken kan
+  └ V5 Ta bort zon         └ V12 Hantera tillfälle Nr ◄──────┘            stängas)
+            │                    ├ V13 Avsluta tillfälle
             ├ V7 Lägg till fordon├ V14 Registrera betalning
             ├ V8 Ändra fordon    ├ V15 Rätta starttid
             ├ V9 Ta bort fordon  └ V16 Ändra sluttid
@@ -141,7 +142,7 @@ V2 Zoner  V6 Fordon    V10 Tillfällen    V18 Dygnsrapport  V19 Spara V20 Öppna
 
 Felmeddelanden anges med id. Den ordagranna texten finns i avsnitt 4.
 
-**Exempeldata.** Alla exempel och skisser bygger på direktivets räkneexempel, med zonerna A1 Torggatan (A), B2 Pendlarvägen (B) och BO Strandvägen (Boende):
+**Exempeldata.** Alla exempel och skisser bygger på direktivets räkneexempel, med zonerna A1 Torggatan (A), B2 Pendlarvägen (B) och BO Strandvägen (BOENDE):
 
 | Nr | Fordon | Zon | Start | Slut | Status | Avgift |
 |---|---|---|---|---|---|---|
@@ -179,7 +180,7 @@ Tillfälle 6 slutar exakt 00:00. Vilket rapportdatum det hör till väntar på b
 - **Indata:** inga. Knappen **Lägg till zon** öppnar V3. Radknapparna **Ändra** och **Ta bort** öppnar V4 och V5.
 - **Utdata:**
   - Tabell med kolumnerna Zonkod, Gatunamn och Zontyp, sorterad på zonkod i svensk alfabetisk ordning (Å, Ä och Ö sist).
-  - Varje zon visar sin zontyp (AK3.2). Alla zontyper visas i samma tabell på samma sätt, både A, B, Boende och framtida typer.
+  - Varje zon visar sin zontyp (AK3.2). Alla zontyper visas i samma tabell på samma sätt, både A, B, BOENDE och framtida typer.
   - En tom lista visar T13.
 - **Felmeddelanden:** inga.
 
@@ -190,7 +191,7 @@ Zoner                                               [Lägg till zon]
 ├────────┼───────────────┼─────────┼────────────────────────┤
 │ A1     │ Torggatan     │ A       │ [Ändra] [Ta bort]      │
 │ B2     │ Pendlarvägen  │ B       │ [Ändra] [Ta bort]      │
-│ BO     │ Strandvägen   │ Boende  │ [Ändra] [Ta bort]      │
+│ BO     │ Strandvägen   │ BOENDE  │ [Ändra] [Ta bort]      │
 └────────┴───────────────┴─────────┴────────────────────────┘
 Lägg till zon
  Zonkod        Gatunamn          Zontyp
@@ -276,6 +277,7 @@ Lägg till zon
 - **Indata:** inga.
   - Knappen **Starta tillfälle** öppnar V11.
   - Knappen **Visa tillfällen för ett fordon** öppnar V17.
+  - Knappen **Visa obetalda avgifter** öppnar V22.
   - Radknappen **Välj** öppnar V12 för det tillfället.
 - **Utdata:**
   - Tabell med kolumnerna Nr, Fordon, Zon, Start, Slut, Avgift och Status, sorterad på Nr.
@@ -285,7 +287,7 @@ Lägg till zon
 - **Felmeddelanden:** inga.
 
 ```
-Tillfällen                 [Starta tillfälle] [Visa tillfällen för ett fordon]
+Tillfällen                 [Starta tillfälle] [Visa tillfällen för ett fordon] [Visa obetalda avgifter]
 ┌────┬─────────┬─────┬──────────────────┬──────────────────┬────────┬───────────┬────────┐
 │ Nr │ Fordon  │ Zon │ Start            │ Slut             │ Avgift │ Status    │        │
 ├────┼─────────┼─────┼──────────────────┼──────────────────┼────────┼───────────┼────────┤
@@ -406,6 +408,7 @@ Tillfälle 3
 - **Indata:**
   - **Datum:** ÅÅÅÅ-MM-DD.
   - Knappen **Visa rapport**.
+  - Knappen **Exportera CSV** syns när en rapport visas. Den öppnar fältet **Filnamn**, förifyllt med dygnsrapport-{datum}.csv (till exempel dygnsrapport-2026-11-24.csv), och knapparna **Exportera** och **Avbryt**. Filen hämtas ned via webbläsaren.
 - **Utdata:**
   - Rubriken T18.
   - Tabell med kolumnerna Plac, Fordon, Zon, Start, Slut och Avgift och en summarad "Summa".
@@ -413,7 +416,8 @@ Tillfälle 3
   - Rapporten tar med tillfällen med status Avslutat eller Betalt vars sluttid ligger på det valda datumet. Pågående tillfällen visas inte.
   - Start visas som klockslag (HH:MM) när starten ligger på rapportdatumet, och annars som "ÅÅÅÅ-MM-DD HH:MM". Slut visas alltid som klockslag.
   - Om inga tillfällen ingår visas T19 och summaraden "Summa 0 kr". Det är inget fel.
-- **Felmeddelanden:** F18, F20.
+  - Efter Exportera visas kvitto K14. Exporten ändrar inga data och tänder inte indikatorn "● Osparade ändringar". Efter Avbryt stängs fältet utan export.
+- **Felmeddelanden:** F18, F20. Vid export: F20 (tomt filnamn) och F21 (exporten misslyckades).
 
 ```
 Dygnsrapport                     Datum [2026-11-24]  [Visa rapport]
@@ -429,6 +433,9 @@ Dygnsrapport 2026-11-24
 ├──────┴─────────┴─────┴───────┴───────┼────────┤
 │ Summa                                │ 280 kr │
 └──────────────────────────────────────┴────────┘
+[Exportera CSV]
+
+Filnamn [dygnsrapport-2026-11-24.csv]  [Exportera] [Avbryt]
 ```
 
 **Exempel på Start som ligger ett annat datum.** Utdraget visar bara raden för tillfälle 4 i Dygnsrapport 2026-11-26. Summaraden är utelämnad eftersom tillfälle 6 inte tas med (se Exempeldata).
@@ -475,6 +482,27 @@ Dygnsrapport 2026-11-24
   - Avbryt leder tillbaka till föregående vy utan ändringar.
 - **Felmeddelanden:** F21, om sparandet misslyckas. Då avslutas programmet inte.
 
+### V22 Obetalda avgifter
+
+- **Nås från:** V10, knappen "Visa obetalda avgifter".
+- **Indata:** inga. Knappen **Tillbaka** leder till V10.
+- **Utdata:**
+  - Vyrubriken "Obetalda avgifter".
+  - Tabell med kolumnerna Fordon, Tillfällen och Summa. Raderna visas i den ordning logikdelen levererar dem.
+  - Fordon visas som registreringsnumret, Tillfällen som tillfällenas nummer åtskilda med kommatecken (till exempel "3, 6") och Summa som heltal med "kr" (till exempel "70 kr").
+  - En tom lista visar T22.
+- **Felmeddelanden:** inga.
+
+```
+Obetalda avgifter                                   [Tillbaka]
+┌─────────┬────────────┬────────┐
+│ Fordon  │ Tillfällen │ Summa  │
+├─────────┼────────────┼────────┤
+│ DDD 444 │ 4          │ 90 kr  │
+│ CCC 333 │ 3, 6       │ 70 kr  │
+└─────────┴────────────┴────────┘
+```
+
 ---
 
 ## 4 Texter och felmeddelanden (ordagrant, så som de visas)
@@ -495,11 +523,11 @@ Exempelvärdena följer räkneexemplet i avsnitt 3. Fyra texter beskriver lägen
 | T01 | Parkeringsavgifterna – Älvstranden Parkering |
 | T02 | ● Osparade ändringar |
 | T03 | Menyval: Start · Zoner · Fordon · Tillfällen · Dygnsrapport · Spara · Öppna · Avsluta |
-| T04 | Vyrubriker: Start · Zoner · Lägg till zon · Ändra zon · Fordon · Lägg till fordon · Ändra fordon · Tillfällen · Starta tillfälle · Tillfälle {3} · Avsluta tillfälle {3} · Rätta starttid för tillfälle {3} · Ändra sluttid för tillfälle {3} · Tillfällen för ett fordon · Dygnsrapport · Spara · Öppna · Avsluta |
-| T05 | Knappar: Lägg till zon · Lägg till fordon · Lägg till · Ändra · Ta bort · Tillfällen · Starta tillfälle · Starta · Visa tillfällen för ett fordon · Välj · Avsluta tillfälle · Registrera betalning · Rätta starttid · Ändra sluttid · Tillbaka · Visa · Visa rapport · Spara till fil · Fortsätt utan att spara · Spara och avsluta · Avsluta utan att spara · Avsluta · Avbryt |
+| T04 | Vyrubriker: Start · Zoner · Lägg till zon · Ändra zon · Fordon · Lägg till fordon · Ändra fordon · Tillfällen · Starta tillfälle · Tillfälle {3} · Avsluta tillfälle {3} · Rätta starttid för tillfälle {3} · Ändra sluttid för tillfälle {3} · Tillfällen för ett fordon · Dygnsrapport · Spara · Öppna · Avsluta · Obetalda avgifter |
+| T05 | Knappar: Lägg till zon · Lägg till fordon · Lägg till · Ändra · Ta bort · Tillfällen · Starta tillfälle · Starta · Visa tillfällen för ett fordon · Välj · Avsluta tillfälle · Registrera betalning · Rätta starttid · Ändra sluttid · Tillbaka · Visa · Visa rapport · Spara till fil · Fortsätt utan att spara · Spara och avsluta · Avsluta utan att spara · Avsluta · Avbryt · Visa obetalda avgifter · Exportera CSV · Exportera |
 | T06 | Fältetiketter: Zonkod · Gatunamn · Zontyp · Registreringsnummer · Beskrivning · Fordon · Zon · Startdatum · Starttid · Slutdatum · Sluttid · Datum · Filnamn |
 | T07 | Platshållare: "ÅÅÅÅ-MM-DD" · "HH:MM" · "AAA 111" · "Välj zontyp" |
-| T08 | Kolumnrubriker: Zonkod · Gatunamn · Zontyp · Registreringsnummer · Beskrivning · Nr · Fordon · Zon · Start · Slut · Avgift · Status · Plac |
+| T08 | Kolumnrubriker: Zonkod · Gatunamn · Zontyp · Registreringsnummer · Beskrivning · Nr · Fordon · Zon · Start · Slut · Avgift · Status · Plac · Tillfällen · Summa |
 | T09 | Statustexter: Pågående · Avslutat · Betalt. Tom cell: – |
 
 ### 4.2 Informationstexter
@@ -518,6 +546,7 @@ Exempelvärdena följer räkneexemplet i avsnitt 3. Fyra texter beskriver lägen
 | T19 | Inga avslutade tillfällen detta datum. |
 | T20 | Öppna avbröts. Data i programmet är oförändrade. |
 | T21 | Programmet är avslutat. Du kan nu stänga fliken. |
+| T22 | Inga obetalda avgifter. |
 
 ### 4.3 Bekräftelsedialoger
 
@@ -547,6 +576,7 @@ Exempelvärdena följer räkneexemplet i avsnitt 3. Fyra texter beskriver lägen
 | K11 | Sluttiden för tillfälle {4} har ändrats. Ny avgift: {90} kr (tidigare {tidigare avgift} kr). |
 | K12 | Data har sparats till {parkering.txt}. |
 | K13 | Filen {parkering.txt} har öppnats: {3} zoner, {4} fordon och {8} tillfällen. |
+| K14 | Dygnsrapporten för {2026-11-24} har exporterats till {dygnsrapport-2026-11-24.csv}. |
 
 ### 4.5 Felmeddelanden (prefix "Fel:")
 
@@ -612,7 +642,7 @@ Om ett fält kan ge flera fel visas bara det första, i den här ordningen: F20 
 - Alla huvudvyer följer samma mönster: först en lista, sedan en knapp som öppnar ett formulär under listan, sedan den primära knappen och Avbryt, och sist ett kvitto eller fel i meddelanderutan.
 - Ändra och Ta bort fungerar på samma sätt för zoner och fordon.
 - Datum och klockslag matas alltid in i två separata fält med samma platshållare.
-- Alla zontyper, både A, B, Boende och framtida typer, hanteras i samma vyer, listor och rapport. Listan över zontyper hämtas från logikdelen, så en ny zontyp kräver ingen ny vy och inget nytt menyval.
+- Alla zontyper, både A, B, BOENDE och framtida typer, hanteras i samma vyer, listor och rapport. Listan över zontyper hämtas från logikdelen, så en ny zontyp kräver ingen ny vy och inget nytt menyval.
 - Knapparnas text upprepar operationens namn ("Avsluta tillfälle", "Ändra sluttid"), så att användaren lär sig ett ord per operation. Tillfällen avslutas alltid med knappen "Avsluta tillfälle", så att det inte förväxlas med menyvalet "Avsluta".
 
 ### 5.4 Konsekvent utseende och beteende
