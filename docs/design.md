@@ -138,7 +138,29 @@ Ett parkeringstillfälle som avslutas exakt vid midnatt debiteras inte för det 
 
 Dygnsrapporten omfattar avslutade och betalda parkeringstillfällen vars sluttid ligger på angivet datum. Tillfällena sorteras på avgift i fallande ordning, därefter på starttid och registreringsnummer i stigande ordning. Rapporten innehåller även summan av tillfällenas avgifter. Tidigare lagrade avgifter används utan ny avgiftsberäkning.
 
-## 6. Filformat K5
+### Räkneexemplet steg för steg
+
+Genomgången använder direktivets ursprungliga regler, före ÄB1. Tillfället delas upp per kalenderdygn. Varje dygn räknas för sig, och sedan läggs dygnen ihop.
+
+Tillfälle 1, A1: 120 min = 2 timmar × 20 kr = 40 kr.
+
+Tillfälle 2, A1: 690 min = 12 timmar × 20 kr = 240 kr, men dygnstaket ger 160 kr.
+
+Tillfälle 3, B2: den 24/11 90 min = 2 timmar = 20 kr, den 25/11 75 min = 2 timmar = 20 kr, totalt 40 kr.
+
+Tillfälle 4, Boende: berör 3 dygn × 30 kr = 90 kr.
+
+Tillfälle 5, B2: 240 min = 4 timmar × 10 kr = 40 kr.
+
+Tillfälle 6, Boende: 1 dygn = 30 kr. Det slutar 00:00, så den 26/11 räknas inte.
+
+Tillfälle 7: pågår fortfarande och har därför ingen avgift.
+
+Tillfälle 8, A1: 70 min = 2 timmar × 20 kr = 40 kr.
+
+Dygnsrapport 2026-11-24: tillfälle 1, 2, 5 och 8 avslutades den 24/11. Sorterat på avgift och vid lika avgift på starttid: BBB 222 (160 kr), CCC 333 (40 kr), AAA 111 (40 kr), AAA 111 (40 kr). Summa 280 kr.
+
+Resultat: algoritmen ger samma avgifter och samma rapport som direktivets facit, så ingenting behövde justeras.
 
 ## 6. Filformat K5
 
