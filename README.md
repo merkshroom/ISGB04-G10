@@ -4,7 +4,13 @@ Fastighetsbolaget Älvstranden Parkering i Hammarö driver ett tiotal små parke
 
 ## Kom igång
 
-Körmiljö: Node.js 22 LTS eller senare.
+Körmiljö: Node.js 22 LTS (22.13 eller senare), 24 LTS eller 26 och senare.
+
+Installera beroendena en gång, i projektets rotmapp, innan programmet startas eller testas första gången:
+
+```sh
+npm ci
+```
 
 Starta:
 
@@ -12,11 +18,19 @@ Starta:
 npm run start
 ```
 
+Öppna sedan adressen som visas i terminalen, normalt <http://localhost:5173/>. Avsluta servern med Ctrl+C.
+
 Testa:
 
 ```sh
 npm test
 ```
+
+I Windows ska testerna köras från en sökväg med stor enhetsbokstav (`C:\...`, inte `c:\...`). Annars kan Vitest ge felet "failed to find the current suite" för alla testfiler.
+
+## Beställarbeslut
+
+Beställarens svar på gruppens frågor gäller som tillägg till kravspecen och finns i [docs/bestallarbeslut.docx](docs/bestallarbeslut.docx).
 
 ## Filformat (K5)
 
