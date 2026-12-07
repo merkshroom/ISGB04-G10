@@ -133,7 +133,7 @@ Ett program för Älvstranden Parkering där parkeringsvakten lägger upp zoner 
 
 ### PO-beslut under implementationen (2026-11-27)
 
-- Tidpunkter hanteras i UTC (Tidpunkt), så att varje kalenderdygn har 1440 minuter oberoende av tidszon. 24:00 nekas tills vidare (öppen fråga 3 i testprotokollet).
+- Tidpunkter hanteras i UTC (Tidpunkt), så att varje kalenderdygn har 1440 minuter oberoende av tidszon. 24:00 nekas.
 - Registreringsnummer: bara A–Z. Gatunamn och beskrivning med bara blanktecken räknas som tomma.
 - Parkeringssystem tar emot tider som text "ÅÅÅÅ-MM-DD HH:MM" och tolkar dem med Tidpunkt.tolkaTidpunkt.
 - Hämtning och listning av ett objekt som inte finns ger undantag. listaTillfallen sorteras på nummer.
@@ -214,11 +214,7 @@ Uppdaterat 2026-12-07 kl. 12:10. Testsviten på main: 129 gröna, 0 röda. På i
 
 ## 5 Öppna frågor
 
-| # | Fråga | Till | Påverkar |
-|---|---|---|---|
-| 1 | Sluttid lika med starttid: 0 kr eller nekas? design.md säger 0 kr. (Testprotokollets fråga 1) | Beställaren | beraknaAvgift, X3 |
-| 2 | Är 24:00 ett giltigt klockslag? Provisoriskt nekas det. (Testprotokollets fråga 3) | Beställaren | Tidpunkt, TF26 |
-| 3 | Versionsraden i design-extern säger "för granskning av PO". Löst i version 1.7, som är godkänd men inte sammanslagen (se avsnitt 4). Stryks när PR:n för design-extern-1.7 är sammanslagen | PO | design-extern.md rad 4 |
+Inga öppna frågor.
 
 Status 2026-12-07: Ö2, Ö8 och Ö10.1 är besvarade (beställarbeslut 4, 5 och 9).
 
@@ -228,7 +224,7 @@ Status 2026-12-07: Ö2, Ö8 och Ö10.1 är besvarade (beställarbeslut 4, 5 och 
 
 **Före Lab 3b (7 dec 23:59), i den här ordningen**
 
-1. **PR:er för `issue-10-K10-ab1` och `design-extern-1.7`** till main. Båda grenarna har main intagen och kan öppnas nu. Den PR som slås ihop sist får en konflikt i docs/ai-logg.md (båda har nya rader sist); behåll alla rader i tidsordning. Kör `npm.cmd test` efter sammanslagningen. Öppen fråga 3 stryks när 1.7 är sammanslagen.
+1. **PR:er för `issue-10-K10-ab1` och `design-extern-1.7`** till main. Båda grenarna har main intagen och kan öppnas nu. Den PR som slås ihop sist får en konflikt i docs/ai-logg.md (båda har nya rader sist); behåll alla rader i tidsordning. Kör `npm.cmd test` efter sammanslagningen.
 2. **TF72:** PO valde alternativ A 2026-12-07: gruppen kör den manuella granskningen mot aktuell main och fyller i verkligt resultat. Kända avvikelser: knappen Visa tillfällen för ett fordon i V10, V17 utan fält, Visa, T17 och fel, förslagslistor i V11 och V17, F20 för filnamn i ui/ (medveten), LF i sparade filer (PO-beslut). T15 åtgärdades i #8. ÄB1-delarna i 1.6 hör till #10.
 3. **Testprotokollet:** TF79–TF83 och TF102–TF119 körs och fylls i när #10 är sammanslagen. Rätta samtidigt hänvisningarna i antagande 10 och TF110 till design-extern 1.7 på main i stället för 1.6 på design-ab1.
 4. **Spårbarhetsmatrisen:** lägg till #10 (AK10.a–c, BB6–BB9, logic/Filmigrering.js, de nya testfilerna ab1-avgift, ab1-miljoklass, ab1-filformat och ab1-granssnitt).
