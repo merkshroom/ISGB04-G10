@@ -1,19 +1,33 @@
 import { fordonsforslagText, zonforslagText } from './informationstext.js';
 
+export function fordonsalternativ(fordon) {
+  return [...fordon]
+    .sort((a, b) => a.regnr.localeCompare(b.regnr, 'sv'))
+    .map((f) => ({ value: f.regnr, text: fordonsforslagText(f) }));
+}
+
+export function zonalternativ(zoner) {
+  return [...zoner]
+    .sort((a, b) => a.kod.localeCompare(b.kod, 'sv'))
+    .map((z) => ({ value: z.kod, text: zonforslagText(z) }));
+}
+
 export function Fordonsforslag({ id, fordon }) {
-  const sorterade = [...fordon].sort((a, b) => a.regnr.localeCompare(b.regnr, 'sv'));
   return (
     <datalist id={id}>
-      {sorterade.map((f) => <option key={f.regnr} value={f.regnr} label={fordonsforslagText(f)} />)}
+      {fordonsalternativ(fordon).map(({ value, text }) => (
+        <option key={value} value={value} label={text} />
+      ))}
     </datalist>
   );
 }
 
 export function Zonforslag({ id, zoner }) {
-  const sorterade = [...zoner].sort((a, b) => a.kod.localeCompare(b.kod, 'sv'));
   return (
     <datalist id={id}>
-      {sorterade.map((z) => <option key={z.kod} value={z.kod} label={zonforslagText(z)} />)}
+      {zonalternativ(zoner).map(({ value, text }) => (
+        <option key={value} value={value} label={text} />
+      ))}
     </datalist>
   );
 }
