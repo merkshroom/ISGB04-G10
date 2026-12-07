@@ -207,4 +207,25 @@ test('test_AK6_1_V11_sokbart_fordonsfalt', async () => {
   valjMeny('Tillfällen');
   startaFormular();
   expect(fordonsalternativ()).toEqual([...allaFordon, 'EEE 555 – Grön Saab']);
+
+  // j) Enter i en öppen lista utan markerat fordon skickar formuläret.
+  fyllFalt('Zon', 'A1');
+  fyllFalt('Startdatum', '2026-11-27');
+  fyllFalt('Starttid', '10:00');
+  const nyttFalt = screen.getByRole('combobox', { name: 'Fordon' });
+  fireEvent.click(nyttFalt);
+  fyllFalt('Fordon', 'EEE 555');
+  expect(listtexter()).toEqual(['EEE 555 – Grön Saab']);
+  expect(nyttFalt).not.toHaveAttribute('aria-activedescendant');
+  fireEvent.keyDown(nyttFalt, { key: 'Enter' });
+  expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+  expect(screen.getByRole('status')).toHaveTextContent(
+    'Klart: Tillfälle 9 har startats för EEE 555 i zon A1.',
+  );
+  expect(screen.getByRole('status')).not.toHaveTextContent('Fel:');
+  expect(screen.queryByRole('heading', { name: 'Starta tillfälle' })).not.toBeInTheDocument();
+  expect(datarader(7)).toHaveLength(9);
+  expect(datarader(7).find((rad) => rad[0] === '9')).toEqual([
+    '9', 'EEE 555', 'A1', '2026-11-27 10:00', '–', '–', 'Pågående',
+  ]);
 });
