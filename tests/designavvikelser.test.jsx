@@ -42,6 +42,12 @@ function forslag(etikett) {
     .map((option) => option.label || option.textContent || option.value);
 }
 
+function vallista(etikett) {
+  const falt = screen.getByRole('combobox', { name: etikett });
+  expect(falt.tagName).toBe('SELECT');
+  return Array.from(falt.options).map((option) => [option.textContent, option.value]);
+}
+
 function kontrolleraTomFordonsvy(regnr) {
   expect(screen.getByRole('heading', { name: 'Tillfällen för EEE 555 – Grön Saab', exact: true })).toBeVisible();
   expect(screen.getByText('Fordonet EEE 555 har inga tillfällen.', { exact: true })).toBeVisible();
@@ -137,30 +143,39 @@ test('test_AK6_1_V17_fran_V6_forifyllt', async () => {
 test('test_AK6_1_forslagslistor_fordon_och_zon', async () => {
   render(<App />);
   await oppnaRakneexempel();
-  for (const utokat of [false, true]) {
-    valjMeny('Tillfällen');
-    fireEvent.click(screen.getByRole('button', { name: 'Starta tillfälle' }));
-    const fordon = [...fordonsforslag(), ...(utokat ? ['EEE 555 – Grön Saab'] : [])];
-    const zoner = ['A1 Torggatan (A)', 'B2 Pendlarvägen (B)', 'BO Strandvägen (BOENDE)',
-      ...(utokat ? ['L1 Laddgatan (LADD)'] : [])];
-    expect(forslag('Fordon')).toEqual(fordon);
-    expect(forslag('Zon')).toEqual(zoner);
-    fyllFalt('Fordon', 'EEE 555');
-    fyllFalt('Zon', 'L1');
-    expect(screen.getByLabelText('Fordon')).toHaveValue('EEE 555');
-    expect(screen.getByLabelText('Zon')).toHaveValue('L1');
-    fireEvent.click(screen.getByRole('button', { name: 'Avbryt', exact: true }));
-    fireEvent.click(screen.getByRole('button', { name: 'Visa tillfällen för ett fordon', exact: true }));
-    expect(forslag('Registreringsnummer')).toEqual(fordon);
-    if (!utokat) {
-      valjMeny('Fordon');
-      fireEvent.click(screen.getByRole('button', { name: 'Lägg till fordon' }));
-      fyllFordon('EEE 555', 'Grön Saab');
-      fireEvent.click(screen.getByRole('button', { name: 'Lägg till', exact: true }));
-      valjMeny('Zoner');
-      fireEvent.click(screen.getByRole('button', { name: 'Lägg till zon' }));
-      fyllZon('L1', 'Laddgatan', 'LADD');
-      fireEvent.click(screen.getByRole('button', { name: 'Lägg till', exact: true }));
-    }
-  }
+  const fordon = [
+    ['Välj fordon', ''], ...fordonsforslag().map((text) => [text, text.slice(0, 7)]),
+  ];
+  const zoner = [
+    ['Välj zon', ''], ['A1 Torggatan (A)', 'A1'], ['B2 Pendlarvägen (B)', 'B2'],
+    ['BO Strandvägen (BOENDE)', 'BO'],
+  ];
+  valjMeny('Tillfällen');
+  fireEvent.click(screen.getByRole('button', { name: 'Starta tillfälle' }));
+  expect(vallista('Fordon')).toEqual(fordon);
+  expect(vallista('Zon')).toEqual(zoner);
+  fireEvent.click(screen.getByRole('button', { name: 'Avbryt', exact: true }));
+  fireEvent.click(screen.getByRole('button', { name: 'Visa tillfällen för ett fordon', exact: true }));
+  expect(forslag('Registreringsnummer')).toEqual(fordonsforslag());
+
+  valjMeny('Fordon');
+  fireEvent.click(screen.getByRole('button', { name: 'Lägg till fordon' }));
+  fyllFordon('EEE 555', 'Grön Saab');
+  fireEvent.click(screen.getByRole('button', { name: 'Lägg till', exact: true }));
+  valjMeny('Zoner');
+  fireEvent.click(screen.getByRole('button', { name: 'Lägg till zon' }));
+  fyllZon('L1', 'Laddgatan', 'LADD');
+  fireEvent.click(screen.getByRole('button', { name: 'Lägg till', exact: true }));
+
+  valjMeny('Tillfällen');
+  fireEvent.click(screen.getByRole('button', { name: 'Starta tillfälle' }));
+  expect(vallista('Fordon')).toEqual([...fordon, ['EEE 555 – Grön Saab', 'EEE 555']]);
+  expect(vallista('Zon')).toEqual([...zoner, ['L1 Laddgatan (LADD)', 'L1']]);
+  fireEvent.change(screen.getByLabelText('Fordon'), { target: { value: 'EEE 555' } });
+  fireEvent.change(screen.getByLabelText('Zon'), { target: { value: 'L1' } });
+  expect(screen.getByLabelText('Fordon')).toHaveValue('EEE 555');
+  expect(screen.getByLabelText('Zon')).toHaveValue('L1');
+  fireEvent.click(screen.getByRole('button', { name: 'Avbryt', exact: true }));
+  fireEvent.click(screen.getByRole('button', { name: 'Visa tillfällen för ett fordon', exact: true }));
+  expect(forslag('Registreringsnummer')).toEqual([...fordonsforslag(), 'EEE 555 – Grön Saab']);
 });
