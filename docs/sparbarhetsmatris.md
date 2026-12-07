@@ -1,6 +1,6 @@
 # Spårbarhetsmatris – Parkeringsavgifterna (G10)
 
-Version 1.3, 2026-12-07. Gäller main vid commit 647015c med tillägg av ÄB1:s exempelfil och TF128. 161 automatiska tester är gröna. Ändrat sedan 1.2: docs/exempel/rakneexempel-ab1.txt och TF128.
+Version 1.4, 2026-12-07. Gäller main vid commit b3cb197. 163 automatiska tester är gröna. Ändrat sedan 1.3: #33 med TF129, TF130 och ui/Fordonsval.jsx, och avvikelserna för V11 och AK7.5 i avsnitt 2.
 
 Matrisen visar var varje krav finns i designen, vilka filer som uppfyller det och vilka testfall som prövar det. K1–K6 och K8–K10 är implementerade.
 
@@ -63,8 +63,8 @@ Så läses kolumnerna:
 
 | Krav-ID | Innebörd | Designelement | Fil | Testfall |
 |---|---|---|---|---|
-| AK6.1 | De åtta operationerna kan utföras, och tillkommande operationer enligt BB3 | V1–V21 | ui/App.jsx, ui/Startvy.jsx, ui/Menyrad.jsx, ui/Zonvy.jsx, ui/Fordonsvy.jsx, ui/Tillfallesomrade.jsx, ui/Tillfallesvy.jsx, ui/Tillfallesdetaljer.jsx, ui/Startformular.jsx, ui/Avslutsformular.jsx, ui/Tidsrattningsformular.jsx, ui/Dygnsrapportvy.jsx, ui/Sparvy.jsx, ui/Filvaljare.jsx, ui/useOppnaFil.js, ui/useProgramflode.js, ui/Fordonsformular.jsx, ui/Zonformular.jsx, ui/Fordonstillfallesvy.jsx, ui/Forslagslistor.jsx, ui/informationstext.js | TF61, TF62, TF63, TF64, TF65, TF66, TF67, TF68, TF69, TF86, TF87, TF88, TF89, TF90, TF91, TF92, TF94, TF96, TF97, TF98, TF99, TF100, TF114, TF115, TF116, TF117, TF122, TF123, TF125, TF126, TF127 |
-| AK6.2 | Begripliga felmeddelanden | 4 Regelfel och felkoder; design-extern 4.5 | model/Regelfel.js, ui/feltext.js, ui/Meddelanderuta.jsx, ui/useInmatningsformular.js | TF44, TF45, TF46, TF47, TF58, TF59, TF70, TF71, TF84, TF85, TF86, TF87, TF88, TF89, TF93, TF95, TF101, TF117, TF124 |
+| AK6.1 | De åtta operationerna kan utföras, och tillkommande operationer enligt BB3 | V1–V21 | ui/App.jsx, ui/Startvy.jsx, ui/Menyrad.jsx, ui/Zonvy.jsx, ui/Fordonsvy.jsx, ui/Tillfallesomrade.jsx, ui/Tillfallesvy.jsx, ui/Tillfallesdetaljer.jsx, ui/Startformular.jsx, ui/Avslutsformular.jsx, ui/Tidsrattningsformular.jsx, ui/Dygnsrapportvy.jsx, ui/Sparvy.jsx, ui/Filvaljare.jsx, ui/useOppnaFil.js, ui/useProgramflode.js, ui/Fordonsformular.jsx, ui/Zonformular.jsx, ui/Fordonstillfallesvy.jsx, ui/Forslagslistor.jsx, ui/Fordonsval.jsx, ui/informationstext.js | TF61, TF62, TF63, TF64, TF65, TF66, TF67, TF68, TF69, TF86, TF87, TF88, TF89, TF90, TF91, TF92, TF94, TF96, TF97, TF98, TF99, TF100, TF114, TF115, TF116, TF117, TF122, TF123, TF125, TF126, TF127, TF129, TF130 |
+| AK6.2 | Begripliga felmeddelanden | 4 Regelfel och felkoder; design-extern 4.5 | model/Regelfel.js, ui/feltext.js, ui/Meddelanderuta.jsx, ui/useInmatningsformular.js, ui/Startformular.jsx, ui/Fordonsval.jsx | TF44, TF45, TF46, TF47, TF58, TF59, TF70, TF71, TF84, TF85, TF86, TF87, TF88, TF89, TF93, TF95, TF101, TF117, TF124, TF129, TF130 |
 | AK6.3 | Logiken fungerar utan gränssnittet | 2 Modulindelning | logic/Parkeringssystem.js, model/Parkeringstillfalle.js, storage/Filhanterare.js | TF60 |
 | AK6.4 | Varje operation har en vy i den externa designen | design-extern avsnitt 2–3 | docs/design-extern.md, ui/App.jsx | TF61, TF72 |
 
@@ -96,9 +96,9 @@ K7 gäller hur projektet utvecklas och har därför inga egna filer i programmet
 
 | Krav | Avvikelse | Orsak | Åtgärd |
 |---|---|---|---|
-| AK6.4, V11 | Förslagslistan för fältet Fordon i Starta tillfälle visas på fel plats, till vänster om och ovanför fältet, så att den täcker en del av rubriken. Det är den enda anmärkningen i TF72, som Kalle utförde 2026-12-07. | Inte utredd. Felet upptäcktes vid den manuella granskningen. | Planeras att åtgärdas. |
+| AK6.4, V11 | Den manuella granskningen TF72 (Kalle, 2026-12-07) visade att förslagslistan för Fordon i Starta tillfälle hamnade på fel plats. Felet är åtgärdat i #33, men V11 har inte granskats manuellt på nytt i TF72. | Webbläsaren bestämde var förslagslistan (datalist) visades. | Åtgärdat i 6093819 och a0e7591: Fordon har en egen lista under fältet, och Zon är en vallista (design-extern 1.10, TF129, TF130). V11 granskas på nytt i TF72. |
 | K6 | Att filnamnet inte är tomt (F20) kontrolleras i ui/, inte i model/. | Medvetet val: filnamnet hör bara till nedladdningen och inte till parkeringsdata. | Ingen. |
-| AK7.5 | Granskningarna är inte registrerade som godkännanden på GitHub. | En annan medlem än den som körde kodagenten granskade koden före sammanslagning, men GitHubs funktion Approve användes inte. #13 öppnades av granskaren och slogs ihop av den som körde kodagenten. | Kommande pull requests godkänns med Approve på GitHub. |
+| AK7.5 | Granskningarna är inte registrerade som godkännanden på GitHub. | En annan medlem än den som körde kodagenten granskade koden före sammanslagning, men GitHubs funktion Approve användes inte. #13 och #34 öppnades av granskaren och slogs ihop av den som körde kodagenten. Approve användes inte heller för #34 och #35. | Kommande pull requests godkänns med Approve på GitHub. |
 | AK7.5 | #6 har ingen egen pull request. Koden kom in via #22. | Grenen för #8 utgick från grenen för #6, och pull requesten för #6 väntade på TF72. | Ingen. Koden är redan sammanslagen, och commitarna för #6 går att följa i historiken. |
 
 ## 3 Testfall till automatiskt test
@@ -237,6 +237,8 @@ Testfilerna ligger i tests/.
 | TF126 | AK6.1 | test_AK6_1_V17_fran_V6_forifyllt | designavvikelser.test.jsx |
 | TF127 | AK6.1 | test_AK6_1_forslagslistor_fordon_och_zon | designavvikelser.test.jsx |
 | TF128 | AK10.a, AK10.b, AK10.c | test_AK10_c_exempelfil_AB1 | ab1-exempelfil.test.js |
+| TF129 | AK6.1, AK6.2 | test_AK6_1_V11_vallistor_fordon_och_zon | v11-vallistor.test.jsx |
+| TF130 | AK6.1, AK6.2 | test_AK6_1_V11_sokbart_fordonsfalt | v11-vallistor.test.jsx |
 | X1 | AK1.2 | test_AK1_2_betala_pagaende | entiteter.test.js |
 | X2 | AK1.2 | test_AK1_2_avsluta_betalt | entiteter.test.js |
 | X3 | AK1.3 | test_AK1_3_sluttid_fore_start | entiteter.test.js |
