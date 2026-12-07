@@ -91,7 +91,11 @@ Beloppen i filen räknas om när den öppnas.
 
 Exempelfilen [docs/exempel/rakneexempel-v2.txt](docs/exempel/rakneexempel-v2.txt)
 är i version 2, med fyra zoner (bland dem L1 av typen LADD), fyra fordon med
-miljöklasser och tio tillfällen.
+miljöklasser och tio tillfällen. Den används av testerna.
+
+Exempelfilen [docs/exempel/rakneexempel-ab1.txt](docs/exempel/rakneexempel-ab1.txt)
+är beställarens räkneexempel för ÄB1 i version 2. Tillfälle 9 (DDD 444, El) kostar
+15 kr och tillfälle 10 (BBB 222, Övrig) kostar 100 kr, båda i Laddzonen L1.
 
 ### Versionshistorik
 

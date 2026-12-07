@@ -1,6 +1,6 @@
 # Spårbarhetsmatris – Parkeringsavgifterna (G10)
 
-Version 1.2, 2026-12-07. Gäller main vid commit 647015c, där 160 automatiska tester är gröna. Ändrat sedan 1.1: #29 (V10, V11 och V17) och #30 (versionsraden) är införda, TF120–TF127 är tillagda och TF72 är utfört.
+Version 1.3, 2026-12-07. Gäller main vid commit 647015c med tillägg av ÄB1:s exempelfil och TF128. 161 automatiska tester är gröna. Ändrat sedan 1.2: docs/exempel/rakneexempel-ab1.txt och TF128.
 
 Matrisen visar var varje krav finns i designen, vilka filer som uppfyller det och vilka testfall som prövar det. K1–K6 och K8–K10 är implementerade.
 
@@ -85,10 +85,10 @@ K7 gäller hur projektet utvecklas och har därför inga egna filer i programmet
 | Krav-ID | Innebörd | Designelement | Fil | Testfall |
 |---|---|---|---|---|
 | AK10.1 | Konsekvensanalys före koden | Hela analysen | docs/ab1_konsekvensanalys.docx | Inget (dokument). Analysen committades i 9a66aaf och e24478f, före första kodcommiten för ÄB1 (eb89049) |
-| AK10.2, AK10.a | Laddzon och påbörjade halvtimmar, per kalenderdygn (BB7) | 3 Laddzon; 4 Zontyp.dygnsavgift; 5; V3 | model/Laddzon.js, model/ZontypA.js, model/ZontypB.js, model/zontyper.js, model/Parkeringstillfalle.js | TF80, TF81, TF82, TF102, TF103, TF104, TF105, TF106, TF116, TF118, TF119 |
-| AK10.2, AK10.b | De nya reglerna gäller även tillfällen i en fil i version 1 (BB6) | 4 Filmigrering.migreraVersion1; 5 Räkneexemplet efter ÄB1; 6; V20 | logic/Filmigrering.js, storage/Filhanterare.js, ui/useOppnaFil.js, docs/exempel/rakneexempel.txt | TF79, TF83, TF111, TF112, TF113, TF118 |
-| AK10.2, AK10.c | Miljöklass på fordon och rabatt för El i Laddzon (BB8, BB9) | 3–4 Fordon; 4 Parkeringstillfälle.beraknaAvgift och andraSluttid; 5; V6–V8, V16 | model/Fordon.js, model/Parkeringstillfalle.js, logic/Parkeringssystem.js, ui/Fordonsvy.jsx, ui/Fordonsformular.jsx, ui/informationstext.js, ui/kvittotext.js, ui/feltext.js | TF82, TF104, TF105, TF106, TF107, TF108, TF109, TF110, TF114, TF115, TF117 |
-| AK10.3, AK10.c | Version 1 läses med miljöklassen Övrig; version 2 sparar miljöklassen och behåller avgifterna | 6 Filformat version 2; V19, V20 | storage/Filhanterare.js, storage/Radtolkning.js, docs/exempel/rakneexempel-v2.txt, README.md | TF79, TF83, TF112, TF113 |
+| AK10.2, AK10.a | Laddzon och påbörjade halvtimmar, per kalenderdygn (BB7) | 3 Laddzon; 4 Zontyp.dygnsavgift; 5; V3 | model/Laddzon.js, model/ZontypA.js, model/ZontypB.js, model/zontyper.js, model/Parkeringstillfalle.js | TF80, TF81, TF82, TF102, TF103, TF104, TF105, TF106, TF116, TF118, TF119, TF128 |
+| AK10.2, AK10.b | De nya reglerna gäller även tillfällen i en fil i version 1 (BB6) | 4 Filmigrering.migreraVersion1; 5 Räkneexemplet efter ÄB1; 6; V20 | logic/Filmigrering.js, storage/Filhanterare.js, ui/useOppnaFil.js, docs/exempel/rakneexempel.txt | TF79, TF83, TF111, TF112, TF113, TF118, TF128 |
+| AK10.2, AK10.c | Miljöklass på fordon och rabatt för El i Laddzon (BB8, BB9) | 3–4 Fordon; 4 Parkeringstillfälle.beraknaAvgift och andraSluttid; 5; V6–V8, V16 | model/Fordon.js, model/Parkeringstillfalle.js, logic/Parkeringssystem.js, ui/Fordonsvy.jsx, ui/Fordonsformular.jsx, ui/informationstext.js, ui/kvittotext.js, ui/feltext.js | TF82, TF104, TF105, TF106, TF107, TF108, TF109, TF110, TF114, TF115, TF117, TF128 |
+| AK10.3, AK10.c | Version 1 läses med miljöklassen Övrig; version 2 sparar miljöklassen och behåller avgifterna | 6 Filformat version 2; V19, V20 | storage/Filhanterare.js, storage/Radtolkning.js, docs/exempel/rakneexempel-v2.txt, docs/exempel/rakneexempel-ab1.txt, README.md | TF79, TF83, TF112, TF113, TF128 |
 
 ÄB1 gav 33 befintliga tester nya förväntade värden. De gamla och nya värdena står i [testprotokollet](testprotokoll.docx), avsnittet "Ändrade förväntade värden efter ÄB1 (D1)".
 
@@ -236,6 +236,7 @@ Testfilerna ligger i tests/.
 | TF125 | AK6.1 | test_AK6_1_V17_T17_inga_tillfallen | designavvikelser.test.jsx |
 | TF126 | AK6.1 | test_AK6_1_V17_fran_V6_forifyllt | designavvikelser.test.jsx |
 | TF127 | AK6.1 | test_AK6_1_forslagslistor_fordon_och_zon | designavvikelser.test.jsx |
+| TF128 | AK10.a, AK10.b, AK10.c | test_AK10_c_exempelfil_AB1 | ab1-exempelfil.test.js |
 | X1 | AK1.2 | test_AK1_2_betala_pagaende | entiteter.test.js |
 | X2 | AK1.2 | test_AK1_2_avsluta_betalt | entiteter.test.js |
 | X3 | AK1.3 | test_AK1_3_sluttid_fore_start | entiteter.test.js |
