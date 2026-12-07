@@ -1,6 +1,6 @@
 # Design – Parkeringsavgifterna (G10)
 
-Version 1.0, 2026-11-13. Lab 2 del B. Uppdateras när designen ändras (ÄB1).
+Version 1.1, 2026-12-07. Lab 2 del B, första version 2026-11-13. Uppdaterad under Lab 3, bland annat för ÄB1. Ändringarna står i avsnitt 7.
 
 ## 1. Språk, ramverk och kommandon
 
@@ -329,6 +329,7 @@ Version 2 (ÄB1): fordonsraderna har fältet miljoklass. När en fil i version 1
 | 2026-11-17 | Avgiften sparas i filen istället för att räknas om vid inläsning | Gamla avgifter ska inte ändras om en regel ändras (ÄB1 b) | Avsnitt 6, storage |
 | 2026-11-17 | Ett tillfälle som slutar 00:00 hamnar i rapporten för sluttidens datum. Beslutet gäller tills beställaren har svarat. | Direktivet anger bara regeln för avgiften, inte för rapportdatumet | Avsnitt 5, beställarbeslut |
 | 2026-11-27 | Zonkoden består av bokstäverna A–Z, Å, Ä och Ö samt siffror, minst ett tecken. Mellanslag och andra tecken nekas, även före och efter koden. Koden görs om till versaler och lagras så. Zonkoder jämförs efter omvandlingen. En kod med bara mellanslag är ogiltig. Bara ett helt tomt värde räknas som tomt. | Beställarens svar på Ö2 (beställarbeslut 4). Å, Ä och Ö, mellanslag och lagring med versaler är PO-beslut 2026-11-27. | Zon.valideraKod, Parkeringssystem (laggTillZon, hamtaZon, starta, andraZon, taBortZon), Filhanterare.oppna (avsnitt 6), F22 i design-extern.md |
+| 2026-11-27 | Klockslaget 24:00 nekas. Dygnets slut anges som 00:00 nästa datum. | Varje tidpunkt ska bara kunna skrivas på ett sätt. Enligt direktivets ordlista tillhör 00:00 det nya dygnet. | model/Tidpunkt, F19 i design-extern 4.5 |
 | 2026-12-02 | Regelbrott kastas som Regelfel med felkod och värden, och ui/ tolkar aldrig meddelandet. F23 gäller semikolon i gatunamn och beskrivning. Ett undantag som inte är ett Regelfel är ett programfel och visas med F00. | Texterna i design-extern skiljer sig från kodens, strängtolkning i ui/ vore affärslogik (AK6.3), och nya fel från ÄB1 får en kod på samma sätt. | Avsnitt 2–4, model/, logic/, storage/FilformatFel, ui/, F23 och F00 i design-extern 4.5 |
 | 2026-12-03 | Gatunamn och beskrivning med bara mellanslag räknas som tomma och ger F20. En zonkod med bara mellanslag ger fortfarande F22. | Koden nekar redan sådana värden, men felkoden var inte bestämd. | model/Zon, model/Fordon, F20 i design-extern 4.5 |
 | 2026-12-04 | Zonlistan sorteras i svensk alfabetisk ordning. | Zonkoder får innehålla Å, Ä och Ö, och vakten förväntar sig svensk ordning. | design-extern V2 |

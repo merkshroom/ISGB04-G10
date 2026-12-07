@@ -150,11 +150,11 @@ Ett program för Älvstranden Parkering där parkeringsvakten lägger upp zoner 
 |---|---|---|
 | AGENTS.md | Regler för AI-agenterna i repot | PO |
 | docs/design.docx | Design (klassdiagram, modulkontrakt, algoritm K4, filformat K5) | PO |
-| docs/design.md | Markdown-version av design.docx (klassdiagrammet beskrivs i text). Senaste designbeslut: Ö10.1 besvarad i beställarbeslut 9 (2026-12-07, b13e882; samma rad i design.docx) och versionsraden på första raden (#30). Versionsraden i dokumentet säger fortfarande 1.0, 2026-11-13 | TPL, ordagrant, på begäran |
-| docs/testprotokoll.docx | Testprotokoll v0.24, med resultat för alla testfall. TF72 är godkänt med en anmärkning om V11, som är åtgärdad i #33. V11 har inte granskats manuellt på nytt | PO, testfall via designer-AI |
+| docs/design.md | Markdown-version av design.docx (klassdiagrammet beskrivs i text). Senaste designbeslut: Ö10.1 besvarad i beställarbeslut 9 (2026-12-07, b13e882; samma rad i design.docx) och versionsraden på första raden (#30). Version 1.1, 2026-12-07 | TPL, ordagrant, på begäran |
+| docs/testprotokoll.docx | Testprotokoll v0.25, med resultat för alla testfall. TF72 är godkänt. Anmärkningen om V11 åtgärdades i #33, och V11 granskades på nytt 2026-12-07 | PO, testfall via designer-AI |
 | docs/design-extern.md | Extern designspecifikation v1.10, godkänd av PO 2026-12-07 | Designer-AI |
 | docs/ab1_konsekvensanalys.docx | Konsekvensanalys för ÄB1. Omskriven 2026-12-07 (e24478f) efter mallen; version 0.2 med D1 och N1–N6 finns i historiken (9a66aaf) | PO |
-| docs/sparbarhetsmatris.md | Spårbarhetsmatris v1.4: krav, design, fil och testfall, och kända avvikelser i avsnitt 2 | TPL, på begäran |
+| docs/sparbarhetsmatris.md | Spårbarhetsmatris v1.5: krav, design, fil och testfall, och kända avvikelser i avsnitt 2 | TPL, på begäran |
 | docs/progressrapport.docx | Progressrapport efter sprint 1 (Lab 3a) | PO |
 | docs/exempel/rakneexempel.txt | Räkneexemplet som exempelfil i gruppens format (AK5.5), version 1 | Kodagent |
 | docs/exempel/rakneexempel-v2.txt | Exempelfil i version 2 med L1 (LADD), miljöklasser och tillfälle 9–10. Används av testerna | PO |
@@ -163,7 +163,7 @@ Ett program för Älvstranden Parkering där parkeringsvakten lägger upp zoner 
 | docs/projektspecifikation.docx | Backlog, sprintplan, risker och kommunikationsplan | PO |
 | docs/bestallarbeslut.docx | Frågor till beställaren och svaren | PO |
 | docs/ai-logg.md | AI-loggen. Agenterna skriver här, en rad per runda (datum med tid, backlog-post, roll, uppdrag, beslut), alltid sist. Från 2026-12-04 förs TPL:s rader direkt på main; grenen ai-logg-design-extern-1.3 får aldrig pushas | AI-rollerna |
-| docs/ai-logg.docx | Inlämningsversionen av loggen | PO för över från ai-logg.md. Slutar 2026-12-04 |
+| docs/ai-logg.docx | Inlämningsversionen av loggen | PO för över från ai-logg.md. Rad 1–129, till och med 2026-12-07 |
 | docs/tpl-brief.md | Den här filen | TPL, på begäran |
 | README.md | Start- och testkommando och filformatet (K5). Beskriver version 1 och 2 och omräkningen av version 1 | Kodagent och PO |
 
@@ -215,10 +215,9 @@ Status 2026-12-07: Ö2, Ö8 och Ö10.1 är besvarade (beställarbeslut 4, 5 och 
 
 **Före Lab 3b (7 dec 23:59), i den här ordningen**
 
-1. **AI-loggen för inlämning:** gruppen för över rundorna efter 2026-12-04 från ai-logg.md till ai-logg.docx (#10, #29, #30 och #33), med estimat och utfall.
-2. **TF72:** granska V11 manuellt på nytt och fyll i resultatet i testprotokollet. Ta sedan bort avvikelsen för V11 i spårbarhetsmatrisen, avsnitt 2.
-3. **Projektdirektivet och ÄB1 (PDF)** finns inte i repot. AK8.1, AK8.2 och AK9.1 är inte avstämda mot direktivet (antagande 7). AK10.a–c står i issue #10.
-4. **Taggen `lab3`:** gruppen kör testerna i en ren klon, sätter och pushar taggen sist och lämnar in repots adress i Canvas.
+1. **AI-loggen för inlämning:** rundorna är överförda till ai-logg.docx (rad 1–129). Kvar är en rad om AI-genererade testfall (K7 a), tomma fält i kolumnen Granskningen hittade och Vem i gruppen på rad 1–4.
+2. **Projektdirektivet (PDF)** finns inte i repot. AK8.1, AK8.2 och AK9.1 är avstämda mot version 1.3 (2026-12-07). Belopp som ÄB1 ändrar står i spårbarhetsmatrisen, avsnitt 1. ÄB1 med AK10.a–c står i issue #10.
+3. **Taggen `lab3`:** gruppen kör testerna i en ren klon, sätter och pushar taggen sist och lämnar in repots adress i Canvas.
 
 **Arbetssätt som TPL lärt sig i projektet**
 
@@ -247,5 +246,5 @@ Status 2026-12-07: Ö2, Ö8 och Ö10.1 är besvarade (beställarbeslut 4, 5 och 
 **Design och gränssnitt**
 
 - **Oanvänd kod:** `Zonforslag` i ui/Forslagslistor.jsx används inte efter #33.
-- **Kända avvikelser** (V11 i TF72, F20 för filnamn och AK7.5) står i docs/sparbarhetsmatris.md, avsnitt 2.
+- **Kända avvikelser** (zonkoden i AK6.2, F20 för filnamn och AK7.5) står i docs/sparbarhetsmatris.md, avsnitt 2.
 - **Lab-instruktionens riktvärde** för sprint 1 är K1–K3, K6, K4, K5. PO beslutade att följa sprintplanen (K1–K5, sedan K6).

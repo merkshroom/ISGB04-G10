@@ -1,6 +1,6 @@
 # Spårbarhetsmatris – Parkeringsavgifterna (G10)
 
-Version 1.4, 2026-12-07. Gäller main vid commit b3cb197. 163 automatiska tester är gröna. Ändrat sedan 1.3: #33 med TF129, TF130 och ui/Fordonsval.jsx, och avvikelserna för V11 och AK7.5 i avsnitt 2.
+Version 1.5, 2026-12-07. Gäller main vid commit b3cb197. 163 automatiska tester är gröna. Ändrat sedan 1.4: tabellen över belopp som ÄB1 ändrar, zonkoden i AK6.2 som känd avvikelse, och avvikelsen för V11 är borttagen efter en ny granskning i TF72.
 
 Matrisen visar var varje krav finns i designen, vilka filer som uppfyller det och vilka testfall som prövar det. K1–K6 och K8–K10 är implementerade.
 
@@ -84,7 +84,7 @@ K7 gäller hur projektet utvecklas och har därför inga egna filer i programmet
 
 | Krav-ID | Innebörd | Designelement | Fil | Testfall |
 |---|---|---|---|---|
-| AK10.1 | Konsekvensanalys före koden | Hela analysen | docs/ab1_konsekvensanalys.docx | Inget (dokument). Analysen committades i 9a66aaf och e24478f, före första kodcommiten för ÄB1 (eb89049) |
+| AK10.1 | Konsekvensanalys före koden | Hela analysen | docs/ab1_konsekvensanalys.docx | Inget (dokument). Analysen committades första gången i 821089f (2026-12-04) och uppdaterades i 9a66aaf och e24478f, före första kodcommiten för ÄB1 (eb89049) |
 | AK10.2, AK10.a | Laddzon och påbörjade halvtimmar, per kalenderdygn (BB7) | 3 Laddzon; 4 Zontyp.dygnsavgift; 5; V3 | model/Laddzon.js, model/ZontypA.js, model/ZontypB.js, model/zontyper.js, model/Parkeringstillfalle.js | TF80, TF81, TF82, TF102, TF103, TF104, TF105, TF106, TF116, TF118, TF119, TF128 |
 | AK10.2, AK10.b | De nya reglerna gäller även tillfällen i en fil i version 1 (BB6) | 4 Filmigrering.migreraVersion1; 5 Räkneexemplet efter ÄB1; 6; V20 | logic/Filmigrering.js, storage/Filhanterare.js, ui/useOppnaFil.js, docs/exempel/rakneexempel.txt | TF79, TF83, TF111, TF112, TF113, TF118, TF128 |
 | AK10.2, AK10.c | Miljöklass på fordon och rabatt för El i Laddzon (BB8, BB9) | 3–4 Fordon; 4 Parkeringstillfälle.beraknaAvgift och andraSluttid; 5; V6–V8, V16 | model/Fordon.js, model/Parkeringstillfalle.js, logic/Parkeringssystem.js, ui/Fordonsvy.jsx, ui/Fordonsformular.jsx, ui/informationstext.js, ui/kvittotext.js, ui/feltext.js | TF82, TF104, TF105, TF106, TF107, TF108, TF109, TF110, TF114, TF115, TF117, TF128 |
@@ -92,13 +92,24 @@ K7 gäller hur projektet utvecklas och har därför inga egna filer i programmet
 
 ÄB1 gav 33 befintliga tester nya förväntade värden. De gamla och nya värdena står i [testprotokollet](testprotokoll.docx), avsnittet "Ändrade förväntade värden efter ÄB1 (D1)".
 
+#### Belopp i direktivet som ÄB1 ändrar
+
+Programmet räknar enligt ÄB1, som ersätter beloppen i direktivet version 1.3. Övriga belopp i direktivets acceptanskriterier gäller oförändrade.
+
+| Krav | Direktivet version 1.3 | Efter ÄB1 |
+|---|---|---|
+| AK3.1, 190 minuter | Zontyp A 80 kr, zontyp B 40 kr | Zontyp A 70 kr, zontyp B 35 kr |
+| AK4.1, tillfälle 3 och 8 | 40 kr vardera | 30 kr vardera |
+| AK4.1, dygnsrapporten 2026-11-24 | BBB 222 160 kr, CCC 333 40 kr, AAA 111 40 kr, AAA 111 40 kr, summa 280 kr | BBB 222 160 kr, AAA 111 40 kr, AAA 111 40 kr, CCC 333 30 kr, summa 270 kr (AK10.b) |
+| AK8.1 och AK8.2, CCC 333 | 70 kr | 60 kr |
+
 ## 2 Kända avvikelser och luckor
 
 | Krav | Avvikelse | Orsak | Åtgärd |
 |---|---|---|---|
-| AK6.4, V11 | Den manuella granskningen TF72 (Kalle, 2026-12-07) visade att förslagslistan för Fordon i Starta tillfälle hamnade på fel plats. Felet är åtgärdat i #33, men V11 har inte granskats manuellt på nytt i TF72. | Webbläsaren bestämde var förslagslistan (datalist) visades. | Åtgärdat i 6093819 och a0e7591: Fordon har en egen lista under fältet, och Zon är en vallista (design-extern 1.10, TF129, TF130). V11 granskas på nytt i TF72. |
+| AK6.2 | Felet för en zonkod som inte finns (F03) går inte att framkalla genom att starta ett tillfälle i gränssnittet. | Zon i Starta tillfälle (V11) är en vallista sedan #33, så användaren kan bara välja zoner som finns (PO-beslut 2026-12-07, design-extern 1.8). | Ingen ändring planeras. Kontrollen finns kvar i logikdelen (X5, TF47), och V11 visar F03 om logikdelen nekar zonen (TF129). |
 | K6 | Att filnamnet inte är tomt (F20) kontrolleras i ui/, inte i model/. | Medvetet val: filnamnet hör bara till nedladdningen och inte till parkeringsdata. | Ingen. |
-| AK7.5 | Granskningarna är inte registrerade som godkännanden på GitHub. | En annan medlem än den som körde kodagenten granskade koden före sammanslagning, men GitHubs funktion Approve användes inte. #13 och #34 öppnades av granskaren och slogs ihop av den som körde kodagenten. Approve användes inte heller för #34 och #35. | Kommande pull requests godkänns med Approve på GitHub. |
+| AK7.5 | Granskningarna är inte registrerade som godkännanden på GitHub. | En annan medlem än den som körde kodagenten granskade koden före sammanslagning, men GitHubs funktion Approve användes inte på grund av okunskap kring pull request. | Kommande pull requests godkänns med Approve på GitHub. |
 | AK7.5 | #6 har ingen egen pull request. Koden kom in via #22. | Grenen för #8 utgick från grenen för #6, och pull requesten för #6 väntade på TF72. | Ingen. Koden är redan sammanslagen, och commitarna för #6 går att följa i historiken. |
 
 ## 3 Testfall till automatiskt test
