@@ -1,13 +1,13 @@
 # Extern designspecifikation – Parkeringsavgifterna (K6)
 
 Projektgrupp G10, ISGB04 Programutveckling, Karlstads universitet, HT 2026
-Version 1.6 (för granskning av PO), 2026-12-04
+Version 1.6 (för granskning av PO), 2026-12-07
 
 **Ändringslogg**
 
 | Version | Datum | Ändring |
 |---|---|---|
-| 1.6 | 2026-12-04 | ÄB1 (#10), PO-beslut 2026-12-04 och beställarbeslut 6–8. V3: Laddzon visas med koden LADD via registret. V6: ny kolumn Miljöklass. V7: vallistan Miljöklass med Övrig förvald. V8: vallistan Miljöklass med fordonets aktuella klass och texten T23 om BB8, och kvittot K15 när miljöklassen ändras. V16: avgiften räknas med fordonets aktuella miljöklass (provisoriskt, Ö10.1). V20: en fil i version 1 räknas om enligt BB6. Avsnitt 1.4 har den nya öppna frågan Ö10.1. Avsnitt 4: Miljöklass i T06 och T08, de nya texterna T23, T24 och K15 och felkoden F24 (ogiltig miljöklass), som också står i felordningen. |
+| 1.6 | 2026-12-07 | ÄB1 (#10), PO-beslut 2026-12-04 och beställarbeslut 6–8. V3: Laddzon visas med koden LADD via registret. V6: ny kolumn Miljöklass. V7: vallistan Miljöklass med Övrig förvald. V8: vallistan Miljöklass med fordonets aktuella klass och texten T23 om BB8, och kvittot K15 när miljöklassen ändras. V16: avgiften räknas med fordonets aktuella miljöklass (provisoriskt, Ö10.1). V20: en fil i version 1 räknas om enligt BB6. Avsnitt 1.4 har den nya öppna frågan Ö10.1. Avsnitt 4: Miljöklass i T06 och T08, de nya texterna T23, T24 och K15 och felkoden F24 (ogiltig miljöklass), som också står i felordningen. V19: filen sparas i version 2. K15 visas också när både beskrivningen och miljöklassen ändras. Exempelavgifterna är omräknade med de nya reglerna enligt D1 (PO 2026-12-06): tillfälle 3 och 8 kostar 30 kr i exempeldatan, V10, V12, K08 och B03, Dygnsrapport 2026-11-24 i V18 blir 270 kr i ordningen 2, 1, 5, 8, CCC 333 får 60 kr i V22, och K11 visar tillfälle 3 med 50 kr (tidigare 30 kr). |
 | 1.5 | 2026-12-04 | V2: zonlistan sorteras på zonkod i svensk alfabetisk ordning, med Å, Ä och Ö sist (PO-beslut 2026-12-04). Zontypen visas med sin kod, BOENDE i stället för Boende, i avsnitt 3 (Exempeldata och V2) och i 5.3, och V3 anger att alternativen i Zontyp visas med zontypens kod (PO-beslut 2026-12-04). K8: V10 har fått knappen Visa obetalda avgifter, som öppnar den nya vyn V22 Obetalda avgifter. K9: V18 har fått knappen Exportera CSV med fältet Filnamn och knapparna Exportera och Avbryt. Navigeringsöversikten i avsnitt 2 visar V22. Avsnitt 4 har nya texter i T04, T05 och T08 och de nya id:na T22 och K14 (PO-beslut 2026-12-04). Ö8 är besvarad (beställarbeslut 5) och flyttad till de besvarade frågorna i avsnitt 1.4, och raden under ändringsloggen säger att inga frågor är öppna. Meningen efter exempeldatan i avsnitt 3 säger att tillfälle 6 hör till rapporten för 2026-11-26, och exemplet under V18 visar båda raderna och Summa 120 kr. |
 | 1.4 | 2026-12-02 | Nytt fel F23 (ogiltigt tecken i text) i V3, V4, V7 och V8, i avsnitt 4.5 och bland formatfelen i felordningen. Nytt meddelande F00 i avsnitt 4.5, som visas vid ett programfel. Noter om F20 och F22 har tillkommit i avsnitt 4.5. |
 | 1.3 | 2026-12-01 | F22 har inte längre citattecken kring zonkoden, och felet visar koden så som användaren skrev den. Sammanfattningen av Ö2 i avsnitt 1.4 nämner nu också när en zon läggs till och hänvisar till V3, V11, F09 och F22. I V20 har F08 fått två exempel på orsaker, med de texter programmet ger: en ogiltig zonkod och en dubblett av en zonkod som bara skiljer sig i stora och små bokstäver. F08 behåller {orsak} som platshållare. |
@@ -151,12 +151,12 @@ Felmeddelanden anges med id. Den ordagranna texten finns i avsnitt 4.
 |---|---|---|---|---|---|---|
 | 1 | AAA 111 | A1 | 2026-11-24 10:00 | 2026-11-24 12:00 | Betalt | 40 kr |
 | 2 | BBB 222 | A1 | 2026-11-24 09:15 | 2026-11-24 20:45 | Betalt | 160 kr |
-| 3 | CCC 333 | B2 | 2026-11-24 22:30 | 2026-11-25 01:15 | Avslutat | 40 kr |
+| 3 | CCC 333 | B2 | 2026-11-24 22:30 | 2026-11-25 01:15 | Avslutat | 30 kr |
 | 4 | DDD 444 | BO | 2026-11-24 18:00 | 2026-11-26 09:00 | Avslutat | 90 kr |
 | 5 | AAA 111 | B2 | 2026-11-24 13:00 | 2026-11-24 17:00 | Betalt | 40 kr |
 | 6 | CCC 333 | BO | 2026-11-25 23:00 | 2026-11-26 00:00 | Avslutat | 30 kr |
 | 7 | AAA 111 | A1 | 2026-11-26 07:30 | – | Pågående | – |
-| 8 | CCC 333 | A1 | 2026-11-24 07:00 | 2026-11-24 08:10 | Betalt | 40 kr |
+| 8 | CCC 333 | A1 | 2026-11-24 07:00 | 2026-11-24 08:10 | Betalt | 30 kr |
 
 Tillfälle 6 slutar exakt 00:00. Enligt beställarbeslut 5 hör det till rapporten för sluttidens datum, alltså Dygnsrapport 2026-11-26.
 
@@ -267,7 +267,7 @@ Lägg till zon
   - **Beskrivning:** textfält, förifyllt med den nuvarande beskrivningen.
   - **Miljöklass:** vallista med alternativen i T24, förifylld med fordonets aktuella miljöklass. Under fältet visas T23, eftersom en ändring inte räknar om tillfällen som redan är Avslutade eller Betalda (BB8).
   - Knapparna **Ändra** och **Avbryt**.
-- **Utdata:** kvitto K05. Har miljöklassen ändrats visas K15 i stället.
+- **Utdata:** kvitto K05. Har miljöklassen ändrats visas K15 i stället, också när både beskrivningen och miljöklassen har ändrats.
 - **Felmeddelanden:** F20, F23 (beskrivningen innehåller semikolon), F24 (ogiltig miljöklass).
 
 ### V9 Ta bort fordon
@@ -299,12 +299,12 @@ Tillfällen                 [Starta tillfälle] [Visa tillfällen för ett fordo
 ├────┼─────────┼─────┼──────────────────┼──────────────────┼────────┼───────────┼────────┤
 │ 1  │ AAA 111 │ A1  │ 2026-11-24 10:00 │ 2026-11-24 12:00 │ 40 kr  │ Betalt    │ [Välj] │
 │ 2  │ BBB 222 │ A1  │ 2026-11-24 09:15 │ 2026-11-24 20:45 │ 160 kr │ Betalt    │ [Välj] │
-│ 3  │ CCC 333 │ B2  │ 2026-11-24 22:30 │ 2026-11-25 01:15 │ 40 kr  │ Avslutat  │ [Välj] │
+│ 3  │ CCC 333 │ B2  │ 2026-11-24 22:30 │ 2026-11-25 01:15 │ 30 kr  │ Avslutat  │ [Välj] │
 │ 4  │ DDD 444 │ BO  │ 2026-11-24 18:00 │ 2026-11-26 09:00 │ 90 kr  │ Avslutat  │ [Välj] │
 │ 5  │ AAA 111 │ B2  │ 2026-11-24 13:00 │ 2026-11-24 17:00 │ 40 kr  │ Betalt    │ [Välj] │
 │ 6  │ CCC 333 │ BO  │ 2026-11-25 23:00 │ 2026-11-26 00:00 │ 30 kr  │ Avslutat  │ [Välj] │
 │ 7  │ AAA 111 │ A1  │ 2026-11-26 07:30 │ –                │ –      │ Pågående  │ [Välj] │
-│ 8  │ CCC 333 │ A1  │ 2026-11-24 07:00 │ 2026-11-24 08:10 │ 40 kr  │ Betalt    │ [Välj] │
+│ 8  │ CCC 333 │ A1  │ 2026-11-24 07:00 │ 2026-11-24 08:10 │ 30 kr  │ Betalt    │ [Välj] │
 └────┴─────────┴─────┴──────────────────┴──────────────────┴────────┴───────────┴────────┘
 ```
 
@@ -340,7 +340,7 @@ Tillfälle 3
  Zon      B2 Pendlarvägen (B)
  Start    2026-11-24 22:30
  Slut     2026-11-25 01:15
- Avgift   40 kr
+ Avgift   30 kr
  Status   Pågående → [Avslutat] → Betalt
 
  [Avsluta tillfälle] [Registrera betalning] [Rätta starttid] [Ändra sluttid] [Tillbaka]
@@ -433,11 +433,11 @@ Dygnsrapport 2026-11-24
 │ Plac │ Fordon  │ Zon │ Start │ Slut  │ Avgift │
 ├──────┼─────────┼─────┼───────┼───────┼────────┤
 │ 1    │ BBB 222 │ A1  │ 09:15 │ 20:45 │ 160 kr │
-│ 2    │ CCC 333 │ A1  │ 07:00 │ 08:10 │  40 kr │
-│ 3    │ AAA 111 │ A1  │ 10:00 │ 12:00 │  40 kr │
-│ 4    │ AAA 111 │ B2  │ 13:00 │ 17:00 │  40 kr │
+│ 2    │ AAA 111 │ A1  │ 10:00 │ 12:00 │  40 kr │
+│ 3    │ AAA 111 │ B2  │ 13:00 │ 17:00 │  40 kr │
+│ 4    │ CCC 333 │ A1  │ 07:00 │ 08:10 │  30 kr │
 ├──────┴─────────┴─────┴───────┴───────┼────────┤
-│ Summa                                │ 280 kr │
+│ Summa                                │ 270 kr │
 └──────────────────────────────────────┴────────┘
 [Exportera CSV]
 
@@ -463,7 +463,7 @@ Filnamn [dygnsrapport-2026-11-24.csv]  [Exportera] [Avbryt]
 - **Indata:**
   - **Filnamn:** textfält, förifyllt med namnet på den senast öppnade eller sparade filen.
   - Knapparna **Spara till fil** och **Avbryt**.
-  - Filen hämtas ned via webbläsaren.
+  - Filen hämtas ned via webbläsaren. Filen sparas i filformat version 2 enligt design.md avsnitt 6.
 - **Utdata:** kvitto K12. Indikatorn "Osparade ändringar" försvinner. Användaren är tillbaka i föregående vy.
 - **Felmeddelanden:** F20, F21.
 
@@ -499,7 +499,7 @@ Filnamn [dygnsrapport-2026-11-24.csv]  [Exportera] [Avbryt]
 - **Utdata:**
   - Vyrubriken "Obetalda avgifter".
   - Tabell med kolumnerna Fordon, Tillfällen och Summa. Raderna visas i den ordning logikdelen levererar dem.
-  - Fordon visas som registreringsnumret, Tillfällen som tillfällenas nummer åtskilda med kommatecken (till exempel "3, 6") och Summa som heltal med "kr" (till exempel "70 kr").
+  - Fordon visas som registreringsnumret, Tillfällen som tillfällenas nummer åtskilda med kommatecken (till exempel "3, 6") och Summa som heltal med "kr" (till exempel "60 kr").
   - En tom lista visar T22.
 - **Felmeddelanden:** inga.
 
@@ -509,7 +509,7 @@ Obetalda avgifter                                   [Tillbaka]
 │ Fordon  │ Tillfällen │ Summa  │
 ├─────────┼────────────┼────────┤
 │ DDD 444 │ 4          │ 90 kr  │
-│ CCC 333 │ 3, 6       │ 70 kr  │
+│ CCC 333 │ 3, 6       │ 60 kr  │
 └─────────┴────────────┴────────┘
 ```
 
@@ -519,12 +519,11 @@ Obetalda avgifter                                   [Tillbaka]
 
 Exempelvärden inom klamrar, `{...}`, ersätts med verkliga värden när texten visas. Prefixet "Fel:" eller "Klart:" visas i meddelanderutan framför texten.
 
-Exempelvärdena följer räkneexemplet i avsnitt 3. Fyra texter beskriver lägen som inte finns i exemplet, och där är värdena bara illustrationer:
+Exempelvärdena följer räkneexemplet i avsnitt 3. Tre texter beskriver lägen som inte finns i exemplet, och där är värdena bara illustrationer:
 
 - **K03:** ingen zon i exemplet kan tas bort, eftersom alla zoner har tillfällen som är Pågående eller Avslutade.
 - **T17:** alla fordon i exemplet har tillfällen.
 - **K10:** ingen starttid rättas i exemplet. Den rättade starttiden 07:15 är påhittad.
-- **K11:** den tidigare avgiften finns inte i exemplet.
 
 ### 4.1 Rubriker, menyval och knappar
 
@@ -566,7 +565,7 @@ Exempelvärdena följer räkneexemplet i avsnitt 3. Fyra texter beskriver lägen
 |---|---|
 | B01 | Ta bort zonen {A1 Torggatan (A)}? Betalda tillfällen i zonen tas också bort. Det går inte att ångra. |
 | B02 | Ta bort fordonet {BBB 222}? Betalda tillfällen för fordonet tas också bort. Det går inte att ångra. |
-| B03 | Registrera betalning för tillfälle {3}, {CCC 333} i zon {B2}, {40} kr? |
+| B03 | Registrera betalning för tillfälle {3}, {CCC 333} i zon {B2}, {30} kr? |
 | B04 | Det finns osparade ändringar. Om du öppnar en annan fil försvinner de. |
 | B05 | Det finns osparade ändringar. Vill du spara innan du avslutar? |
 | B06 | Vill du avsluta programmet? |
@@ -582,10 +581,10 @@ Exempelvärdena följer räkneexemplet i avsnitt 3. Fyra texter beskriver lägen
 | K05 | Beskrivningen för fordonet {AAA 111} har ändrats. |
 | K06 | Fordonet {BBB 222} har tagits bort. {1} betalda tillfällen togs också bort. |
 | K07 | Tillfälle {7} har startats för {AAA 111} i zon {A1}. |
-| K08 | Tillfälle {3} har avslutats. Avgift: {40} kr. |
+| K08 | Tillfälle {3} har avslutats. Avgift: {30} kr. |
 | K09 | Betalning har registrerats för tillfälle {3}. |
 | K10 | Starttiden för tillfälle {7} har rättats till {2026-11-26 07:15}. |
-| K11 | Sluttiden för tillfälle {4} har ändrats. Ny avgift: {90} kr (tidigare {tidigare avgift} kr). |
+| K11 | Sluttiden för tillfälle {3} har ändrats. Ny avgift: {50} kr (tidigare {30} kr). |
 | K12 | Data har sparats till {parkering.txt}. |
 | K13 | Filen {parkering.txt} har öppnats: {3} zoner, {4} fordon och {8} tillfällen. |
 | K14 | Dygnsrapporten för {2026-11-24} har exporterats till {dygnsrapport-2026-11-24.csv}. |
