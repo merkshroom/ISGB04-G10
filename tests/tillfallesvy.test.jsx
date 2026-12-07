@@ -35,7 +35,11 @@ test('test_AK6_1_hantera_tillfalle', () => {
   expect(screen.getByLabelText('Startdatum')).toHaveAttribute('placeholder', 'ÅÅÅÅ-MM-DD');
   expect(screen.getByLabelText('Starttid')).toHaveAttribute('placeholder', 'HH:MM');
   fyllFalt('Fordon', 'AAA 111');
-  fyllFalt('Zon', 'a1');
+  const zonLista = screen.getByRole('combobox', { name: 'Zon' });
+  expect(zonLista.tagName).toBe('SELECT');
+  expect(Array.from(zonLista.options).map((option) => [option.textContent, option.value]))
+    .toContain(['A1 Torggatan (A)', 'A1']);
+  fyllFalt('Zon', 'A1');
   fyllFalt('Startdatum', '2026-11-24');
   fyllFalt('Starttid', '10:00');
   fireEvent.click(screen.getByRole('button', { name: 'Starta', exact: true }));

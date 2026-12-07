@@ -24,21 +24,21 @@ test('test_AK6_2_fel_i_granssnittet', async () => {
   const ursprungligaTillfallen = datarader(7);
   expect(ursprungligaTillfallen).toHaveLength(8);
   fireEvent.click(screen.getByRole('button', { name: 'Starta tillfälle' }));
-  fyllFalt('Fordon', 'EEE 555');
+  expect(screen.getByLabelText('Fordon').tagName).toBe('SELECT');
+  expect(screen.getByLabelText('Zon').tagName).toBe('SELECT');
+  fyllFalt('Fordon', '');
   fyllFalt('Zon', 'A1');
   fyllFalt('Startdatum', '2026-11-26');
   fyllFalt('Starttid', '10:00');
   fireEvent.click(screen.getByRole('button', { name: 'Starta', exact: true }));
-  kontrolleraFaltfel('Fordon', 'EEE 555',
-    'Fel: Fordonet EEE 555 finns inte. Lägg till det under Fordon först.');
-  kontrolleraStartformular('EEE 555', 'A1');
+  kontrolleraFaltfel('Fordon', '', 'Fel: Fordon måste fyllas i.');
+  kontrolleraStartformular('', 'A1');
   expect(datarader(7)).toEqual(ursprungligaTillfallen);
   fyllFalt('Fordon', 'BBB 222');
-  fyllFalt('Zon', 'a9');
+  fyllFalt('Zon', '');
   fireEvent.click(screen.getByRole('button', { name: 'Starta', exact: true }));
-  kontrolleraFaltfel('Zon', 'a9',
-    'Fel: Zonen A9 finns inte. Välj en zon i listan eller lägg till den under Zoner.');
-  kontrolleraStartformular('BBB 222', 'a9');
+  kontrolleraFaltfel('Zon', '', 'Fel: Zon måste fyllas i.');
+  kontrolleraStartformular('BBB 222', '');
   expect(datarader(7)).toEqual(ursprungligaTillfallen);
   fireEvent.click(screen.getByRole('button', { name: 'Avbryt' }));
   expect(screen.queryByLabelText('Startdatum')).not.toBeInTheDocument();
