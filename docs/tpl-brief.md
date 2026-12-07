@@ -1,6 +1,6 @@
 # TPL-brief – Parkeringsavgifterna (G10)
 
-Senast uppdaterad: 2026-12-07 kl. 11:52 (TPL, Claude Code)
+Senast uppdaterad: 2026-12-07 kl. 12:10 (TPL, Claude Code)
 
 **Så används filen:** Starta en ny TPL-tråd genom att klistra in hela filen och bifoga projektdirektivet (PDF, version 1.3). Be TPL bekräfta läget i avsnitt 4 innan ni ger nästa uppdrag. Uppdatera avsnitt 4–6 när läget ändras, och notera uppdateringen i AI-loggen.
 
@@ -149,9 +149,9 @@ Ett program för Älvstranden Parkering där parkeringsvakten lägger upp zoner 
 |---|---|---|
 | AGENTS.md | Regler för AI-agenterna i repot | PO |
 | docs/design.docx | Design (klassdiagram, modulkontrakt, algoritm K4, filformat K5) | PO |
-| docs/design.md | Markdown-version av design.docx (klassdiagrammet beskrivs i text). Senaste designbeslut: zonkoden (2026-11-27) | TPL, ordagrant, på begäran |
-| docs/testprotokoll.docx | Testprotokoll v0.14 på main. v0.15 (TF79–TF83 rättade, TF102–TF119, D1-tabellen) ligger på issue-10-K10-ab1. TF72 står som godkänt fast den inte är körd (PO valde 2026-12-07 att köra den, alternativ A) | PO, testfall via designer-AI |
-| docs/design-extern.md | Extern designspecifikation v1.6 (ÄB1), sammanslagen i main via PR #26 och godkänd av PO 2026-12-07. Versionsraden säger fortfarande "för granskning av PO", och Ö10.1 står som öppen. Version 1.7 (beställarbeslut 9, ny versionsrad) är beställd av designer-AI på grenen design-extern-1.7 | Designer-AI |
+| docs/design.md | Markdown-version av design.docx (klassdiagrammet beskrivs i text). Senaste designbeslut: Ö10.1 besvarad i beställarbeslut 9 (2026-12-07, b13e882 på issue-10-K10-ab1; samma rad i design.docx) | TPL, ordagrant, på begäran |
+| docs/testprotokoll.docx | Testprotokoll v0.14 på main. v0.16 ligger på issue-10-K10-ab1: v0.15 (TF79–TF83 rättade, TF102–TF119, D1-tabellen) och i v0.16 antagande 10 och TF110 med beställarbeslut 9 (b13e882). Antagande 10 och TF110 hänvisar fortfarande till design-extern 1.6 på grenen design-ab1. TF72 står som godkänt fast den inte är körd (PO valde 2026-12-07 att köra den, alternativ A) | PO, testfall via designer-AI |
+| docs/design-extern.md | Extern designspecifikation v1.6 (ÄB1), sammanslagen i main via PR #26 och godkänd av PO 2026-12-07. På main säger versionsraden fortfarande "för granskning av PO", och Ö10.1 står som öppen. Version 1.7 (beställarbeslut 9, "godkänd av PO") är godkänd av PO och ligger på grenen design-extern-1.7 (fe58c15), klar för PR | Designer-AI |
 | docs/ab1_konsekvensanalys.docx | Konsekvensanalys för ÄB1. Omskriven 2026-12-07 (e24478f) efter mallen; version 0.2 med D1 och N1–N6 finns i historiken (9a66aaf) | PO |
 | docs/sparbarhetsmatris.md | Spårbarhetsmatris: krav, design, fil och testfall | TPL, på begäran |
 | docs/progressrapport.docx | Progressrapport efter sprint 1 (Lab 3a) | PO |
@@ -169,7 +169,7 @@ Ett program för Älvstranden Parkering där parkeringsvakten lägger upp zoner 
 
 ## 4 Läge
 
-Uppdaterat 2026-12-07 kl. 11:52. Testsviten på main: 129 gröna, 0 röda. På issue-10-K10-ab1: 152 gröna, 0 röda. Sprint 2 och Lab 3b slutar 7 dec 23:59.
+Uppdaterat 2026-12-07 kl. 12:10. Testsviten på main: 129 gröna, 0 röda. På issue-10-K10-ab1: 152 gröna, 0 röda (se testtiden i avsnitt 6). Sprint 2 och Lab 3b slutar 7 dec 23:59.
 
 **Klart (ihopslaget i main)**
 
@@ -187,7 +187,7 @@ Uppdaterat 2026-12-07 kl. 11:52. Testsviten på main: 129 gröna, 0 röda. På i
 
 - Design: design-extern 1.5 (PR #25) och designen för ÄB1, 1.6 (PR #26), är sammanslagna. AI-loggens återställda rader kom in via PR #24.
 
-**Pågår: #10 ÄB1 på grenen `issue-10-K10-ab1`** (alla kodsteg klara och godkända av PO; ej sammanslagen, PR är nästa steg)
+**Pågår: #10 ÄB1 på grenen `issue-10-K10-ab1`** (alla steg klara och godkända av PO; main intagen; PR är nästa steg)
 
 | Steg | Innehåll | Läge |
 |---|---|---|
@@ -197,9 +197,11 @@ Uppdaterat 2026-12-07 kl. 11:52. Testsviten på main: 129 gröna, 0 röda. På i
 | 10.5 | Lagring och migrering: version 1 och 2 i storage/, logic/Filmigrering.js, migrering i Öppna-flödet. Testfall TF79, TF83, TF111–TF113, TF118 och D1-raderna för filen i version 1 | Godkänt (röd d025a39 → grön 8f10593). Röd 133/15, grön 148/0 |
 | 10.6 | Gränssnitt: V6 kolumnen Miljöklass, V7 och V8 med miljöklass, K15, T23, F24 (V3 och LADD kom redan i 10.4). Testfall TF114–TF117 och D1-raderna för V6 (TF63, TF85, TF90, TF96, TF97); TF63 fick också kolumnrubriken Miljöklass | Godkänt (röd c364ea2 → grön 683287f). Röd 144/8, grön 152/0. TF116 var grönt redan i röd fas |
 | 10.7 | README: filformat version 2, miljöklass, omräkning av version 1 (BB6), sparade avgifter i version 2 (BB8), nya felfall och båda exempelfilerna | Godkänt (638f379). Bara README och AI-loggen ändrade; 152 gröna |
-| PR | `issue-10-K10-ab1` till main | **Nästa.** Ta in main i grenen först (grenen saknar loggcommitarna, senast 3234f5d) och behåll alla loggrader i tidsordning. Granskas av en annan medlem än den som körde Codex |
+| Ö10.1 i design och testprotokoll | design.md och design.docx (kontraktet för andraSluttid, ny beslutsrad 2026-12-07) och testprotokoll v0.16 (antagande 10, TF110 utan villkoret om 45 kr), av designer-AI | Godkänt (b13e882) |
+| Main intagen | Main 1d02aba intagen; loggkonflikten löst i tidsordning | d4d1b54 och loggraden 68cecc3, pushade |
+| PR | `issue-10-K10-ab1` till main | **Nästa.** PO öppnar PR:n i webbläsaren efter en ny körning av `npm.cmd test` med låg belastning. Granskas av en annan medlem än den som körde Codex |
 
-**Pågår: design-extern 1.7** (designer-AI, grenen `design-extern-1.7` från main). Prompten skrevs 2026-12-07: Ö10.1 flyttas till besvarade frågor (beställarbeslut 9), V16 hänvisar till beslut 9 i stället för det provisoriska PO-beslutet, versionsraden blir "Version 1.7 (godkänd av PO), 2026-12-07", och ändringsloggen noterar att 1.6 godkändes av PO. Sammanslagningen av PR:n räknas som PO:s godkännande. TPL granskar diffen mot main när rapporten kommer.
+**Pågår: design-extern 1.7** (grenen `design-extern-1.7`). Designer-AI:s commit f3a5e10 är granskad och godkänd av PO: Ö10.1 flyttad till besvarade frågor (beställarbeslut 9), V16 hänvisar till beslut 9, versionsraden "Version 1.7 (godkänd av PO), 2026-12-07", och ändringsloggen noterar att 1.6 godkändes av PO. Main är intagen (fe58c15) och grenen är pushad. **Nästa:** PO öppnar och slår ihop PR:n.
 
 - #7 K7: pågår löpande.
 
@@ -216,7 +218,7 @@ Uppdaterat 2026-12-07 kl. 11:52. Testsviten på main: 129 gröna, 0 röda. På i
 |---|---|---|---|
 | 1 | Sluttid lika med starttid: 0 kr eller nekas? design.md säger 0 kr. (Testprotokollets fråga 1) | Beställaren | beraknaAvgift, X3 |
 | 2 | Är 24:00 ett giltigt klockslag? Provisoriskt nekas det. (Testprotokollets fråga 3) | Beställaren | Tidpunkt, TF26 |
-| 3 | Versionsraden i design-extern säger "för granskning av PO". PO valde 2026-12-07 att lösa det i version 1.7 (pågår, se avsnitt 4). Stryks när 1.7 är sammanslagen | PO | design-extern.md rad 4 |
+| 3 | Versionsraden i design-extern säger "för granskning av PO". Löst i version 1.7, som är godkänd men inte sammanslagen (se avsnitt 4). Stryks när PR:n för design-extern-1.7 är sammanslagen | PO | design-extern.md rad 4 |
 
 Status 2026-12-07: Ö2, Ö8 och Ö10.1 är besvarade (beställarbeslut 4, 5 och 9).
 
@@ -226,12 +228,11 @@ Status 2026-12-07: Ö2, Ö8 och Ö10.1 är besvarade (beställarbeslut 4, 5 och 
 
 **Före Lab 3b (7 dec 23:59), i den här ordningen**
 
-1. **PR för `issue-10-K10-ab1`** till main. Steg 10.3–10.7 är godkända och alla 152 tester gröna. Ta in main först och kör `npm.cmd test` efter sammanslagningen.
-2. **Design-extern 1.7:** granska designer-AI:s diff mot main (exakt fem ändringar och en loggrad). Därefter PR och sammanslagning; öppen fråga 3 stryks.
-3. **TF72:** PO valde alternativ A 2026-12-07: gruppen kör den manuella granskningen mot aktuell main och fyller i verkligt resultat. Kända avvikelser: knappen Visa tillfällen för ett fordon i V10, V17 utan fält, Visa, T17 och fel, förslagslistor i V11 och V17, F20 för filnamn i ui/ (medveten), LF i sparade filer (PO-beslut). T15 åtgärdades i #8. ÄB1-delarna i 1.6 hör till #10.
-4. **Testprotokollet:** TF79–TF83 och TF102–TF119 körs och fylls i när #10 är sammanslagen.
-5. **Spårbarhetsmatrisen:** lägg till #10 (AK10.a–c, BB6–BB9, logic/Filmigrering.js, de nya testfilerna ab1-avgift, ab1-miljoklass, ab1-filformat och ab1-granssnitt).
-6. **Projektdirektivet och ÄB1 (PDF)** finns inte i repot. AK8.1, AK8.2, AK9.1 och AK10.a–c är inte avstämda mot direktivet (antagande 7).
+1. **PR:er för `issue-10-K10-ab1` och `design-extern-1.7`** till main. Båda grenarna har main intagen och kan öppnas nu. Den PR som slås ihop sist får en konflikt i docs/ai-logg.md (båda har nya rader sist); behåll alla rader i tidsordning. Kör `npm.cmd test` efter sammanslagningen. Öppen fråga 3 stryks när 1.7 är sammanslagen.
+2. **TF72:** PO valde alternativ A 2026-12-07: gruppen kör den manuella granskningen mot aktuell main och fyller i verkligt resultat. Kända avvikelser: knappen Visa tillfällen för ett fordon i V10, V17 utan fält, Visa, T17 och fel, förslagslistor i V11 och V17, F20 för filnamn i ui/ (medveten), LF i sparade filer (PO-beslut). T15 åtgärdades i #8. ÄB1-delarna i 1.6 hör till #10.
+3. **Testprotokollet:** TF79–TF83 och TF102–TF119 körs och fylls i när #10 är sammanslagen. Rätta samtidigt hänvisningarna i antagande 10 och TF110 till design-extern 1.7 på main i stället för 1.6 på design-ab1.
+4. **Spårbarhetsmatrisen:** lägg till #10 (AK10.a–c, BB6–BB9, logic/Filmigrering.js, de nya testfilerna ab1-avgift, ab1-miljoklass, ab1-filformat och ab1-granssnitt).
+5. **Projektdirektivet och ÄB1 (PDF)** finns inte i repot. AK8.1, AK8.2, AK9.1 och AK10.a–c är inte avstämda mot direktivet (antagande 7).
 
 **Arbetssätt som TPL lärt sig i projektet**
 
@@ -240,6 +241,8 @@ Status 2026-12-07: Ö2, Ö8 och Ö10.1 är besvarade (beställarbeslut 4, 5 och 
 - Kör vitest från PowerShell. I Git Bash ger vitest felet "failed to find the current suite" (enhetsbokstavens skiftläge).
 - Committa och pusha bara när PO ber om det. Skapa eller föreslå aldrig PR för AI-loggen.
 - `gh` är inte installerat och GitHub-kopplingen fungerar inte; PR:er skapas av PO i webbläsaren.
+- TPL:s loggrader skrivs på main, men när en gren just har fått main intagen läggs radens loggrad i grenen, så att PR:n inte får en ny loggkonflikt (PO 2026-12-07).
+- Loggkonflikter löses genom att behålla båda sidornas rader, sorterade på klockslag.
 
 **Kända avvikelser och luckor (till spårbarhetsmatrisen och slutrapporten)**
 
@@ -253,6 +256,7 @@ Status 2026-12-07: Ö2, Ö8 och Ö10.1 är besvarade (beställarbeslut 4, 5 och 
 - **Parkeringstillfalle** kontrollerar `instanceof Laddzon` för El-rabatten. Följer pseudokoden i design.md men binder tillfället till en underklass.
 - **Miljöklasserna** El, Hybrid och Övrig finns både i model/Fordon.js (validering) och i ui/informationstext.js (T24, vallistan). Ändras miljöklasserna måste båda ändras.
 - **Migreringen av version 1** görs i Öppna-flödet (ui/useOppnaFil.js), inte i Filhanterare.oppna. Tester som läser filen direkt (TF21, TF39, TF41) ser därför filens belopp, enligt D1.
+- **Testtid under belastning:** med `npm.cmd test` överskred 1–2 gränssnittstester (bland andra test_AK6_2_fel_i_granssnittet och test_AK9_1_export_csv_i_granssnittet) tidsgränsen 15 000 ms när datorn var hårt belastad 2026-12-07, även på kod som tidigare gett 152 gröna. Ensamt går testet igenom på 2 s, och `npx.cmd vitest run --maxWorkers=2` gav 152 gröna. Kör testerna med låg belastning före granskning.
 - **Commit-meddelanden** följer inte alltid mönstret "#nr Kkrav: …" (senast 638f379 "README uppdaterat").
 
 **Design och gränssnitt**

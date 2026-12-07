@@ -211,7 +211,7 @@ Resultat: tillfälle 3 och 8 kostar 30 kr i stället för 40 kr, och rapporten f
 
 ## 6. Filformat K5
 
-Versionsrad: PARKERING;2 när filen sparas. Filer med PARKERING;1 och PARKERING;2 kan läsas.
+Versionsrad: PARKERING;2 när filen sparas. Filer med PARKERING;1 och PARKERING;2 kan läsas. Versionsraden ska stå på första raden. En tom rad före versionsraden ger fel på rad 1. Tomma rader efter versionsraden ignoreras.
 
 Sektioner: [ZONER], [FORDON] och [TILLFALLEN], i den ordningen.
 
@@ -343,6 +343,7 @@ Version 2 (ÄB1): fordonsraderna har fältet miljoklass. När en fil i version 1
 | 2026-12-04 | Provisoriskt, i väntan på beställarens svar på Ö10.1: när sluttiden ändras på ett Avslutat tillfälle räknas avgiften med fordonets aktuella miljöklass. | Så länge frågan är öppen behöver ingen historisk miljöklass sparas på tillfället. | Parkeringstillfälle.andraSluttid, design-extern V16 |
 | 2026-12-04 | När ett fordons miljöklass ändras räknas tillfällen som redan är Avslutade eller Betalda inte om. | Beställarbeslut 8. | Fordon.andraMiljoklass, Parkeringssystem.andraFordon, design-extern V8 |
 | 2026-12-07 | Ö10.1 är besvarad i beställarbeslut 9: när sluttiden ändras på ett Avslutat tillfälle räknas hela avgiften om med fordonets nuvarande miljöklass. Det provisoriska beslutet 2026-12-04 står fast. | Beställarbeslut 9. Ingen miljöklass sparas per tillfälle, och filformatet påverkas inte. | Parkeringstillfälle.andraSluttid, design-extern 1.7 V16, testprotokollet TF110 |
+| 2026-12-07 | Versionsraden ska stå på första raden; en tom rad före den nekas med F08. | K5 kräver versionsnummer på första raden. Programmet godtog tidigare en tom rad före versionsraden. | Avsnitt 6, storage/Filhanterare, testprotokollet TF120–TF121 |
 
 ### När designen är klar: textversion för kodagenten
 
