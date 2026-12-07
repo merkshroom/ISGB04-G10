@@ -65,7 +65,7 @@ Samma klasser i text. Kodagenten kan inte läsa en bild, så det är den här ta
 | Regelfel | kod: string (F01–F24)<br>varden: object | constructor(kod, varden, meddelande) | Ärver Error. Kastas av model/ och logic/. |
 | FilformatFel | kod = F08<br>varden = {rad, orsak} | – | Ärver Regelfel. |
 
-Utökningspunkt för en ny variant (AK3.3): Pendlarzon läggs till i model/ som en ny klass som ärver Zontyp och har en egen Dygnsavgift() (5 kr per påbörjad timme, tak 40 kr). En rad läggs till i Zontyps register: PENDLAR → Pendlarzon. Filhanterare och Meny hittar zontypen via registret. Zontyp A, ZontypB, Boende, Parkeringstillfällen, Parkeringssystem, Filhanterare och Meny behöver inte ändras. Laddzon (K10) har lagts till på samma sätt, med raden LADD → Laddzon i registret.
+Utökningspunkt för en ny variant (AK3.3): Pendlarzon läggs till i model/ som en ny klass som ärver Zontyp och har en egen Dygnsavgift() (5 kr per påbörjad timme, tak 40 kr). En rad läggs till i Zontyps register: PENDLAR → Pendlarzon. Filhanterare och App hittar zontypen via registret. Zontyp A, ZontypB, Boende, Parkeringstillfällen, Parkeringssystem, Filhanterare och App behöver inte ändras. Laddzon (K10) har lagts till på samma sätt, med raden LADD → Laddzon i registret.
 
 ## 4. Modulkontrakt (minst fem)
 
