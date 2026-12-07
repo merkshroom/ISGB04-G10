@@ -4,7 +4,7 @@ import App from '../ui/App.jsx';
 import { Parkeringssystem } from '../logic/Parkeringssystem.js';
 import { Regelfel } from '../model/Regelfel.js';
 import { fyllFordon, fyllZon, oppnaRakneexempel, valjMeny } from './uiTesthjalp.js';
-import { kontrolleraFaltfel, kontrolleraOsparat, datarader } from './radTesthjalp.js';
+import { kontrolleraOsparat, datarader } from './radTesthjalp.js';
 
 afterEach(cleanup);
 
@@ -93,10 +93,15 @@ test('test_AK6_1_V11_vallistor_fordon_och_zon', async () => {
   });
   try {
     fireEvent.click(screen.getByRole('button', { name: 'Starta', exact: true }));
-    kontrolleraFaltfel('Zon', 'A1',
-      'Fel: Zonen A9 finns inte. Välj en zon i listan eller lägg till den under Zoner.');
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Fel: Zonen A9 finns inte. Välj en zon i listan eller lägg till den under Zoner.',
+    );
+    expect(screen.getByLabelText('Zon')).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByLabelText('Zon')).toHaveFocus();
     expect(datarader(7)).toEqual(tillfallenForeFel);
+    expect(datarader(7)).toHaveLength(9);
     expect(screen.getByLabelText('Fordon')).toHaveValue('BBB 222');
+    kontrolleraOsparat(true);
   } finally {
     starta.mockRestore();
   }
