@@ -1,12 +1,13 @@
 # Extern designspecifikation – Parkeringsavgifterna (K6)
 
 Projektgrupp G10, ISGB04 Programutveckling, Karlstads universitet, HT 2026
-Version 1.6 (för granskning av PO), 2026-12-07
+Version 1.7 (godkänd av PO), 2026-12-07
 
 **Ändringslogg**
 
 | Version | Datum | Ändring |
 |---|---|---|
+| 1.7 | 2026-12-07 | Ö10.1 är besvarad (beställarbeslut 9) och flyttad till de besvarade frågorna i avsnitt 1.4. V16 anger beslutet i stället för det provisoriska PO-beslutet. Version 1.6 godkändes av PO 2026-12-07. Inget i vyerna, texterna eller felkoderna har ändrats. |
 | 1.6 | 2026-12-07 | ÄB1 (#10), PO-beslut 2026-12-04 och beställarbeslut 6–8. V3: Laddzon visas med koden LADD via registret. V6: ny kolumn Miljöklass. V7: vallistan Miljöklass med Övrig förvald. V8: vallistan Miljöklass med fordonets aktuella klass och texten T23 om BB8, och kvittot K15 när miljöklassen ändras. V16: avgiften räknas med fordonets aktuella miljöklass (provisoriskt, Ö10.1). V20: en fil i version 1 räknas om enligt BB6. Avsnitt 1.4 har den nya öppna frågan Ö10.1. Avsnitt 4: Miljöklass i T06 och T08, de nya texterna T23, T24 och K15 och felkoden F24 (ogiltig miljöklass), som också står i felordningen. V19: filen sparas i version 2. K15 visas också när både beskrivningen och miljöklassen ändras. Exempelavgifterna är omräknade med de nya reglerna enligt D1 (PO 2026-12-06): tillfälle 3 och 8 kostar 30 kr i exempeldatan, V10, V12, K08 och B03, Dygnsrapport 2026-11-24 i V18 blir 270 kr i ordningen 2, 1, 5, 8, CCC 333 får 60 kr i V22, och K11 visar tillfälle 3 med 50 kr (tidigare 30 kr). |
 | 1.5 | 2026-12-04 | V2: zonlistan sorteras på zonkod i svensk alfabetisk ordning, med Å, Ä och Ö sist (PO-beslut 2026-12-04). Zontypen visas med sin kod, BOENDE i stället för Boende, i avsnitt 3 (Exempeldata och V2) och i 5.3, och V3 anger att alternativen i Zontyp visas med zontypens kod (PO-beslut 2026-12-04). K8: V10 har fått knappen Visa obetalda avgifter, som öppnar den nya vyn V22 Obetalda avgifter. K9: V18 har fått knappen Exportera CSV med fältet Filnamn och knapparna Exportera och Avbryt. Navigeringsöversikten i avsnitt 2 visar V22. Avsnitt 4 har nya texter i T04, T05 och T08 och de nya id:na T22 och K14 (PO-beslut 2026-12-04). Ö8 är besvarad (beställarbeslut 5) och flyttad till de besvarade frågorna i avsnitt 1.4, och raden under ändringsloggen säger att inga frågor är öppna. Meningen efter exempeldatan i avsnitt 3 säger att tillfälle 6 hör till rapporten för 2026-11-26, och exemplet under V18 visar båda raderna och Summa 120 kr. |
 | 1.4 | 2026-12-02 | Nytt fel F23 (ogiltigt tecken i text) i V3, V4, V7 och V8, i avsnitt 4.5 och bland formatfelen i felordningen. Nytt meddelande F00 i avsnitt 4.5, som visas vid ett programfel. Noter om F20 och F22 har tillkommit i avsnitt 4.5. |
@@ -15,7 +16,7 @@ Version 1.6 (för granskning av PO), 2026-12-07
 | 1.1 | 2026-11-20 | PO-beslut för Ö1 och Ö3–Ö7 är införda, och markeringarna "förslag" är borttagna. Avsnitt 1.4 innehåller bara Ö2. Alla exempel bygger på direktivets räkneexempel (tillfälle 1–8), som nu finns i avsnitt 3. V18 har fått ett exempel på Ö7. F23 heter nu F22, så numreringen saknar lucka. |
 | 1.0 | 2026-11-20 | Första utkast. |
 
-Den enda öppna frågan, Ö10.1, finns i avsnitt 1.4. Ö2 och Ö8 är besvarade (beställarbeslut 4 och 5).
+Det finns inga öppna frågor till beställaren. Ö2, Ö8 och Ö10.1 är besvarade (beställarbeslut 4, 5 och 9).
 
 ---
 
@@ -84,7 +85,7 @@ Därför visas avgift och status alltid tydligt, och det finns inget fält där 
 
 ### 1.4 Öppna frågor till beställaren
 
-- **Ö10.1 Miljöklass vid ändrad sluttid.** Väntar på beställarens svar. Om sluttiden ändras på ett Avslutat tillfälle efter att fordonets miljöklass har ändrats, ska avgiften räknas med den miljöklass fordonet hade när tillfället avslutades eller med den aktuella? Provisoriskt PO-beslut 2026-12-04: med fordonets aktuella miljöklass. Se V16.
+Inga öppna frågor.
 
 **Besvarade frågor**
 
@@ -98,6 +99,8 @@ Därför visas avgift och status alltid tydligt, och det finns inget fält där 
   Se V3, V11, F09 och F22.
 
 - **Ö8 Rapportdatum vid sluttid 00:00.** Besvarad i beställarbeslut 5. Ett tillfälle som slutar exakt 00:00 hör till rapporten för sluttidens datum. Tillfälle 6 (2026-11-25 23:00 till 2026-11-26 00:00) står alltså i rapporten för 2026-11-26. Avgiften påverkas inte: tillfället debiteras för dygnet före och kostar 30 kr. Se V18.
+
+- **Ö10.1 Miljöklass vid ändrad sluttid.** Besvarad 2026-12-07 i beställarbeslut 9. När sluttiden på ett Avslutat tillfälle ändras räknas hela avgiften om med fordonets nuvarande miljöklass. Ingen miljöklass sparas per tillfälle, och filformatet påverkas inte. Ett Betalt tillfälle är låst. Det bekräftar det provisoriska PO-beslutet 2026-12-04. Se V16.
 
 ---
 
@@ -389,7 +392,7 @@ Tillfälle 3
   - Starttiden visas.
   - **Slutdatum** och **Sluttid**, förifyllda med de nuvarande värdena.
   - Knapparna **Ändra sluttid** och **Avbryt**.
-- **Utdata:** kvitto K11 med den nya avgiften, som logikdelen har räknat om, och den tidigare avgiften. Avgiften räknas med fordonets aktuella miljöklass (provisoriskt PO-beslut 2026-12-04 i väntan på beställarens svar på Ö10.1).
+- **Utdata:** kvitto K11 med den nya avgiften, som logikdelen har räknat om, och den tidigare avgiften. Avgiften räknas med fordonets aktuella miljöklass (beställarbeslut 9).
 - **Felmeddelanden:**
   - F15: tillfället är Pågående.
   - F13: tillfället är Betalt.
