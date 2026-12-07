@@ -13,7 +13,7 @@ Starta: npm run start Testa: npm test
 | Modul/paket | Innehåll | Får importera |
 | --- | --- | --- |
 | model/ | Entiteter, tillstånd, regler, varianter (K1–K3) och avgiften i K4 (Parkeringstillfällen.Beräkna_avgift). Alla regelbrott kastas som Regelfel med felkod (se avsnitt 4). Miljöklassen i Fordon och zontypen Laddzon hör hit (K10). | – |
-| logic/ | Parkeringssystem samordnar och delegerar dygnsrapporten i K4 till Dygnsrapport, obetalda avgifter i K8 till ObetaldaAvgifter och migreringen av filer i version 1 i K10 till Filmigrering. Modulnamnen Dygnsrapport, ObetaldaAvgifter och Filmigrering är förslag som PO bekräftar innan modulerna skapas i steg 10.3. | model |
+| logic/ | Parkeringssystem samordnar och delegerar dygnsrapporten i K4 till Dygnsrapport, obetalda avgifter i K8 till ObetaldaAvgifter och migreringen av filer i version 1 i K10 till Filmigrering. Modulnamnen Dygnsrapport, ObetaldaAvgifter och Filmigrering är godkända av PO 2026-12-07. Modulerna skapas i steg 10.3. | model |
 | storage/ | Filformat K5 i version 1 och 2 och export av dygnsrapporten till CSV i K9 (Rapportexport) | model |
 | ui/ | Gränssnitt K6 – ingen affärslogik (AK6.3) | model, logic, storage |
 | tests/ | Tester | alla |
@@ -38,7 +38,7 @@ Returtyper som anges i diagrammet är `Date` för `Tidpunkt.tolkaTidpunkt(text)`
 
 Diagrammet anger dessutom returtypen `string` för `Filhanterare.spara(data)`, `Promise<Parkeringsdata>` för `Filhanterare.oppna(fil)` och `string[]` för `Zontyp.listaZontyper()`.
 
-Klassdiagrammets bild ritades om 2026-12-04 för ÄB1. Den visar även Parkeringssystem.obetaldaAvgifter() (K8), Rapportexport i storage/ med csv(datum, rapport) (K9), Fordon.miljoklass, Laddzon och modulerna Dygnsrapport, ObetaldaAvgifter och Filmigrering i logic/ (K10). Modulnamnen Dygnsrapport, ObetaldaAvgifter och Filmigrering är förslag som PO bekräftar innan modulerna skapas i steg 10.3.
+Klassdiagrammets bild ritades om 2026-12-04 för ÄB1. Den visar även Parkeringssystem.obetaldaAvgifter() (K8), Rapportexport i storage/ med csv(datum, rapport) (K9), Fordon.miljoklass, Laddzon och modulerna Dygnsrapport, ObetaldaAvgifter och Filmigrering i logic/ (K10). Modulnamnen Dygnsrapport, ObetaldaAvgifter och Filmigrering är godkända av PO 2026-12-07. Modulerna skapas i steg 10.3.
 
 Samma klasser i text. Kodagenten kan inte läsa en bild, så det är den här tabellen den följer:
 
@@ -182,6 +182,32 @@ Tillfälle 8, A1: 70 min = 2 timmar × 20 kr = 40 kr.
 Dygnsrapport 2026-11-24: tillfälle 1, 2, 5 och 8 avslutades den 24/11. Sorterat på avgift och vid lika avgift på starttid: BBB 222 (160 kr), CCC 333 (40 kr), AAA 111 (40 kr), AAA 111 (40 kr). Summa 280 kr.
 
 Resultat: algoritmen ger samma avgifter och samma rapport som direktivets facit, så ingenting behövde justeras.
+
+### Räkneexemplet efter ÄB1
+
+Genomgången använder reglerna efter ÄB1 och beställarbeslut 5–7: påbörjade halvtimmar per kalenderdygn och dygnstak, och varje dygns avgift avrundas uppåt till hela kronor innan dygnen summeras. Exemplet har ingen Laddzon, så El-rabatten påverkar det inte, och fordonen har miljöklassen Övrig efter att filen i version 1 har lästs (BB6). Alla dygnsavgifter i exemplet är heltal, så avrundningen ändrar inget belopp.
+
+Tillfälle 1, A1: 120 min = 4 halvtimmar × 10 kr = 40 kr.
+
+Tillfälle 2, A1: 690 min = 23 halvtimmar × 10 kr = 230 kr, men dygnstaket ger 160 kr.
+
+Tillfälle 3, B2: den 24/11 90 min = 3 halvtimmar × 5 kr = 15 kr, den 25/11 75 min = 3 halvtimmar × 5 kr = 15 kr, totalt 30 kr.
+
+Tillfälle 4, Boende: oförändrat, berör 3 dygn × 30 kr = 90 kr.
+
+Tillfälle 5, B2: 240 min = 8 halvtimmar × 5 kr = 40 kr.
+
+Tillfälle 6, Boende: 1 dygn = 30 kr. Det slutar 00:00, så den 26/11 räknas inte, och enligt beställarbeslut 5 står det i rapporten för 2026-11-26.
+
+Tillfälle 7: pågår fortfarande och har därför ingen avgift.
+
+Tillfälle 8, A1: 70 min = 3 halvtimmar × 10 kr = 30 kr.
+
+Dygnsrapport 2026-11-24: tillfälle 1, 2, 5 och 8 avslutades den 24/11. Sorterat på avgift och vid lika avgift på starttid: BBB 222 (160 kr), AAA 111 (40 kr, start 10:00), AAA 111 (40 kr, start 13:00), CCC 333 (30 kr). Summa 270 kr.
+
+Dygnsrapport 2026-11-26: DDD 444 (90 kr) och CCC 333 (30 kr). Summa 120 kr.
+
+Resultat: tillfälle 3 och 8 kostar 30 kr i stället för 40 kr, och rapporten för 2026-11-24 blir 270 kr i ordningen 2, 1, 5, 8, som AK10.b och D1 (PO 2026-12-06) anger. Övriga avgifter är oförändrade.
 
 ## 6. Filformat K5
 
