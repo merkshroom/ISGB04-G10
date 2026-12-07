@@ -1,6 +1,6 @@
 # Spårbarhetsmatris – Parkeringsavgifterna (G10)
 
-Version 1.1, 2026-12-07. Gäller main vid commit 7cc68ac, där 152 automatiska tester är gröna. Ändrat sedan 1.0: K10 (ÄB1) är implementerat, och avsnitt 2 anger orsak och åtgärd.
+Version 1.2, 2026-12-07. Gäller main vid commit 647015c, där 160 automatiska tester är gröna. Ändrat sedan 1.1: #29 (V10, V11 och V17) och #30 (versionsraden) är införda, TF120–TF127 är tillagda och TF72 är utfört.
 
 Matrisen visar var varje krav finns i designen, vilka filer som uppfyller det och vilka testfall som prövar det. K1–K6 och K8–K10 är implementerade.
 
@@ -57,14 +57,14 @@ Så läses kolumnerna:
 | AK5.3 | Fel klockslag nekas med radnummer | 6 Felfall | storage/Radtolkning.js, model/Tidpunkt.js, storage/FilformatFel.js | TF25, TF26 |
 | AK5.4 | Sluttid före starttid nekas med radnummer | 6 Felfall | storage/Radtolkning.js, model/Tidpunkt.js, storage/FilformatFel.js | TF27 |
 | AK5.5 | Räkneexemplet finns som exempelfil | 6 Exempel | docs/exempel/rakneexempel.txt, storage/Filhanterare.js | TF21 |
-| K5 (utan AK) | Dubbletter, normaliserade referenser, sektioner och öppna-flödet | 6 Inläsning, Felfall; V20 | storage/Filhanterare.js, storage/Radtolkning.js, logic/Datakontroll.js, ui/useOppnaFil.js | TF38, TF39, TF40, TF41, TF42, TF43, TF65, TF96, TF97, TF83, TF112, TF113 |
+| K5 (utan AK) | Dubbletter, normaliserade referenser, sektioner och öppna-flödet | 6 Inläsning, Felfall; V20 | storage/Filhanterare.js, storage/Radtolkning.js, logic/Datakontroll.js, ui/useOppnaFil.js | TF38, TF39, TF40, TF41, TF42, TF43, TF65, TF96, TF97, TF83, TF112, TF113, TF120, TF121 |
 
 ### K6 Gränssnitt
 
 | Krav-ID | Innebörd | Designelement | Fil | Testfall |
 |---|---|---|---|---|
-| AK6.1 | De åtta operationerna kan utföras, och tillkommande operationer enligt BB3 | V1–V21 | ui/App.jsx, ui/Startvy.jsx, ui/Menyrad.jsx, ui/Zonvy.jsx, ui/Fordonsvy.jsx, ui/Tillfallesomrade.jsx, ui/Tillfallesvy.jsx, ui/Tillfallesdetaljer.jsx, ui/Startformular.jsx, ui/Avslutsformular.jsx, ui/Tidsrattningsformular.jsx, ui/Dygnsrapportvy.jsx, ui/Sparvy.jsx, ui/Filvaljare.jsx, ui/useOppnaFil.js, ui/useProgramflode.js, ui/Fordonsformular.jsx, ui/Zonformular.jsx | TF61, TF62, TF63, TF64, TF65, TF66, TF67, TF68, TF69, TF86, TF87, TF88, TF89, TF90, TF91, TF92, TF94, TF96, TF97, TF98, TF99, TF100, TF114, TF115, TF116, TF117 |
-| AK6.2 | Begripliga felmeddelanden | 4 Regelfel och felkoder; design-extern 4.5 | model/Regelfel.js, ui/feltext.js, ui/Meddelanderuta.jsx | TF44, TF45, TF46, TF47, TF58, TF59, TF70, TF71, TF84, TF85, TF86, TF87, TF88, TF89, TF93, TF95, TF101, TF117 |
+| AK6.1 | De åtta operationerna kan utföras, och tillkommande operationer enligt BB3 | V1–V21 | ui/App.jsx, ui/Startvy.jsx, ui/Menyrad.jsx, ui/Zonvy.jsx, ui/Fordonsvy.jsx, ui/Tillfallesomrade.jsx, ui/Tillfallesvy.jsx, ui/Tillfallesdetaljer.jsx, ui/Startformular.jsx, ui/Avslutsformular.jsx, ui/Tidsrattningsformular.jsx, ui/Dygnsrapportvy.jsx, ui/Sparvy.jsx, ui/Filvaljare.jsx, ui/useOppnaFil.js, ui/useProgramflode.js, ui/Fordonsformular.jsx, ui/Zonformular.jsx, ui/Fordonstillfallesvy.jsx, ui/Forslagslistor.jsx, ui/informationstext.js | TF61, TF62, TF63, TF64, TF65, TF66, TF67, TF68, TF69, TF86, TF87, TF88, TF89, TF90, TF91, TF92, TF94, TF96, TF97, TF98, TF99, TF100, TF114, TF115, TF116, TF117, TF122, TF123, TF125, TF126, TF127 |
+| AK6.2 | Begripliga felmeddelanden | 4 Regelfel och felkoder; design-extern 4.5 | model/Regelfel.js, ui/feltext.js, ui/Meddelanderuta.jsx, ui/useInmatningsformular.js | TF44, TF45, TF46, TF47, TF58, TF59, TF70, TF71, TF84, TF85, TF86, TF87, TF88, TF89, TF93, TF95, TF101, TF117, TF124 |
 | AK6.3 | Logiken fungerar utan gränssnittet | 2 Modulindelning | logic/Parkeringssystem.js, model/Parkeringstillfalle.js, storage/Filhanterare.js | TF60 |
 | AK6.4 | Varje operation har en vy i den externa designen | design-extern avsnitt 2–3 | docs/design-extern.md, ui/App.jsx | TF61, TF72 |
 
@@ -94,17 +94,10 @@ K7 gäller hur projektet utvecklas och har därför inga egna filer i programmet
 
 ## 2 Kända avvikelser och luckor
 
-Åtgärder märkta "Förslag" är inte beslutade av PO.
-
 | Krav | Avvikelse | Orsak | Åtgärd |
 |---|---|---|---|
-| AK6.4 | TF72 står som godkänt vid commit c1a8d51. Den commiten saknar vyerna för att starta och hantera tillfällen, dygnsrapporten och Spara. | Granskningen sköts upp 2026-12-04, och protokollet fick ändå ett utfall. | PO-beslut 2026-12-07: gruppen kör TF72 på den färdiga versionen och fyller i det verkliga resultatet. |
-| K6, V10 | Knappen "Visa tillfällen för ett fordon" finns i designen men inte i programmet. Listan nås från fordonslistan (V6). | Testfall saknades när steg 6c beställdes, så knappen ingick inte i uppdraget. | Förslag: bygg knappen med testfall, eller ta bort den ur design-extern. |
-| K6, V17 | Fältet Registreringsnummer, knappen Visa och texten T17 finns i designen men inte i programmet. | Vyn byggdes bara för vägen från V6, där fordonet redan är valt. Testfall för T17 saknades. | Förslag: visa T17 för ett fordon utan tillfällen. Fältet och knappen följer beslutet om V10. |
-| K6, V11 och V17 | Förslagslistorna över zoner och fordon är inte byggda. Användaren skriver koden eller numret. | Testfall saknades när steg 6c beställdes, så listorna ingick inte i uppdraget. | Förslag: bygg listorna med testfall i en egen post. |
+| AK6.4, V11 | Förslagslistan för fältet Fordon i Starta tillfälle visas på fel plats, till vänster om och ovanför fältet, så att den täcker en del av rubriken. Det är den enda anmärkningen i TF72, som Kalle utförde 2026-12-07. | Inte utredd. Felet upptäcktes vid den manuella granskningen. | Planeras att åtgärdas. |
 | K6 | Att filnamnet inte är tomt (F20) kontrolleras i ui/, inte i model/. | Medvetet val: filnamnet hör bara till nedladdningen och inte till parkeringsdata. | Ingen. |
-| K5 | En fil med en tom rad före versionsraden godtas, trots att versionen ska stå på första raden. | Inläsningen hoppar över alla tomma rader, även före versionsraden. | Förslag: neka filen med radnummer 1 och lägg till ett testfall. |
-| K7, testprotokoll | TF79–TF83 och TF102–TF119 står som "Ej kört" i testprotokollet v0.16, men de automatiska testerna är gröna. | Protokollet skrevs före koden och har inte fyllts i efteråt. | Gruppen fyller i röd commit, datum och resultat. |
 | AK7.5 | Granskningarna är inte registrerade som godkännanden på GitHub. | En annan medlem än den som körde kodagenten granskade koden före sammanslagning, men GitHubs funktion Approve användes inte. #13 öppnades av granskaren och slogs ihop av den som körde kodagenten. | Kommande pull requests godkänns med Approve på GitHub. |
 | AK7.5 | #6 har ingen egen pull request. Koden kom in via #22. | Grenen för #8 utgick från grenen för #6, och pull requesten för #6 väntade på TF72. | Ingen. Koden är redan sammanslagen, och commitarna för #6 går att följa i historiken. |
 
@@ -235,6 +228,14 @@ Testfilerna ligger i tests/.
 | TF117 | AK6.1, AK6.2, AK10.c | test_AK6_2_AK10_c_F24_i_granssnittet | ab1-granssnitt.test.jsx |
 | TF118 | AK10.b, AK10.a, AK4.1, BB5, BB6 | test_AK10_b_rapport_efter_version1 | ab1-filformat.test.js |
 | TF119 | AK8.1, AK10.a | test_AK8_1_AK10_a_lika_summa_sortering | ab1-miljoklass.test.js |
+| TF120 | K5 | test_K5_tom_rad_fore_versionsrad | versionsrad.test.js |
+| TF121 | K5 | test_K5_tomma_rader_efter_versionsrad | versionsrad.test.js |
+| TF122 | AK6.1 | test_AK6_1_V10_visa_tillfallen_for_ett_fordon | designavvikelser.test.jsx |
+| TF123 | AK6.1 | test_AK6_1_V17_visa_registreringsnummer | designavvikelser.test.jsx |
+| TF124 | AK6.2 | test_AK6_2_V17_fel_registreringsnummer | designavvikelser.test.jsx |
+| TF125 | AK6.1 | test_AK6_1_V17_T17_inga_tillfallen | designavvikelser.test.jsx |
+| TF126 | AK6.1 | test_AK6_1_V17_fran_V6_forifyllt | designavvikelser.test.jsx |
+| TF127 | AK6.1 | test_AK6_1_forslagslistor_fordon_och_zon | designavvikelser.test.jsx |
 | X1 | AK1.2 | test_AK1_2_betala_pagaende | entiteter.test.js |
 | X2 | AK1.2 | test_AK1_2_avsluta_betalt | entiteter.test.js |
 | X3 | AK1.3 | test_AK1_3_sluttid_fore_start | entiteter.test.js |
