@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { Filhanterare } from '../storage/Filhanterare.js';
+import { migreraVersion1 } from '../logic/Filmigrering.js';
 
 export function useOppnaFil(system, onOppnad, onFel, onAvbrutet) {
   const filvaljare = useRef(null);
@@ -13,7 +14,7 @@ export function useOppnaFil(system, onOppnad, onFel, onAvbrutet) {
     }
     try {
       const data = await new Filhanterare().oppna(fil);
-      system.ersattData(data);
+      system.ersattData(data.version === 1 ? migreraVersion1(data) : data);
       onOppnad(fil.name);
     } catch (fel) {
       onFel(fel, fil.name);

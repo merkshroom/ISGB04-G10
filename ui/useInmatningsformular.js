@@ -32,6 +32,7 @@ function faltForFel(fel) {
   const kodTillFalt = {
     F01: 'regnr', F07: 'regnr', F10: 'regnr', F03: 'zonkod', F09: 'zonkod',
     F22: 'zonkod', F02: 'klockslag', F18: 'datum', F19: 'klockslag',
+    F24: 'miljoklass',
   };
   return fel.varden.falt ?? kodTillFalt[fel.kod] ?? null;
 }

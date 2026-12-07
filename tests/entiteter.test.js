@@ -85,7 +85,7 @@ test('test_AK1_1_avslutat_andra_sluttid', () => {
   p.andraSluttid(Tidpunkt.tolkaTidpunkt('2026-11-24 12:01'));
   expect(p).toMatchObject({
     slut: Tidpunkt.tolkaTidpunkt('2026-11-24 12:01'),
-    avgift: 60,
+    avgift: 50,
     status: Status.AVSLUTAT,
   });
 });

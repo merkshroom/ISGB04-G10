@@ -88,10 +88,10 @@ test('test_AK9_1_export_csv_i_granssnittet', async () => {
     expect(text).toBe(
       'Plac;Fordon;Zon;Start;Slut;Avgift\r\n'
       + '1;BBB 222;A1;2026-11-24 09:15;2026-11-24 20:45;160\r\n'
-      + '2;CCC 333;A1;2026-11-24 07:00;2026-11-24 08:10;40\r\n'
-      + '3;AAA 111;A1;2026-11-24 10:00;2026-11-24 12:00;40\r\n'
-      + '4;AAA 111;B2;2026-11-24 13:00;2026-11-24 17:00;40\r\n'
-      + 'Summa;;;;;280\r\n',
+      + '2;AAA 111;A1;2026-11-24 10:00;2026-11-24 12:00;40\r\n'
+      + '3;AAA 111;B2;2026-11-24 13:00;2026-11-24 17:00;40\r\n'
+      + '4;CCC 333;A1;2026-11-24 07:00;2026-11-24 08:10;30\r\n'
+      + 'Summa;;;;;270\r\n',
     );
     expect(lasSystemvyer()).toEqual(fore);
     kontrolleraOsparat(false);

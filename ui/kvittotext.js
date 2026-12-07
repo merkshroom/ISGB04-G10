@@ -20,6 +20,10 @@ export function fordonAndrat(fordon) {
   return `Klart: Beskrivningen för fordonet ${fordon.regnr} har ändrats.`;
 }
 
+export function fordonMiljoklassAndrad(fordon) {
+  return `Klart: Fordonet ${fordon.regnr} har ändrats. Miljöklass: ${fordon.miljoklass}.`;
+}
+
 export function fordonBorttaget(fordon, antal) {
   return `Klart: Fordonet ${fordon.regnr} har tagits bort. ${antal} betalda tillfällen togs också bort.`;
 }

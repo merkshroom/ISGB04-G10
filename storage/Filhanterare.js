@@ -6,13 +6,13 @@ export { FilformatFel } from './FilformatFel.js';
 
 export class Filhanterare {
   spara(data) {
-    const rader = ['PARKERING;1', '[ZONER]'];
+    const rader = ['PARKERING;2', '[ZONER]'];
     for (const zon of data.zoner) {
       rader.push([zon.kod, zon.gatunamn, zon.zontyp.kod].join(';'));
     }
     rader.push('[FORDON]');
     for (const fordon of data.fordon) {
-      rader.push([fordon.regnr, fordon.beskrivning].join(';'));
+      rader.push([fordon.regnr, fordon.beskrivning, fordon.miljoklass].join(';'));
     }
     rader.push('[TILLFALLEN]');
     for (const p of [...data.tillfallen].sort((a, b) => a.nr - b.nr)) {
@@ -39,18 +39,16 @@ export class Filhanterare {
 function tolkaFil(text) {
   const data = {
     zoner: new Map(), fordon: new Map(), tillfallen: [],
-    nummer: new Set(), pagaende: new Set(),
+    nummer: new Set(), pagaende: new Set(), version: 0,
   };
   const rader = text.split(/\r?\n/);
   const sektioner = ['[ZONER]', '[FORDON]', '[TILLFALLEN]'];
-  let versionLast = false;
   let sektion = -1;
   rader.forEach((rad, index) => {
     if (rad.trim() === '') return;
     try {
-      if (!versionLast) {
-        kontrolleraVersion(rad);
-        versionLast = true;
+      if (!data.version) {
+        data.version = kontrolleraVersion(rad);
       } else if (rad.startsWith('[')) {
         sektion = tolkaSektion(rad, sektion, sektioner);
       } else {
@@ -61,14 +59,18 @@ function tolkaFil(text) {
       throw new FilformatFel(index + 1, fel.message);
     }
   });
-  kontrolleraAvslut(versionLast, sektion, rader, sektioner);
-  return { zoner: [...data.zoner.values()], fordon: [...data.fordon.values()], tillfallen: data.tillfallen };
+  kontrolleraAvslut(data.version, sektion, rader, sektioner);
+  return {
+    zoner: [...data.zoner.values()], fordon: [...data.fordon.values()],
+    tillfallen: data.tillfallen, version: data.version,
+  };
 }
 
 function kontrolleraVersion(rad) {
-  if (rad === 'PARKERING;1') return;
+  if (rad === 'PARKERING;1') return 1;
+  if (rad === 'PARKERING;2') return 2;
   if (rad.startsWith('PARKERING;')) throw new Error(`Okänd version: ${rad}.`);
-  throw new Error('Saknad version: förväntade PARKERING;1.');
+  throw new Error('Saknad version: förväntade PARKERING;1 eller PARKERING;2.');
 }
 
 function tolkaSektion(rad, aktuell, sektioner) {

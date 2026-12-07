@@ -58,8 +58,8 @@ test('test_AK6_1_oppna_osparade_andringar_B04', async () => {
     kontrolleraOsparat(false);
     valjMeny('Fordon');
     expect(tabellrader()).toEqual([
-      ['AAA 111', 'Röd Volvo'], ['BBB 222', 'Vit Saab'],
-      ['CCC 333', 'Röd kombi'], ['DDD 444', 'Blå skåpbil'],
+      ['AAA 111', 'Röd Volvo', 'Övrig'], ['BBB 222', 'Vit Saab', 'Övrig'],
+      ['CCC 333', 'Röd kombi', 'Övrig'], ['DDD 444', 'Blå skåpbil', 'Övrig'],
     ]);
     expect(screen.queryByRole('cell', { name: 'EEE 555', exact: true })).not.toBeInTheDocument();
     valjMeny('Start');
@@ -94,8 +94,8 @@ test('test_AK6_1_oppna_avbrutet_filval_T20', async () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     kontrolleraOsparat(true);
     expect(tabellrader()).toEqual([
-      ['AAA 111', 'Röd Volvo'], ['BBB 222', 'Vit Saab'], ['CCC 333', 'Röd kombi'],
-      ['DDD 444', 'Blå skåpbil'], ['EEE 555', 'Grön Saab'],
+      ['AAA 111', 'Röd Volvo', 'Övrig'], ['BBB 222', 'Vit Saab', 'Övrig'], ['CCC 333', 'Röd kombi', 'Övrig'],
+      ['DDD 444', 'Blå skåpbil', 'Övrig'], ['EEE 555', 'Grön Saab', 'Övrig'],
     ]);
     valjMeny('Start');
     expect(screen.getByText('I minnet finns 3 zoner, 5 fordon och 8 tillfällen.')).toBeVisible();

@@ -12,8 +12,8 @@ function kontrolleraFordonsfel(text, falt, regnr, beskrivning) {
   expect(screen.getByLabelText('Registreringsnummer')).toHaveValue(regnr);
   expect(screen.getByLabelText('Beskrivning')).toHaveValue(beskrivning);
   expect(tabellrader()).toEqual([
-    ['AAA 111', 'Röd Volvo'], ['BBB 222', 'Vit Saab'],
-    ['CCC 333', 'Röd kombi'], ['DDD 444', 'Blå skåpbil'],
+    ['AAA 111', 'Röd Volvo', 'Övrig'], ['BBB 222', 'Vit Saab', 'Övrig'],
+    ['CCC 333', 'Röd kombi', 'Övrig'], ['DDD 444', 'Blå skåpbil', 'Övrig'],
   ]);
   expect(screen.queryByText('● Osparade ändringar')).not.toBeInTheDocument();
 }
@@ -23,6 +23,7 @@ test('test_AK6_1_lagg_till_fordon', () => {
   valjMeny('Fordon');
   fireEvent.click(screen.getByRole('button', { name: 'Lägg till fordon' }));
   expect(screen.getByPlaceholderText('AAA 111')).toBe(screen.getByLabelText('Registreringsnummer'));
+  expect(screen.getByLabelText('Miljöklass')).toHaveValue('Övrig');
   fyllFordon('aaa111', 'Röd Volvo');
   fireEvent.click(screen.getByRole('button', { name: 'Avbryt' }));
   expect(screen.queryByLabelText('Registreringsnummer')).not.toBeInTheDocument();
@@ -35,8 +36,8 @@ test('test_AK6_1_lagg_till_fordon', () => {
   expect(screen.getByRole('status')).toHaveTextContent('Klart: Fordonet AAA 111 har lagts till.');
   expect(screen.queryByLabelText('Registreringsnummer')).not.toBeInTheDocument();
   expect(within(screen.getByRole('table')).getAllByRole('columnheader').map((cell) => cell.textContent))
-    .toEqual(['Registreringsnummer', 'Beskrivning']);
-  expect(tabellrader()).toEqual([['AAA 111', 'Röd Volvo']]);
+    .toEqual(['Registreringsnummer', 'Beskrivning', 'Miljöklass']);
+  expect(tabellrader()).toEqual([['AAA 111', 'Röd Volvo', 'Övrig']]);
   expect(screen.getByText('● Osparade ändringar')).toBeVisible();
 });
 
@@ -74,7 +75,7 @@ test('test_AK6_1_tom_fordonslista_och_sortering', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Lägg till', exact: true }));
   }
   expect(tabellrader()).toEqual([
-    ['AAA 111', 'Röd Volvo'], ['BBB 222', 'Vit Saab'], ['CCC 333', 'Röd kombi'],
+    ['AAA 111', 'Röd Volvo', 'Övrig'], ['BBB 222', 'Vit Saab', 'Övrig'], ['CCC 333', 'Röd kombi', 'Övrig'],
   ]);
   expect(screen.queryByText('Inga fordon finns. Välj Lägg till fordon.')).not.toBeInTheDocument();
   valjMeny('Zoner');

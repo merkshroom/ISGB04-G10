@@ -26,7 +26,7 @@ test('test_AK6_1_lagg_till_zon', () => {
   const zontyp = screen.getByLabelText('Zontyp');
   expect(zontyp).toHaveValue('');
   expect(within(zontyp).getAllByRole('option').map((option) => option.textContent))
-    .toEqual(['Välj zontyp', 'A', 'B', 'BOENDE']);
+    .toEqual(['Välj zontyp', 'A', 'B', 'BOENDE', 'LADD']);
   fyllZon('a1', 'Torggatan', 'A');
   fireEvent.click(screen.getByRole('button', { name: 'Avbryt' }));
   expect(screen.queryByLabelText('Zonkod')).not.toBeInTheDocument();

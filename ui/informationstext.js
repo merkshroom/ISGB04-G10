@@ -41,3 +41,11 @@ export function exporteraCsvText() {
 export function exporteraText() {
   return 'Exportera';
 }
+
+export function andradMiljoklassText() {
+  return 'En ändrad miljöklass gäller tillfällen som avslutas därefter. Avslutade och Betalda tillfällen räknas inte om.';
+}
+
+export function miljoklasser() {
+  return ['El', 'Hybrid', 'Övrig'];
+}

@@ -3,12 +3,12 @@ import { Zontyp } from '../model/zontyper.js';
 
 test('test_AK3_1_zontyp_A_190_min', () => {
   const zontyp = Zontyp.skapa('A');
-  expect(zontyp.dygnsavgift(190)).toBe(80);
+  expect(zontyp.dygnsavgift(190)).toBe(70);
 });
 
 test('test_AK3_1_zontyp_B_190_min', () => {
   const zontyp = Zontyp.skapa('B');
-  expect(zontyp.dygnsavgift(190)).toBe(40);
+  expect(zontyp.dygnsavgift(190)).toBe(35);
 });
 
 test('test_AK3_1_boende_190_min', () => {
@@ -18,7 +18,7 @@ test('test_AK3_1_boende_190_min', () => {
 
 test('test_AK3_1_gv_1_min', () => {
   const zontyp = Zontyp.skapa('A');
-  expect(zontyp.dygnsavgift(1)).toBe(20);
+  expect(zontyp.dygnsavgift(1)).toBe(10);
 });
 
 test('test_AK3_1_gv_60_min', () => {
@@ -28,7 +28,7 @@ test('test_AK3_1_gv_60_min', () => {
 
 test('test_AK3_1_gv_61_min', () => {
   const zontyp = Zontyp.skapa('A');
-  expect(zontyp.dygnsavgift(61)).toBe(40);
+  expect(zontyp.dygnsavgift(61)).toBe(30);
 });
 
 test('test_AK3_1_gv_tak_480_min', () => {
@@ -70,7 +70,7 @@ test('test_AK3_1_ej_heltal', () => {
 test('test_AK3_2_koder_och_lista', () => {
   const zontyper = ['A', 'B', 'BOENDE'].map((kod) => Zontyp.skapa(kod));
   expect(zontyper.map((zontyp) => zontyp.kod)).toEqual(['A', 'B', 'BOENDE']);
-  expect(Zontyp.listaZontyper()).toEqual(['A', 'B', 'BOENDE']);
+  expect(Zontyp.listaZontyper()).toEqual(['A', 'B', 'BOENDE', 'LADD']);
 });
 
 test('test_AK3_2_okand_kod', () => {

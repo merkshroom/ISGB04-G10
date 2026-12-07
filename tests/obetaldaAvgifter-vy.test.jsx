@@ -18,7 +18,7 @@ test('test_AK8_1_obetalda_avgifter_i_granssnittet', async () => {
     .map((cell) => cell.textContent)).toEqual(['Fordon', 'Tillfällen', 'Summa']);
   expect(tabellrader()).toEqual([
     ['DDD 444', '4', '90 kr'],
-    ['CCC 333', '3, 6', '70 kr'],
+    ['CCC 333', '3, 6', '60 kr'],
   ]);
   expect(screen.queryByRole('cell', { name: 'AAA 111', exact: true })).not.toBeInTheDocument();
   expect(screen.queryByRole('cell', { name: 'BBB 222', exact: true })).not.toBeInTheDocument();

@@ -1,4 +1,5 @@
 import { useInmatningsformular } from './useInmatningsformular.js';
+import { miljoklasser, andradMiljoklassText } from './informationstext.js';
 
 export default function Fordonsformular(props) {
   const { formularRef, felFalt, hanteraSpara, hanteraTangent } = useInmatningsformular(props);
@@ -16,6 +17,14 @@ export default function Fordonsformular(props) {
         <input name="beskrivning" defaultValue={fordon?.beskrivning ?? ''}
           aria-invalid={felFalt === 'beskrivning' || undefined} />
       </label>
+      <label>Miljöklass
+        <select name="miljoklass" defaultValue={fordon?.miljoklass ?? 'Övrig'}
+          aria-invalid={felFalt === 'miljoklass' || undefined}
+          aria-describedby={fordon ? 'miljoklass-information' : undefined}>
+          {miljoklasser().map((klass) => <option key={klass} value={klass}>{klass}</option>)}
+        </select>
+      </label>
+      {fordon && <p id="miljoklass-information">{andradMiljoklassText()}</p>}
       <div className="formular-knappar">
         <button type="submit">{knapptext}</button>
         <button type="button" onClick={props.onAvbryt}>Avbryt</button>
