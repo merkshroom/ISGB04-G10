@@ -1,14 +1,14 @@
 # Spårbarhetsmatris – Parkeringsavgifterna (G10)
 
-Version 1.0, 2026-12-06. Gäller main vid commit 142549b, där 129 automatiska tester är gröna.
+Version 1.1, 2026-12-07. Gäller main vid commit 7cc68ac, där 152 automatiska tester är gröna. Ändrat sedan 1.0: K10 (ÄB1) är implementerat, och avsnitt 2 anger orsak och åtgärd.
 
-Matrisen visar var varje krav finns i designen, vilka filer som uppfyller det och vilka testfall som prövar det. K1–K6, K8 och K9 är implementerade. **K10 (ÄB1) är planerat men inte implementerat**, och dess rader visar vad som ska byggas.
+Matrisen visar var varje krav finns i designen, vilka filer som uppfyller det och vilka testfall som prövar det. K1–K6 och K8–K10 är implementerade.
 
 Så läses kolumnerna:
 
 - **Designelement:** siffror är avsnitt i [design.md](design.md). V1–V22 är vyer i [design-extern.md](design-extern.md).
 - **Testfall:** numren finns i [testprotokoll.docx](testprotokoll.docx). Testernas namn och filer står i avsnitt 3.
-- **BB1–BB8:** beställarbeslut i [bestallarbeslut.docx](bestallarbeslut.docx).
+- **BB1–BB9:** beställarbeslut i [bestallarbeslut.docx](bestallarbeslut.docx).
 - **K1 (utan AK)** och liknande: kravtexten eller ett beställarbeslut ställer kravet, men det saknar eget AK-nummer.
 
 ## 1 Krav till design, kod och testfall
@@ -17,7 +17,7 @@ Så läses kolumnerna:
 
 | Krav-ID | Innebörd | Designelement | Fil | Testfall |
 |---|---|---|---|---|
-| AK1.1 | Skapa, visa och ändra zon, fordon och tillfälle | 3 Zon, Fordon, Parkeringstillfälle; 4 | model/Zon.js, model/Fordon.js, model/Parkeringstillfalle.js, logic/Parkeringssystem.js | TF35, TF36, TF37, X8, X9, X10, X11, X12, X18, X19, X24, X25, X28, X29, X30, TF51, TF55, TF92, TF93, TF94, TF95 |
+| AK1.1 | Skapa, visa och ändra zon, fordon och tillfälle | 3 Zon, Fordon, Parkeringstillfälle; 4 | model/Zon.js, model/Fordon.js, model/Parkeringstillfalle.js, logic/Parkeringssystem.js | TF35, TF36, TF37, X8, X9, X10, X11, X12, X18, X19, X24, X25, X28, X29, X30, TF51, TF55, TF92, TF93, TF94, TF95, TF107, TF108, TF110 |
 | AK1.2 | Otillåtna statusövergångar nekas | 3 Parkeringstillfälle, Status; 4 | model/Parkeringstillfalle.js, model/Status.js, model/Regelfel.js | X1, X2, TF54, TF64 |
 | AK1.3 | Sluttid före starttid, tomma fält och fel format nekas | 3 Tidpunkt, Fordon, Zon; 4 | model/Tidpunkt.js, model/Fordon.js, model/Zon.js, model/Parkeringstillfalle.js | X3, X4, X13, TF48, TF49, TF50 |
 | K1 (utan AK) | Tillåtna övergångar och nytt tillfälle som Pågående | 3 Parkeringstillfälle, Status | model/Parkeringstillfalle.js, model/Status.js | X14, X15, X16, X17 |
@@ -37,16 +37,16 @@ Så läses kolumnerna:
 |---|---|---|---|---|
 | AK3.1 | Rätt belopp per zontyp, med tak | 3 ZontypA, ZontypB, Boende; 4 Zontyp.dygnsavgift | model/ZontypA.js, model/ZontypB.js, model/Boende.js, model/Zontyp.js | TF01, TF02, TF03, TF04, TF05, TF06, TF07a, TF07b, TF08, TF28, TF29, TF30, TF31 |
 | AK3.2 | Zontypen visas i zonlistan | 3 Zontyp (register); V2, V3 | model/Zontyp.js, model/zontyper.js, ui/Zonvy.jsx, ui/Zonformular.jsx | TF32, TF33, TF62, TF90 |
-| AK3.3 | Ny zontyp kan läggas till utan att andra klasser ändras | 3 Zontyp, utökningspunkten | model/Zontyp.js, model/zontyper.js | TF09 |
+| AK3.3 | Ny zontyp kan läggas till utan att andra klasser ändras | 3 Zontyp, utökningspunkten | model/Zontyp.js, model/zontyper.js, model/Laddzon.js | TF09, TF116 |
 
 ### K4 Avgift och dygnsrapport
 
 | Krav-ID | Innebörd | Designelement | Fil | Testfall |
 |---|---|---|---|---|
-| AK4.1 | Räkneexemplets avgifter och rapport | 5 Algoritm K4, räkneexemplet steg för steg | model/Parkeringstillfalle.js, logic/Parkeringssystem.js | TF10, TF13, TF14, TF15a, TF15b, TF16, TF94 |
-| AK4.2 | Tom rapport | 5 Dygnsrapport; V18 | logic/Parkeringssystem.js, ui/Dygnsrapportvy.jsx | TF17, TF67, TF76 |
-| AK4.3 | Sortering vid lika avgift | 5 Dygnsrapport | logic/Parkeringssystem.js | TF18 |
-| AK4.4 | Pågående saknar avgift; slut 00:00 debiteras inte nytt dygn | 5 Algoritm K4 | model/Parkeringstillfalle.js, logic/Parkeringssystem.js | TF11, TF12, TF34, TF19, X14 |
+| AK4.1 | Räkneexemplets avgifter och rapport | 5 Algoritm K4, räkneexemplet steg för steg | model/Parkeringstillfalle.js, logic/Parkeringssystem.js, logic/Dygnsrapport.js | TF10, TF13, TF14, TF15a, TF15b, TF16, TF94, TF118 |
+| AK4.2 | Tom rapport | 5 Dygnsrapport; V18 | logic/Parkeringssystem.js, ui/Dygnsrapportvy.jsx, logic/Dygnsrapport.js | TF17, TF67, TF76 |
+| AK4.3 | Sortering vid lika avgift | 5 Dygnsrapport | logic/Parkeringssystem.js, logic/Dygnsrapport.js | TF18 |
+| AK4.4 | Pågående saknar avgift; slut 00:00 debiteras inte nytt dygn | 5 Algoritm K4 | model/Parkeringstillfalle.js, logic/Parkeringssystem.js, logic/Dygnsrapport.js | TF11, TF12, TF34, TF19, X14 |
 
 ### K5 Filformat
 
@@ -57,14 +57,14 @@ Så läses kolumnerna:
 | AK5.3 | Fel klockslag nekas med radnummer | 6 Felfall | storage/Radtolkning.js, model/Tidpunkt.js, storage/FilformatFel.js | TF25, TF26 |
 | AK5.4 | Sluttid före starttid nekas med radnummer | 6 Felfall | storage/Radtolkning.js, model/Tidpunkt.js, storage/FilformatFel.js | TF27 |
 | AK5.5 | Räkneexemplet finns som exempelfil | 6 Exempel | docs/exempel/rakneexempel.txt, storage/Filhanterare.js | TF21 |
-| K5 (utan AK) | Dubbletter, normaliserade referenser, sektioner och öppna-flödet | 6 Inläsning, Felfall; V20 | storage/Filhanterare.js, storage/Radtolkning.js, logic/Datakontroll.js, ui/useOppnaFil.js | TF38, TF39, TF40, TF41, TF42, TF43, TF65, TF96, TF97 |
+| K5 (utan AK) | Dubbletter, normaliserade referenser, sektioner och öppna-flödet | 6 Inläsning, Felfall; V20 | storage/Filhanterare.js, storage/Radtolkning.js, logic/Datakontroll.js, ui/useOppnaFil.js | TF38, TF39, TF40, TF41, TF42, TF43, TF65, TF96, TF97, TF83, TF112, TF113 |
 
 ### K6 Gränssnitt
 
 | Krav-ID | Innebörd | Designelement | Fil | Testfall |
 |---|---|---|---|---|
-| AK6.1 | De åtta operationerna kan utföras, och tillkommande operationer enligt BB3 | V1–V21 | ui/App.jsx, ui/Startvy.jsx, ui/Menyrad.jsx, ui/Zonvy.jsx, ui/Fordonsvy.jsx, ui/Tillfallesomrade.jsx, ui/Tillfallesvy.jsx, ui/Tillfallesdetaljer.jsx, ui/Startformular.jsx, ui/Avslutsformular.jsx, ui/Tidsrattningsformular.jsx, ui/Dygnsrapportvy.jsx, ui/Sparvy.jsx, ui/Filvaljare.jsx, ui/useOppnaFil.js, ui/useProgramflode.js | TF61, TF62, TF63, TF64, TF65, TF66, TF67, TF68, TF69, TF86, TF87, TF88, TF89, TF90, TF91, TF92, TF94, TF96, TF97, TF98, TF99, TF100 |
-| AK6.2 | Begripliga felmeddelanden | 4 Regelfel och felkoder; design-extern 4.5 | model/Regelfel.js, ui/feltext.js, ui/Meddelanderuta.jsx | TF44, TF45, TF46, TF47, TF58, TF59, TF70, TF71, TF84, TF85, TF86, TF87, TF88, TF89, TF93, TF95, TF101 |
+| AK6.1 | De åtta operationerna kan utföras, och tillkommande operationer enligt BB3 | V1–V21 | ui/App.jsx, ui/Startvy.jsx, ui/Menyrad.jsx, ui/Zonvy.jsx, ui/Fordonsvy.jsx, ui/Tillfallesomrade.jsx, ui/Tillfallesvy.jsx, ui/Tillfallesdetaljer.jsx, ui/Startformular.jsx, ui/Avslutsformular.jsx, ui/Tidsrattningsformular.jsx, ui/Dygnsrapportvy.jsx, ui/Sparvy.jsx, ui/Filvaljare.jsx, ui/useOppnaFil.js, ui/useProgramflode.js, ui/Fordonsformular.jsx, ui/Zonformular.jsx | TF61, TF62, TF63, TF64, TF65, TF66, TF67, TF68, TF69, TF86, TF87, TF88, TF89, TF90, TF91, TF92, TF94, TF96, TF97, TF98, TF99, TF100, TF114, TF115, TF116, TF117 |
+| AK6.2 | Begripliga felmeddelanden | 4 Regelfel och felkoder; design-extern 4.5 | model/Regelfel.js, ui/feltext.js, ui/Meddelanderuta.jsx | TF44, TF45, TF46, TF47, TF58, TF59, TF70, TF71, TF84, TF85, TF86, TF87, TF88, TF89, TF93, TF95, TF101, TF117 |
 | AK6.3 | Logiken fungerar utan gränssnittet | 2 Modulindelning | logic/Parkeringssystem.js, model/Parkeringstillfalle.js, storage/Filhanterare.js | TF60 |
 | AK6.4 | Varje operation har en vy i den externa designen | design-extern avsnitt 2–3 | docs/design-extern.md, ui/App.jsx | TF61, TF72 |
 
@@ -72,40 +72,41 @@ Så läses kolumnerna:
 
 | Krav-ID | Innebörd | Designelement | Fil | Testfall |
 |---|---|---|---|---|
-| AK8.1 | Lista över obetalda avgifter per fordon | 4 Parkeringssystem.obetaldaAvgifter; V22 | logic/Parkeringssystem.js, ui/ObetaldaAvgiftervy.jsx | TF73, TF75, TF98, TF99 |
-| AK8.2 | Listan uppdateras efter betalning | 4 Parkeringssystem.obetaldaAvgifter | logic/Parkeringssystem.js | TF74 |
+| AK8.1 | Lista över obetalda avgifter per fordon | 4 Parkeringssystem.obetaldaAvgifter; V22 | logic/Parkeringssystem.js, ui/ObetaldaAvgiftervy.jsx, logic/ObetaldaAvgifter.js | TF73, TF75, TF98, TF99, TF119 |
+| AK8.2 | Listan uppdateras efter betalning | 4 Parkeringssystem.obetaldaAvgifter | logic/Parkeringssystem.js, logic/ObetaldaAvgifter.js | TF74 |
 | AK9.1 | Dygnsrapporten exporteras som CSV | 4 Rapportexport; V18 | storage/Rapportexport.js, ui/Exportformular.jsx, ui/exporteraRapport.js | TF76, TF77, TF78, TF100, TF101 |
 
 ### K7 Arbetssätt
 
 K7 gäller hur projektet utvecklas och har därför inga egna filer i programmet. Det redovisas i [testprotokoll.docx](testprotokoll.docx) (röda och gröna commits), [ai-logg.docx](ai-logg.docx), [bestallarbeslut.docx](bestallarbeslut.docx), [README.md](../README.md) och projektets pull requests.
 
-### K10 ÄB1 (planerat)
+### K10 ÄB1
 
-Designen finns på grenen design-ab1 (541eae2) och är inte sammanslagen med main. Filer märkta "ny" finns inte ännu.
+| Krav-ID | Innebörd | Designelement | Fil | Testfall |
+|---|---|---|---|---|
+| AK10.1 | Konsekvensanalys före koden | Hela analysen | docs/ab1_konsekvensanalys.docx | Inget (dokument). Analysen committades i 9a66aaf och e24478f, före första kodcommiten för ÄB1 (eb89049) |
+| AK10.2, AK10.a | Laddzon och påbörjade halvtimmar, per kalenderdygn (BB7) | 3 Laddzon; 4 Zontyp.dygnsavgift; 5; V3 | model/Laddzon.js, model/ZontypA.js, model/ZontypB.js, model/zontyper.js, model/Parkeringstillfalle.js | TF80, TF81, TF82, TF102, TF103, TF104, TF105, TF106, TF116, TF118, TF119 |
+| AK10.2, AK10.b | De nya reglerna gäller även tillfällen i en fil i version 1 (BB6) | 4 Filmigrering.migreraVersion1; 5 Räkneexemplet efter ÄB1; 6; V20 | logic/Filmigrering.js, storage/Filhanterare.js, ui/useOppnaFil.js, docs/exempel/rakneexempel.txt | TF79, TF83, TF111, TF112, TF113, TF118 |
+| AK10.2, AK10.c | Miljöklass på fordon och rabatt för El i Laddzon (BB8, BB9) | 3–4 Fordon; 4 Parkeringstillfälle.beraknaAvgift och andraSluttid; 5; V6–V8, V16 | model/Fordon.js, model/Parkeringstillfalle.js, logic/Parkeringssystem.js, ui/Fordonsvy.jsx, ui/Fordonsformular.jsx, ui/informationstext.js, ui/kvittotext.js, ui/feltext.js | TF82, TF104, TF105, TF106, TF107, TF108, TF109, TF110, TF114, TF115, TF117 |
+| AK10.3, AK10.c | Version 1 läses med miljöklassen Övrig; version 2 sparar miljöklassen och behåller avgifterna | 6 Filformat version 2; V19, V20 | storage/Filhanterare.js, storage/Radtolkning.js, docs/exempel/rakneexempel-v2.txt, README.md | TF79, TF83, TF112, TF113 |
 
-| Krav-ID | Innebörd | Designelement | Fil | Testfall | Status |
-|---|---|---|---|---|---|
-| AK10.1 | Konsekvensanalys före koden | Hela analysen | docs/ab1_konsekvensanalys.docx | Granskning (analysens avsnitt 8) | Version 0.2, ska granskas av gruppen |
-| AK10.2, AK10.a | Laddzon och påbörjade halvtimmar | 3 Laddzon; 4 Zontyp.dygnsavgift; 5; V3 | model/Laddzon.js (ny), model/ZontypA.js, model/ZontypB.js, model/zontyper.js | TF80, TF81 | Ej implementerat |
-| AK10.2, AK10.b | Nya regler gäller även tillfällen i en v1-fil (BB6) | 4 Filmigrering.migreraVersion1; 6; V20 | logic/Filmigrering.js (ny), storage/Filhanterare.js, ui/useOppnaFil.js | TF79 | Ej implementerat |
-| AK10.2, AK10.c | Miljöklass på fordon och rabatt för El (BB8) | 3–4 Fordon; 5; V6–V8 | model/Fordon.js, model/Parkeringstillfalle.js, logic/Parkeringssystem.js, ui/Fordonsvy.jsx, ui/Fordonsformular.jsx | TF82 | Ej implementerat |
-| AK10.3, AK10.c | Version 1 läses med miljöklassen Övrig; version 2 sparar miljöklassen | 6 Filformat version 2 | storage/Filhanterare.js, storage/Radtolkning.js | TF79, TF83 | Ej implementerat |
-
-När ÄB1 införs får 33 befintliga tester nya förväntade värden. De står i [konsekvensanalysen](ab1_konsekvensanalys.docx), avsnitt 4.
+ÄB1 gav 33 befintliga tester nya förväntade värden. De gamla och nya värdena står i [testprotokollet](testprotokoll.docx), avsnittet "Ändrade förväntade värden efter ÄB1 (D1)".
 
 ## 2 Kända avvikelser och luckor
 
-| Krav | Avvikelse |
-|---|---|
-| K10 | ÄB1 är inte implementerat, och TF79–TF83 är inte körda. |
-| AK6.4 | TF72 står som godkänt vid commit c1a8d51. Den commiten saknar vyerna för att starta och hantera tillfällen, dygnsrapporten och Spara. TF72 behöver därför köras på den färdiga versionen. |
-| K6, V10 | Knappen "Visa tillfällen för ett fordon" finns i designen men inte i programmet. Listan nås från fordonslistan (V6). |
-| K6, V17 | Fältet Registreringsnummer, knappen Visa och texten T17 finns i designen men inte i programmet. |
-| K6, V11 och V17 | Förslagslistorna över zoner och fordon är inte byggda. Användaren skriver koden eller numret. |
-| K6 | Att filnamnet inte är tomt (F20) kontrolleras i ui/, inte i model/. |
-| K5 | En fil med en tom rad före versionsraden godtas, trots att versionen ska stå på första raden. |
-| K7 | Ingen pull request har ett formellt godkännande på GitHub, och #6 har ingen egen pull request (koden kom in via #22). |
+Åtgärder märkta "Förslag" är inte beslutade av PO.
+
+| Krav | Avvikelse | Orsak | Åtgärd |
+|---|---|---|---|
+| AK6.4 | TF72 står som godkänt vid commit c1a8d51. Den commiten saknar vyerna för att starta och hantera tillfällen, dygnsrapporten och Spara. | Granskningen sköts upp 2026-12-04, och protokollet fick ändå ett utfall. | PO-beslut 2026-12-07: gruppen kör TF72 på den färdiga versionen och fyller i det verkliga resultatet. |
+| K6, V10 | Knappen "Visa tillfällen för ett fordon" finns i designen men inte i programmet. Listan nås från fordonslistan (V6). | Testfall saknades när steg 6c beställdes, så knappen ingick inte i uppdraget. | Förslag: bygg knappen med testfall, eller ta bort den ur design-extern. |
+| K6, V17 | Fältet Registreringsnummer, knappen Visa och texten T17 finns i designen men inte i programmet. | Vyn byggdes bara för vägen från V6, där fordonet redan är valt. Testfall för T17 saknades. | Förslag: visa T17 för ett fordon utan tillfällen. Fältet och knappen följer beslutet om V10. |
+| K6, V11 och V17 | Förslagslistorna över zoner och fordon är inte byggda. Användaren skriver koden eller numret. | Testfall saknades när steg 6c beställdes, så listorna ingick inte i uppdraget. | Förslag: bygg listorna med testfall i en egen post. |
+| K6 | Att filnamnet inte är tomt (F20) kontrolleras i ui/, inte i model/. | Medvetet val: filnamnet hör bara till nedladdningen och inte till parkeringsdata. | Ingen. |
+| K5 | En fil med en tom rad före versionsraden godtas, trots att versionen ska stå på första raden. | Inläsningen hoppar över alla tomma rader, även före versionsraden. | Förslag: neka filen med radnummer 1 och lägg till ett testfall. |
+| K7, testprotokoll | TF79–TF83 och TF102–TF119 står som "Ej kört" i testprotokollet v0.16, men de automatiska testerna är gröna. | Protokollet skrevs före koden och har inte fyllts i efteråt. | Gruppen fyller i röd commit, datum och resultat. |
+| AK7.5 | Ingen pull request har ett formellt godkännande på GitHub. | GitHubs granskningsfunktion användes inte. TPL:s granskningar och PO:s beslut står i AI-loggen. | Förslag: kräv ett godkännande på GitHub för kommande pull requests. |
+| AK7.5 | #6 har ingen egen pull request. Koden kom in via #22. | Grenen för #8 utgick från grenen för #6, och pull requesten för #6 väntade på TF72. | Ingen. Koden är redan sammanslagen, och commitarna för #6 går att följa i historiken. |
 
 ## 3 Testfall till automatiskt test
 
@@ -193,11 +194,11 @@ Testfilerna ligger i tests/.
 | TF76 | AK9.1, AK4.2 | test_AK9_1_export_csv | rapportexport.test.js |
 | TF77 | AK9.1, BB5 | test_AK9_1_export_flera_dygn | rapportexport.test.js |
 | TF78 | AK9.1 | test_AK9_1_export_tom_rapport | rapportexport.test.js |
-| TF79 | AK10.b, BB6 | test_AK10_b_version1_nya_regler | Ej skrivet |
-| TF80 | AK10.a, BB7 | test_AK10_a_laddzon_per_dygn | Ej skrivet |
-| TF81 | AK10.a, BB7 | test_AK10_a_laddzon_dygnstak | Ej skrivet |
-| TF82 | AK10.c, BB8 | test_AK10_c_miljoklass | Ej skrivet |
-| TF83 | AK10.c, K5 | test_AK10_c_rundresa_ny_version | Ej skrivet |
+| TF79 | AK10.b, BB6 | test_AK10_b_version1_nya_regler | ab1-filformat.test.js |
+| TF80 | AK10.a, BB7 | test_AK10_a_laddzon_per_dygn | ab1-avgift.test.js |
+| TF81 | AK10.a, BB7 | test_AK10_a_laddzon_dygnstak | ab1-avgift.test.js |
+| TF82 | AK10.c, AK10.a, BB8 | test_AK10_c_miljoklass | ab1-miljoklass.test.js |
+| TF83 | AK10.c, AK10.b, BB6, BB8, K5 | test_AK10_c_rundresa_ny_version | ab1-filformat.test.js |
 | TF84 | AK6.2, BB4 | test_AK6_2_fel_lagg_till_zon | zonvy.test.jsx |
 | TF85 | AK6.2, BB1 | test_AK6_2_fel_lagg_till_fordon | fordonsvy.test.jsx |
 | TF86 | AK6.1, AK6.2, BB3 | test_AK6_1_andra_zon | zonandringar.test.jsx |
@@ -216,6 +217,24 @@ Testfilerna ligger i tests/.
 | TF99 | AK8.1, AK6.1 | test_AK8_1_obetalda_avgifter_tom_lista | obetaldaAvgifter-vy.test.jsx |
 | TF100 | AK9.1, AK6.1 | test_AK9_1_export_csv_i_granssnittet | rapportexport-vy.test.jsx |
 | TF101 | AK6.2, AK9.1 | test_AK6_2_export_tomt_filnamn | rapportexport-vy.test.jsx |
+| TF102 | AK10.a, BB7 | test_AK10_a_halvtimmar_A_och_B | ab1-avgift.test.js |
+| TF103 | AK10.a, BB7 | test_AK10_a_laddzon_halvtimmar_och_tak | ab1-avgift.test.js |
+| TF104 | AK10.c, AK10.a | test_AK10_c_rabatt_bara_i_laddzon | ab1-avgift.test.js |
+| TF105 | AK10.a, AK10.c, BB7 | test_AK10_a_avrundning_per_dygn | ab1-avgift.test.js |
+| TF106 | AK10.c, AK10.a, BB7 | test_AK10_c_el_vid_taket | ab1-avgift.test.js |
+| TF107 | AK10.c, AK1.1 | test_AK10_c_miljoklasser_och_standard | ab1-miljoklass.test.js |
+| TF108 | AK10.c, AK1.1 | test_AK10_c_F24_ogiltig_miljoklass | ab1-miljoklass.test.js |
+| TF109 | AK10.c, BB8 | test_AK10_c_BB8_byte_av_miljoklass | ab1-miljoklass.test.js |
+| TF110 | AK10.c, AK1.1, BB8, BB9 | test_AK10_c_andrad_sluttid_aktuell_miljoklass | ab1-miljoklass.test.js |
+| TF111 | AK10.b, BB6 | test_AK10_b_version1_belopp_raknas_om | ab1-filformat.test.js |
+| TF112 | AK10.c, AK10.b, BB8, K5 | test_AK10_c_version2_behaller_avgifter | ab1-filformat.test.js |
+| TF113 | AK10.b, AK10.c, K5 | test_AK10_c_trasig_fil_version_och_miljoklass | ab1-filformat.test.js |
+| TF114 | AK6.1, AK10.c | test_AK6_1_AK10_c_fordon_med_miljoklass | ab1-granssnitt.test.jsx |
+| TF115 | AK6.1, AK10.c, BB8 | test_AK6_1_AK10_c_andra_miljoklass_K15 | ab1-granssnitt.test.jsx |
+| TF116 | AK6.1, AK10.a, AK3.3 | test_AK6_1_AK10_a_laddzon_i_granssnittet | ab1-granssnitt.test.jsx |
+| TF117 | AK6.1, AK6.2, AK10.c | test_AK6_2_AK10_c_F24_i_granssnittet | ab1-granssnitt.test.jsx |
+| TF118 | AK10.b, AK10.a, AK4.1, BB5, BB6 | test_AK10_b_rapport_efter_version1 | ab1-filformat.test.js |
+| TF119 | AK8.1, AK10.a | test_AK8_1_AK10_a_lika_summa_sortering | ab1-miljoklass.test.js |
 | X1 | AK1.2 | test_AK1_2_betala_pagaende | entiteter.test.js |
 | X2 | AK1.2 | test_AK1_2_avsluta_betalt | entiteter.test.js |
 | X3 | AK1.3 | test_AK1_3_sluttid_fore_start | entiteter.test.js |
