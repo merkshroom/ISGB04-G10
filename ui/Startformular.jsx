@@ -1,5 +1,6 @@
 import { useInmatningsformular } from './useInmatningsformular.js';
-import { fordonsalternativ, zonalternativ } from './Forslagslistor.jsx';
+import Fordonsval from './Fordonsval.jsx';
+import { zonalternativ } from './Forslagslistor.jsx';
 
 export default function Startformular(props) {
   const { formularRef, felFalt, hanteraSpara, hanteraTangent } = useInmatningsformular({
@@ -9,14 +10,7 @@ export default function Startformular(props) {
     <form ref={formularRef} noValidate aria-label="Starta tillfälle"
       onSubmit={hanteraSpara} onKeyDown={hanteraTangent}>
       <h3>Starta tillfälle</h3>
-      <label>Fordon
-        <select name="regnr" defaultValue="" aria-invalid={felFalt === 'regnr' || undefined}>
-          <option value="">Välj fordon</option>
-          {fordonsalternativ(props.system.fordon).map(({ value, text }) => (
-            <option key={value} value={value}>{text}</option>
-          ))}
-        </select>
-      </label>
+      <Fordonsval fordon={props.system.fordon} ogiltigt={felFalt === 'regnr'} />
       <label>Zon
         <select name="zonkod" defaultValue="" aria-invalid={felFalt === 'zonkod' || undefined}>
           <option value="">Välj zon</option>
