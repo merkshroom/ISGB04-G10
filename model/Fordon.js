@@ -3,12 +3,15 @@ import { Regelfel } from './Regelfel.js';
 export class Fordon {
   #regnr;
   #beskrivning;
+  #miljoklass;
 
-  constructor(regnr, beskrivning) {
+  constructor(regnr, beskrivning, miljoklass = 'Övrig') {
     const normaliseratRegnr = Fordon.valideraRegnr(regnr);
     Fordon.valideraBeskrivning(beskrivning);
+    Fordon.valideraMiljoklass(miljoklass);
     this.#regnr = normaliseratRegnr;
     this.#beskrivning = beskrivning;
+    this.#miljoklass = miljoklass;
   }
 
   get regnr() {
@@ -17,6 +20,10 @@ export class Fordon {
 
   get beskrivning() {
     return this.#beskrivning;
+  }
+
+  get miljoklass() {
+    return this.#miljoklass;
   }
 
   static valideraRegnr(regnr) {
@@ -44,5 +51,17 @@ export class Fordon {
   andraBeskrivning(beskrivning) {
     Fordon.valideraBeskrivning(beskrivning);
     this.#beskrivning = beskrivning;
+  }
+
+  static valideraMiljoklass(miljoklass) {
+    if (!['El', 'Hybrid', 'Övrig'].includes(miljoklass)) {
+      throw new Regelfel('F24', { miljoklass },
+        `Ogiltig miljöklass: "${String(miljoklass)}". Välj El, Hybrid eller Övrig.`);
+    }
+  }
+
+  andraMiljoklass(miljoklass) {
+    Fordon.valideraMiljoklass(miljoklass);
+    this.#miljoklass = miljoklass;
   }
 }

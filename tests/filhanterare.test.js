@@ -30,6 +30,16 @@ function faltData(system) {
   };
 }
 
+function forvantadVersion1() {
+  const data = faltData(skapaRakneexempel());
+  data.tillfallen = data.tillfallen.map((rad) => {
+    const kopia = [...rad];
+    if (rad[0] === 3 || rad[0] === 8) kopia[5] = 40;
+    return kopia;
+  });
+  return data;
+}
+
 function kontrolleraReferenser(system) {
   for (const p of system.tillfallen) {
     expect(p.fordon).toBe(system.hamtaFordon(p.fordon.regnr));
@@ -84,7 +94,7 @@ test('test_AK5_1_rundresa', async () => {
 test('test_AK5_5_exempelfil', async () => {
   const system = new Parkeringssystem();
   await oppnaTillSystem(new Filhanterare(), system, exempeltext());
-  expect(faltData(system)).toEqual(faltData(skapaRakneexempel()));
+  expect(faltData(system)).toEqual(forvantadVersion1());
   expect(system.zoner).toHaveLength(3);
   expect(system.fordon).toHaveLength(4);
   expect(system.tillfallen.map((p) => p.nr)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
@@ -98,7 +108,7 @@ test('test_AK5_1_gv_tomma_sektioner', async () => {
     'PARKERING;1\n[ZONER]\n[FORDON]\n[TILLFALLEN]\n');
   expect(samlingar(system)).toEqual({ zoner: [], fordon: [], tillfallen: [] });
   const text = filhanterare.spara(samlingar(system));
-  expect(text.split('\n')).toEqual(['PARKERING;1', '[ZONER]', '[FORDON]', '[TILLFALLEN]', '']);
+  expect(text.split('\n')).toEqual(['PARKERING;2', '[ZONER]', '[FORDON]', '[TILLFALLEN]', '']);
   await oppnaTillSystem(filhanterare, system, text);
   expect(samlingar(system)).toEqual({ zoner: [], fordon: [], tillfallen: [] });
 });
@@ -160,7 +170,7 @@ test('test_K5_BB4_zonreferens_skiftlage', async () => {
   const system = new Parkeringssystem();
   const text = andraRad(exempeltext(), 12, (rad) => rad.replace(';A1;', ';a1;'));
   await oppnaTillSystem(new Filhanterare(), system, text);
-  expect(faltData(system)).toEqual(faltData(skapaRakneexempel()));
+  expect(faltData(system)).toEqual(forvantadVersion1());
   expect(system.hamtaTillfalle(1).zon).toBe(system.hamtaZon('A1'));
   kontrolleraReferenser(system);
 });
@@ -175,7 +185,7 @@ test('test_K5_BB1_fordonsreferens_normalisering', async () => {
   const system = new Parkeringssystem();
   const text = andraRad(exempeltext(), 12, (rad) => rad.replace(';AAA 111;', ';aaa111;'));
   await oppnaTillSystem(new Filhanterare(), system, text);
-  expect(faltData(system)).toEqual(faltData(skapaRakneexempel()));
+  expect(faltData(system)).toEqual(forvantadVersion1());
   expect(system.hamtaTillfalle(1).fordon).toBe(system.hamtaFordon('AAA 111'));
   kontrolleraReferenser(system);
 });

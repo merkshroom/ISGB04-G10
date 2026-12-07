@@ -67,11 +67,11 @@ test('test_AK6_1_dygnsrapport', async () => {
     .map((cell) => cell.textContent)).toEqual(['Plac', 'Fordon', 'Zon', 'Start', 'Slut', 'Avgift']);
   expect(rapportrader()).toEqual([
     ['1', 'BBB 222', 'A1', '09:15', '20:45', '160 kr'],
-    ['2', 'CCC 333', 'A1', '07:00', '08:10', '40 kr'],
-    ['3', 'AAA 111', 'A1', '10:00', '12:00', '40 kr'],
-    ['4', 'AAA 111', 'B2', '13:00', '17:00', '40 kr'],
+    ['2', 'AAA 111', 'A1', '10:00', '12:00', '40 kr'],
+    ['3', 'AAA 111', 'B2', '13:00', '17:00', '40 kr'],
+    ['4', 'CCC 333', 'A1', '07:00', '08:10', '30 kr'],
   ]);
-  expect(screen.getByRole('table')).toHaveTextContent(/Summa\s*280\s*kr/);
+  expect(screen.getByRole('table')).toHaveTextContent(/Summa\s*270\s*kr/);
   visaRapport('2026-11-26');
   expect(rapportrader()).toEqual([
     ['1', 'DDD 444', 'BO', '2026-11-24 18:00', '09:00', '90 kr'],
@@ -109,8 +109,13 @@ test('test_AK6_1_spara', async () => {
     ]);
     const sparadText = await lasBlob(nedladdning.blobbar[0]);
     const exempelrader = readFileSync(resolve('docs/exempel/rakneexempel.txt'), 'utf8').split(/\r?\n/);
-    const nyaRader = [...exempelrader];
-    nyaRader.splice(nyaRader.indexOf('[TILLFALLEN]'), 0, 'EEE 555;Grön Saab');
+    const nyaRader = exempelrader.map((rad, index) => {
+      if (index === 0) return 'PARKERING;2';
+      if (index >= 6 && index <= 9) return `${rad};Övrig`;
+      if (index === 13 || index === 18) return rad.replace(/;40$/, ';30');
+      return rad;
+    });
+    nyaRader.splice(nyaRader.indexOf('[TILLFALLEN]'), 0, 'EEE 555;Grön Saab;Övrig');
     expect(sparadText.split(/\r?\n/)).toEqual(nyaRader);
   } finally {
     nedladdning.aterstall();

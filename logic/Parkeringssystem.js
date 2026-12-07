@@ -6,6 +6,8 @@ import { Status } from '../model/Status.js';
 import { Zontyp } from '../model/zontyper.js';
 import { Regelfel } from '../model/Regelfel.js';
 import { kontrolleraData } from './Datakontroll.js';
+import { dygnsrapport } from './Dygnsrapport.js';
+import { obetaldaAvgifter } from './ObetaldaAvgifter.js';
 
 export class Parkeringssystem {
   #zoner = [];
@@ -61,12 +63,14 @@ export class Parkeringssystem {
     return zon;
   }
 
-  laggTillFordon(regnr, beskrivning) {
+  laggTillFordon(regnr, beskrivning, miljoklass) {
     const normaliseratRegnr = Fordon.valideraRegnr(regnr);
+    Fordon.valideraBeskrivning(beskrivning);
+    if (miljoklass !== undefined) Fordon.valideraMiljoklass(miljoklass);
     if (this.#fordon.some((fordon) => fordon.regnr === normaliseratRegnr)) {
       throw new Regelfel('F10', { regnr: normaliseratRegnr }, `Fordonet ${normaliseratRegnr} finns redan.`);
     }
-    const fordon = new Fordon(normaliseratRegnr, beskrivning);
+    const fordon = new Fordon(normaliseratRegnr, beskrivning, miljoklass);
     this.#fordon.push(fordon);
     return fordon;
   }
@@ -125,11 +129,13 @@ export class Parkeringssystem {
     return zon;
   }
 
-  andraFordon(regnr, beskrivning) {
+  andraFordon(regnr, beskrivning, miljoklass) {
     Fordon.valideraRegnr(regnr);
     Fordon.valideraBeskrivning(beskrivning);
+    if (miljoklass !== undefined) Fordon.valideraMiljoklass(miljoklass);
     const fordon = this.hamtaFordon(regnr);
     fordon.andraBeskrivning(beskrivning);
+    if (miljoklass !== undefined) fordon.andraMiljoklass(miljoklass);
     return fordon;
   }
 
@@ -163,22 +169,7 @@ export class Parkeringssystem {
 
   dygnsrapport(datum) {
     Tidpunkt.valideraDatum(datum);
-    const tillfallen = this.#tillfallen.filter((tillfalle) =>
-      (tillfalle.status === Status.AVSLUTAT || tillfalle.status === Status.BETALT)
-      && Tidpunkt.formateraTidpunkt(tillfalle.slut).slice(0, 10) === datum);
-    tillfallen.sort((a, b) => {
-      const avgift = b.avgift - a.avgift;
-      if (avgift !== 0) return avgift;
-      const start = a.start.getTime() - b.start.getTime();
-      if (start !== 0) return start;
-      const regnrA = a.fordon.regnr;
-      const regnrB = b.fordon.regnr;
-      if (regnrA < regnrB) return -1;
-      if (regnrA > regnrB) return 1;
-      return 0;
-    });
-    const summa = tillfallen.reduce((summa, tillfalle) => summa + tillfalle.avgift, 0);
-    return { tillfallen, summa };
+    return dygnsrapport([...this.#tillfallen], datum);
   }
 
   ersattData(data) {
@@ -201,25 +192,6 @@ export class Parkeringssystem {
   }
 
   obetaldaAvgifter() {
-    const grupper = new Map();
-    for (const tillfalle of this.#tillfallen) {
-      if (tillfalle.status !== Status.AVSLUTAT) continue;
-      const fordon = tillfalle.fordon;
-      if (!grupper.has(fordon)) {
-        grupper.set(fordon, { fordon, tillfallen: [], summa: 0 });
-      }
-      const grupp = grupper.get(fordon);
-      grupp.tillfallen.push(tillfalle);
-      grupp.summa += tillfalle.avgift;
-    }
-    const resultat = [...grupper.values()];
-    for (const rad of resultat) rad.tillfallen.sort((a, b) => a.nr - b.nr);
-    return resultat.sort((a, b) => {
-      const summa = b.summa - a.summa;
-      if (summa !== 0) return summa;
-      if (a.fordon.regnr < b.fordon.regnr) return -1;
-      if (a.fordon.regnr > b.fordon.regnr) return 1;
-      return 0;
-    });
+    return obetaldaAvgifter([...this.#tillfallen]);
   }
 }

@@ -7,7 +7,7 @@ import { Zontyp } from '../model/zontyper.js';
 
 export function tolkaDatarad(text, sektion, data) {
   const falt = text.split(';');
-  const antalFalt = sektion === 0 ? 3 : sektion === 1 ? 2 : 7;
+  const antalFalt = sektion === 0 ? 3 : sektion === 1 ? (data.version === 2 ? 3 : 2) : 7;
   if (falt.length !== antalFalt) {
     throw new Error(`Fel antal fält: ${falt.length}, förväntat ${antalFalt}.`);
   }
@@ -25,12 +25,12 @@ function laggTillZon([kod, gatunamn, zontypkod], data) {
   data.zoner.set(normaliseradKod, zon);
 }
 
-function laggTillFordon([regnr, beskrivning], data) {
+function laggTillFordon([regnr, beskrivning, miljoklass], data) {
   const normaliseratRegnr = Fordon.valideraRegnr(regnr);
   if (data.fordon.has(normaliseratRegnr)) {
     throw new Error(`Duplicerat registreringsnummer: ${normaliseratRegnr}.`);
   }
-  data.fordon.set(normaliseratRegnr, new Fordon(normaliseratRegnr, beskrivning));
+  data.fordon.set(normaliseratRegnr, new Fordon(normaliseratRegnr, beskrivning, miljoklass));
 }
 
 function laggTillTillfalle(falt, data) {

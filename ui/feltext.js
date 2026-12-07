@@ -43,5 +43,6 @@ function felmallar() {
     F21: 'Filen kunde inte sparas: {orsak}. Inga data har ändrats.',
     F22: 'Zonkoden {zonkod} är ogiltig. Använd bara bokstäver och siffror, utan mellanslag eller andra tecken.',
     F23: '{falt} får inte innehålla semikolon.',
+    F24: 'Ogiltig miljöklass: "{miljoklass}". Välj El, Hybrid eller Övrig.',
   };
 }
