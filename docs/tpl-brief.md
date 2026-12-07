@@ -1,6 +1,6 @@
 # TPL-brief – Parkeringsavgifterna (G10)
 
-Senast uppdaterad: 2026-12-07 kl. 11 (TPL, Claude Code)
+Senast uppdaterad: 2026-12-07 kl. 11:52 (TPL, Claude Code)
 
 **Så används filen:** Starta en ny TPL-tråd genom att klistra in hela filen och bifoga projektdirektivet (PDF, version 1.3). Be TPL bekräfta läget i avsnitt 4 innan ni ger nästa uppdrag. Uppdatera avsnitt 4–6 när läget ändras, och notera uppdateringen i AI-loggen.
 
@@ -151,25 +151,25 @@ Ett program för Älvstranden Parkering där parkeringsvakten lägger upp zoner 
 | docs/design.docx | Design (klassdiagram, modulkontrakt, algoritm K4, filformat K5) | PO |
 | docs/design.md | Markdown-version av design.docx (klassdiagrammet beskrivs i text). Senaste designbeslut: zonkoden (2026-11-27) | TPL, ordagrant, på begäran |
 | docs/testprotokoll.docx | Testprotokoll v0.14 på main. v0.15 (TF79–TF83 rättade, TF102–TF119, D1-tabellen) ligger på issue-10-K10-ab1. TF72 står som godkänt fast den inte är körd (PO valde 2026-12-07 att köra den, alternativ A) | PO, testfall via designer-AI |
-| docs/design-extern.md | Extern designspecifikation v1.6 (ÄB1), sammanslagen i main via PR #26. Versionsraden säger fortfarande "för granskning av PO" | Designer-AI |
+| docs/design-extern.md | Extern designspecifikation v1.6 (ÄB1), sammanslagen i main via PR #26 och godkänd av PO 2026-12-07. Versionsraden säger fortfarande "för granskning av PO", och Ö10.1 står som öppen. Version 1.7 (beställarbeslut 9, ny versionsrad) är beställd av designer-AI på grenen design-extern-1.7 | Designer-AI |
 | docs/ab1_konsekvensanalys.docx | Konsekvensanalys för ÄB1. Omskriven 2026-12-07 (e24478f) efter mallen; version 0.2 med D1 och N1–N6 finns i historiken (9a66aaf) | PO |
 | docs/sparbarhetsmatris.md | Spårbarhetsmatris: krav, design, fil och testfall | TPL, på begäran |
 | docs/progressrapport.docx | Progressrapport efter sprint 1 (Lab 3a) | PO |
 | docs/exempel/rakneexempel.txt | Räkneexemplet som exempelfil i gruppens format (AK5.5), version 1 | Kodagent |
-| docs/exempel/rakneexempel-v2.txt | Exempelfil i version 2 med L1 (LADD), miljöklasser och tillfälle 9–10. Ligger på issue-10-K10-ab1; granskas med testfallen i steg 10.5 | PO |
+| docs/exempel/rakneexempel-v2.txt | Exempelfil i version 2 med L1 (LADD), miljöklasser och tillfälle 9–10. Ligger på issue-10-K10-ab1 och används av testerna från steg 10.5 | PO |
 | docs/kravanalys.docx | Annoterad kravspec | PO |
 | docs/projektspecifikation.docx | Backlog, sprintplan, risker och kommunikationsplan | PO |
 | docs/bestallarbeslut.docx | Frågor till beställaren och svaren | PO |
 | docs/ai-logg.md | AI-loggen. Agenterna skriver här, en rad per runda (datum med tid, backlog-post, roll, uppdrag, beslut), alltid sist. Från 2026-12-04 förs TPL:s rader direkt på main; grenen ai-logg-design-extern-1.3 får aldrig pushas | AI-rollerna |
 | docs/ai-logg.docx | Inlämningsversionen av loggen | PO för över från ai-logg.md |
 | docs/tpl-brief.md | Den här filen | TPL, på begäran |
-| README.md | Start- och testkommando och filformatet (K5) | Kodagent och PO |
+| README.md | Start- och testkommando och filformatet (K5). Version 2 och omräkningen av version 1 är beskrivna på issue-10-K10-ab1 (steg 10.7) | Kodagent och PO |
 
 ---
 
 ## 4 Läge
 
-Uppdaterat 2026-12-07 kl. 11. Testsviten på main: 129 gröna, 0 röda. Sprint 2 och Lab 3b slutar 7 dec 23:59.
+Uppdaterat 2026-12-07 kl. 11:52. Testsviten på main: 129 gröna, 0 röda. På issue-10-K10-ab1: 152 gröna, 0 röda. Sprint 2 och Lab 3b slutar 7 dec 23:59.
 
 **Klart (ihopslaget i main)**
 
@@ -187,15 +187,19 @@ Uppdaterat 2026-12-07 kl. 11. Testsviten på main: 129 gröna, 0 röda. Sprint 2
 
 - Design: design-extern 1.5 (PR #25) och designen för ÄB1, 1.6 (PR #26), är sammanslagna. AI-loggens återställda rader kom in via PR #24.
 
-**Pågår: #10 ÄB1 på grenen `issue-10-K10-ab1`** (ej sammanslagen; slås ihop först när 10.5 är klar och alla tester är gröna)
+**Pågår: #10 ÄB1 på grenen `issue-10-K10-ab1`** (alla kodsteg klara och godkända av PO; ej sammanslagen, PR är nästa steg)
 
 | Steg | Innehåll | Läge |
 |---|---|---|
 | 10.3 | Dygnsrapport och ObetaldaAvgifter utbrutna ur Parkeringssystem (225 → 193 rader) | Godkänt (eb89049). 129 gröna |
 | Testprotokoll v0.15 | TF79–TF83 rättade, TF102–TF119, D1-tabellen | Godkänt (afb5846, 8b0772c) |
 | 10.4 | Modell och regler: miljöklass och F24, halvtimmar, Laddzon (LADD), El-rabatt, avrundning per dygn, miljöklass i laggTillFordon och andraFordon | Godkänt (röd c72c161 → grön 620322a). 138 gröna, 4 röda (TF21, TF39, TF41, TF94 läser fil i version 1 och väntar på 10.5) |
-| 10.5 | Lagring och migrering: version 1 och 2 i storage/, logic/Filmigrering.js, migrering i Öppna-flödet. Testfall TF79, TF83, TF111–TF113, TF118 och D1-raderna för filen i version 1 | **Nästa.** Uppdraget är skrivet 2026-12-07 (se AI-loggen) och ska skickas till Codex |
-| 10.6 | Gränssnitt: V3 (LADD), V6 kolumnen Miljöklass, V7 och V8 med miljöklass, K15, T23, F24. Testfall TF114–TF117 och D1-raderna för V6 (TF63, TF85, TF90, TF96, TF97) | Efter 10.5 |
+| 10.5 | Lagring och migrering: version 1 och 2 i storage/, logic/Filmigrering.js, migrering i Öppna-flödet. Testfall TF79, TF83, TF111–TF113, TF118 och D1-raderna för filen i version 1 | Godkänt (röd d025a39 → grön 8f10593). Röd 133/15, grön 148/0 |
+| 10.6 | Gränssnitt: V6 kolumnen Miljöklass, V7 och V8 med miljöklass, K15, T23, F24 (V3 och LADD kom redan i 10.4). Testfall TF114–TF117 och D1-raderna för V6 (TF63, TF85, TF90, TF96, TF97); TF63 fick också kolumnrubriken Miljöklass | Godkänt (röd c364ea2 → grön 683287f). Röd 144/8, grön 152/0. TF116 var grönt redan i röd fas |
+| 10.7 | README: filformat version 2, miljöklass, omräkning av version 1 (BB6), sparade avgifter i version 2 (BB8), nya felfall och båda exempelfilerna | Godkänt (638f379). Bara README och AI-loggen ändrade; 152 gröna |
+| PR | `issue-10-K10-ab1` till main | **Nästa.** Ta in main i grenen först (grenen saknar loggcommitarna, senast 3234f5d) och behåll alla loggrader i tidsordning. Granskas av en annan medlem än den som körde Codex |
+
+**Pågår: design-extern 1.7** (designer-AI, grenen `design-extern-1.7` från main). Prompten skrevs 2026-12-07: Ö10.1 flyttas till besvarade frågor (beställarbeslut 9), V16 hänvisar till beslut 9 i stället för det provisoriska PO-beslutet, versionsraden blir "Version 1.7 (godkänd av PO), 2026-12-07", och ändringsloggen noterar att 1.6 godkändes av PO. Sammanslagningen av PR:n räknas som PO:s godkännande. TPL granskar diffen mot main när rapporten kommer.
 
 - #7 K7: pågår löpande.
 
@@ -212,7 +216,7 @@ Uppdaterat 2026-12-07 kl. 11. Testsviten på main: 129 gröna, 0 röda. Sprint 2
 |---|---|---|---|
 | 1 | Sluttid lika med starttid: 0 kr eller nekas? design.md säger 0 kr. (Testprotokollets fråga 1) | Beställaren | beraknaAvgift, X3 |
 | 2 | Är 24:00 ett giltigt klockslag? Provisoriskt nekas det. (Testprotokollets fråga 3) | Beställaren | Tidpunkt, TF26 |
-| 3 | Ska design-extern 1.6 få versionsraden "godkänd av PO 2026-12-07"? Rättelsen låg på grenen design-d1, som PO valde att inte slå ihop | PO | design-extern.md rad 4 |
+| 3 | Versionsraden i design-extern säger "för granskning av PO". PO valde 2026-12-07 att lösa det i version 1.7 (pågår, se avsnitt 4). Stryks när 1.7 är sammanslagen | PO | design-extern.md rad 4 |
 
 Status 2026-12-07: Ö2, Ö8 och Ö10.1 är besvarade (beställarbeslut 4, 5 och 9).
 
@@ -222,11 +226,11 @@ Status 2026-12-07: Ö2, Ö8 och Ö10.1 är besvarade (beställarbeslut 4, 5 och 
 
 **Före Lab 3b (7 dec 23:59), i den här ordningen**
 
-1. **Steg 10.5** (lagring och migrering) till Codex. Granska röd och grön fas: kör `npm.cmd test` på båda commitarna, kontrollera att befintliga tester bara fått D1-värden och att alla tester är gröna efteråt.
-2. **Steg 10.6** (gränssnittet för miljöklass och LADD). Uppdraget är inte skrivet.
-3. **PR för `issue-10-K10-ab1`** till main när alla tester är gröna. Uppdatera README med filformat version 2.
-4. **TF72:** PO valde alternativ A 2026-12-07: gruppen kör den manuella granskningen mot aktuell main och fyller i verkligt resultat. Kända avvikelser: knappen Visa tillfällen för ett fordon i V10, V17 utan fält, Visa, T17 och fel, förslagslistor i V11 och V17, F20 för filnamn i ui/ (medveten), LF i sparade filer (PO-beslut). T15 åtgärdades i #8. ÄB1-delarna i 1.6 hör till #10.
-5. **Testprotokollet:** TF79–TF83 och TF102–TF119 körs och fylls i när #10 är klar.
+1. **PR för `issue-10-K10-ab1`** till main. Steg 10.3–10.7 är godkända och alla 152 tester gröna. Ta in main först och kör `npm.cmd test` efter sammanslagningen.
+2. **Design-extern 1.7:** granska designer-AI:s diff mot main (exakt fem ändringar och en loggrad). Därefter PR och sammanslagning; öppen fråga 3 stryks.
+3. **TF72:** PO valde alternativ A 2026-12-07: gruppen kör den manuella granskningen mot aktuell main och fyller i verkligt resultat. Kända avvikelser: knappen Visa tillfällen för ett fordon i V10, V17 utan fält, Visa, T17 och fel, förslagslistor i V11 och V17, F20 för filnamn i ui/ (medveten), LF i sparade filer (PO-beslut). T15 åtgärdades i #8. ÄB1-delarna i 1.6 hör till #10.
+4. **Testprotokollet:** TF79–TF83 och TF102–TF119 körs och fylls i när #10 är sammanslagen.
+5. **Spårbarhetsmatrisen:** lägg till #10 (AK10.a–c, BB6–BB9, logic/Filmigrering.js, de nya testfilerna ab1-avgift, ab1-miljoklass, ab1-filformat och ab1-granssnitt).
 6. **Projektdirektivet och ÄB1 (PDF)** finns inte i repot. AK8.1, AK8.2, AK9.1 och AK10.a–c är inte avstämda mot direktivet (antagande 7).
 
 **Arbetssätt som TPL lärt sig i projektet**
@@ -247,7 +251,9 @@ Status 2026-12-07: Ö2, Ö8 och Ö10.1 är besvarade (beställarbeslut 4, 5 och 
 - **Testerna i #5** läser exempelfilen relativt arbetskatalogen; npm test måste köras från repots rot. Ändringen gjordes efter röd commit med PO:s godkännande.
 - **Parkeringssystem.js** har 197 rader på issue-10-K10-ab1 efter steg 10.3 och 10.4 (riktvärde 100–200 per klass).
 - **Parkeringstillfalle** kontrollerar `instanceof Laddzon` för El-rabatten. Följer pseudokoden i design.md men binder tillfället till en underklass.
-- **Commit-meddelanden** följer inte alltid mönstret "#nr Kkrav: …".
+- **Miljöklasserna** El, Hybrid och Övrig finns både i model/Fordon.js (validering) och i ui/informationstext.js (T24, vallistan). Ändras miljöklasserna måste båda ändras.
+- **Migreringen av version 1** görs i Öppna-flödet (ui/useOppnaFil.js), inte i Filhanterare.oppna. Tester som läser filen direkt (TF21, TF39, TF41) ser därför filens belopp, enligt D1.
+- **Commit-meddelanden** följer inte alltid mönstret "#nr Kkrav: …" (senast 638f379 "README uppdaterat").
 
 **Design och gränssnitt**
 
