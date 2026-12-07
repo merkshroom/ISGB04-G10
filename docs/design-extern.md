@@ -1,12 +1,13 @@
 # Extern designspecifikation – Parkeringsavgifterna (K6)
 
 Projektgrupp G10, ISGB04 Programutveckling, Karlstads universitet, HT 2026
-Version 1.9 (godkänd av PO), 2026-12-07
+Version 1.10 (godkänd av PO), 2026-12-07
 
 **Ändringslogg**
 
 | Version | Datum | Ändring |
 |---|---|---|
+| 1.10 | 2026-12-07 | V11, Fordon (PO-beslut 2026-12-07): Enter i en öppen lista där inget fordon är markerat, till exempel när hela registreringsnumret är skrivet, stänger listan och skickar formuläret som om Starta hade klickats. Om ett fordon är markerat väljer Enter bara fordonet och skickar inte formuläret. Listan öppnas också vid klick i fältet, stängs när fältet tappar fokus och har skärmläsarnamnet "Fordonslista". |
 | 1.9 | 2026-12-07 | V11: Fordon är inte längre en vallista utan ett textfält där registreringsnumret kan skrivas fritt (PO-beslut 2026-12-07). När fältet får fokus eller när användaren skriver visar programmet en egen lista under fältet med alla fordon som "AAA 111 – beskrivning", sorterade på registreringsnummer. Listan visar bara fordon vars registreringsnummer börjar med det som har skrivits, utan hänsyn till stora och små bokstäver och mellanslag, och visas inte när inget fordon matchar. Ett fordon väljs med musen eller med piltangenterna och Enter. Escape stänger listan när den är öppen och avbryter annars formuläret. Zon är oförändrad, en vallista enligt 1.8. Felmeddelandena i V11 är F20, F07, F01, F03, F06, F18 och F19, och F22 kan inte uppstå från vallistan för Zon. Avsnitt 1.3 är uppdaterat. Registreringsnummer i V17 är oförändrat. |
 | 1.8 | 2026-12-07 | V11: Fordon och Zon är vallistor utan förval (PO-beslut 2026-12-07), eftersom förslagslistan visades dåligt i webbläsaren. Första alternativet är "Välj fordon" respektive "Välj zon". Fordonen visas som "AAA 111 – beskrivning", sorterade på registreringsnummer, och zonerna som "A1 Torggatan (A)", i samma svenska ordning som zonlistan. Meningarna om skiftläge och fritext i de två fälten är borttagna. F20 visas när inget fordon eller ingen zon är vald. F03 står kvar och visas om logikdelen nekar zonen. F07, F01 och F22 kan inte uppstå från vallistorna, men logikdelen kontrollerar dem fortfarande. Avsnitt 1.3 anger att Fordon och Zon i V11 är vallistor utan förval och att övriga fält för befintliga fordon har en förslagslista. V3: zonkoden visas med versaler i kvitton, listor och vallistan i V11, i stället för i förslagslistan. Registreringsnummer i V17 är oförändrat. |
 | 1.7 | 2026-12-07 | Ö10.1 är besvarad (beställarbeslut 9) och flyttad till de besvarade frågorna i avsnitt 1.4. V16 anger beslutet i stället för det provisoriska PO-beslutet. Version 1.6 godkändes av PO 2026-12-07. Inget i vyerna, texterna eller felkoderna har ändrats. |
@@ -318,9 +319,9 @@ Tillfällen                 [Starta tillfälle] [Visa tillfällen för ett fordo
 - **Nås från:** V10, knappen "Starta tillfälle".
 - **Indata:**
   - **Fordon:** textfält där användaren kan skriva registreringsnumret fritt.
-    - **Listan:** när fältet får fokus, eller när användaren skriver, visas en lista under fältet. Den visar alla fordon som "AAA 111 – beskrivning", sorterade på registreringsnummer.
+    - **Listan:** när fältet får fokus, eller när användaren skriver, visas en lista under fältet. Den visar alla fordon som "AAA 111 – beskrivning", sorterade på registreringsnummer. Listan öppnas också vid klick i fältet och stängs när fältet tappar fokus. Den har skärmläsarnamnet "Fordonslista".
     - **Filtrering:** listan visar bara de fordon vars registreringsnummer börjar med det som har skrivits. Stora och små bokstäver likställs, och mellanslag räknas inte, så "aaa1" visar AAA 111. Finns inga träffar visas ingen lista.
-    - **Val:** ett fordon kan väljas med musen eller med piltangenterna och Enter. Då får fältet registreringsnumret, till exempel "AAA 111", och listan stängs.
+    - **Val:** ett fordon kan väljas med musen eller med piltangenterna och Enter. Då får fältet registreringsnumret, till exempel "AAA 111", och listan stängs. Om ett fordon är markerat väljer Enter bara fordonet och skickar inte formuläret. Enter i en öppen lista där inget fordon är markerat stänger listan och skickar formuläret som om Starta hade klickats.
     - **Escape:** när listan är öppen stänger Escape bara listan. När listan är stängd avbryter Escape formuläret, som förut.
   - **Zon:** vallista. Första alternativet är "Välj zon", och därefter kommer alla zoner som "A1 Torggatan (A)", i samma svenska ordning som zonlistan.
   - **Startdatum:** ÅÅÅÅ-MM-DD.
