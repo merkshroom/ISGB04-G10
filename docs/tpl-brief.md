@@ -1,6 +1,6 @@
 # TPL-brief – Parkeringsavgifterna (G10)
 
-Senast uppdaterad: 2026-12-06 (TPL, Claude Code)
+Senast uppdaterad: 2026-12-07 kl. 11 (TPL, Claude Code)
 
 **Så används filen:** Starta en ny TPL-tråd genom att klistra in hela filen och bifoga projektdirektivet (PDF, version 1.3). Be TPL bekräfta läget i avsnitt 4 innan ni ger nästa uppdrag. Uppdatera avsnitt 4–6 när läget ändras, och notera uppdateringen i AI-loggen.
 
@@ -100,6 +100,19 @@ Ett program för Älvstranden Parkering där parkeringsvakten lägger upp zoner 
 6. **ÄB1, gamla avgifter:** de nya reglerna gäller alla tillfällen, även Avslutade och Betalda. När en fil i version 1 öppnas används inte beloppen i filen. Statusen ändras inte.
 7. **ÄB1, Laddzon:** timme 1–4 och timme 5 och framåt räknas per kalenderdygn, och taket 300 kr gäller per dygn.
 8. **ÄB1, miljöklass:** miljöklassen kan ändras på ett befintligt fordon. Avslutade och Betalda tillfällen räknas inte om när den ändras.
+9. **ÄB1, rättad sluttid (Ö10.1, svar 2026-12-07):** när sluttiden på ett Avslutat tillfälle rättas räknas hela avgiften om med fordonets nuvarande miljöklass. Ingen miljöklass behöver sparas per tillfälle, och filformatet påverkas inte. Ett Betalt tillfälle är låst.
+
+### PO-beslut för ÄB1 (2026-12-04–07, se AI-loggen och design.md avsnitt 7)
+
+- **Laddzon** har registerkoden `LADD`.
+- **Avgift per kalenderdygn:** A 10 kr per påbörjad halvtimme, högst 160 kr. B 5 kr per påbörjad halvtimme, högst 240 kr. Laddzon 7,50 kr per halvtimme för de första 8 halvtimmarna och därefter 20 kr per halvtimme, högst 300 kr. El ger 50 % rabatt bara i Laddzon, efter taket. Varje dygns avgift avrundas uppåt till hela kronor innan dygnen summeras.
+- **Filformat version 2:** `PARKERING;2`, fordonsraderna `regnr;beskrivning;miljoklass` (El, Hybrid eller Övrig; Övrig är standard). Version 1 läses med Övrig, och Avslutade och Betalda tillfällen räknas om (BB6) av `logic/Filmigrering.migreraVersion1` före `ersattData`. Version 2 behåller sparade avgifter.
+- **`andraFordon(regnr, beskrivning, miljoklass)`:** miljöklassen får saknas och behålls då. Ny felkod F24 (ogiltig miljöklass), `varden` `{ miljoklass }`.
+- **Modulnamn:** `logic/Dygnsrapport.js` (`dygnsrapport(tillfallen, datum)`), `logic/ObetaldaAvgifter.js` (`obetaldaAvgifter(tillfallen)`), `logic/Filmigrering.js` (`migreraVersion1(data)`).
+- **D1 (2026-12-06):** befintliga tester vars krav ändrats av ÄB1 och BB6–BB8 får nya förväntade värden enligt tabellen "Ändrade förväntade värden efter ÄB1 (D1)" i testprotokollet v0.15. Bara värdena ändras, i röd fas före koden. PO beslutade 2026-12-07 att D1 inte behöver en egen beslutsrad i design.md (grenen design-d1 slås inte ihop); godkännandet står i AI-loggen och testprotokollet.
+- **Fördelning av D1-raderna:** tester som bygger data med publika metoder ändras i steg 10.4; tester som öppnar `rakneexempel.txt` i version 1 ändras i 10.5 (TF21, TF22, TF39, TF41, TF65, TF67, TF68, TF93, TF94, TF95, TF98, TF100); kolumnen Miljöklass i V6 ändras i 10.6 (TF63, TF85, TF90, TF96, TF97).
+- **K8 och K9 (2026-12-04):** knappen Visa obetalda avgifter i V10 öppnar V22; Exportera CSV i V18. CSV: semikolon, rubrikrad, fullständiga tidpunkter, avgift som heltal, `Summa;;;;;n`, UTF-8 med BOM, CRLF på varje rad.
+- **Övrigt i gränssnittet:** zontypen visas med sin kod (BOENDE, LADD); zonlistan sorteras i svensk ordning; antalet i K03 och K06 är skillnaden i antal tillfällen; V17 sorteras i ui/ på starttid och sedan Nr; `testTimeout` 15 000 ms.
 
 ### PO-beslut om gränssnittet (docs/design-extern.md v1.2)
 
@@ -137,16 +150,17 @@ Ett program för Älvstranden Parkering där parkeringsvakten lägger upp zoner 
 | AGENTS.md | Regler för AI-agenterna i repot | PO |
 | docs/design.docx | Design (klassdiagram, modulkontrakt, algoritm K4, filformat K5) | PO |
 | docs/design.md | Markdown-version av design.docx (klassdiagrammet beskrivs i text). Senaste designbeslut: zonkoden (2026-11-27) | TPL, ordagrant, på begäran |
-| docs/testprotokoll.docx | Testprotokoll v0.14: 135 testfall för #1–#6 och #8–#10. TF79–TF83 (ÄB1) är inte körda | PO |
-| docs/design-extern.md | Extern designspecifikation v1.5, godkänd av PO 2026-12-04. Version 1.6 (ÄB1) ligger på grenen design-ab1 | Designer-AI |
-| docs/ab1_konsekvensanalys.docx | Konsekvensanalys för ÄB1, version 0.2 | PO, kartläggning av TPL |
+| docs/testprotokoll.docx | Testprotokoll v0.14 på main. v0.15 (TF79–TF83 rättade, TF102–TF119, D1-tabellen) ligger på issue-10-K10-ab1. TF72 står som godkänt fast den inte är körd (PO valde 2026-12-07 att köra den, alternativ A) | PO, testfall via designer-AI |
+| docs/design-extern.md | Extern designspecifikation v1.6 (ÄB1), sammanslagen i main via PR #26. Versionsraden säger fortfarande "för granskning av PO" | Designer-AI |
+| docs/ab1_konsekvensanalys.docx | Konsekvensanalys för ÄB1. Omskriven 2026-12-07 (e24478f) efter mallen; version 0.2 med D1 och N1–N6 finns i historiken (9a66aaf) | PO |
 | docs/sparbarhetsmatris.md | Spårbarhetsmatris: krav, design, fil och testfall | TPL, på begäran |
 | docs/progressrapport.docx | Progressrapport efter sprint 1 (Lab 3a) | PO |
-| docs/exempel/rakneexempel.txt | Räkneexemplet som exempelfil i gruppens format (AK5.5) | Kodagent |
+| docs/exempel/rakneexempel.txt | Räkneexemplet som exempelfil i gruppens format (AK5.5), version 1 | Kodagent |
+| docs/exempel/rakneexempel-v2.txt | Exempelfil i version 2 med L1 (LADD), miljöklasser och tillfälle 9–10. Ligger på issue-10-K10-ab1; granskas med testfallen i steg 10.5 | PO |
 | docs/kravanalys.docx | Annoterad kravspec | PO |
 | docs/projektspecifikation.docx | Backlog, sprintplan, risker och kommunikationsplan | PO |
 | docs/bestallarbeslut.docx | Frågor till beställaren och svaren | PO |
-| docs/ai-logg.md | AI-loggen. Agenterna skriver här, en rad per runda (datum, backlog-post, roll, uppdrag, beslut). | AI-rollerna |
+| docs/ai-logg.md | AI-loggen. Agenterna skriver här, en rad per runda (datum med tid, backlog-post, roll, uppdrag, beslut), alltid sist. Från 2026-12-04 förs TPL:s rader direkt på main; grenen ai-logg-design-extern-1.3 får aldrig pushas | AI-rollerna |
 | docs/ai-logg.docx | Inlämningsversionen av loggen | PO för över från ai-logg.md |
 | docs/tpl-brief.md | Den här filen | TPL, på begäran |
 | README.md | Start- och testkommando och filformatet (K5) | Kodagent och PO |
@@ -155,7 +169,7 @@ Ett program för Älvstranden Parkering där parkeringsvakten lägger upp zoner 
 
 ## 4 Läge
 
-Uppdaterat 2026-12-06. Testsviten på main: 129 gröna, 0 röda.
+Uppdaterat 2026-12-07 kl. 11. Testsviten på main: 129 gröna, 0 röda. Sprint 2 och Lab 3b slutar 7 dec 23:59.
 
 **Klart (ihopslaget i main)**
 
@@ -171,13 +185,18 @@ Uppdaterat 2026-12-06. Testsviten på main: 129 gröna, 0 röda.
 | #8 K8 | Obetalda avgifter (V22) | 13a1f4b … dd08e49 | #22 | 5 |
 | #9 K9 | Export av dygnsrapporten till CSV | 36ff0d7 … 2929885 | #23 | 5 |
 
-- Designen: design-extern.md v1.5 godkänd av PO 2026-12-04 (PR #25).
-- Alla poster har granskats av TPL mot uppdrag och AK med förslaget godkänn; granskningarna står i AI-loggen.
+- Design: design-extern 1.5 (PR #25) och designen för ÄB1, 1.6 (PR #26), är sammanslagna. AI-loggens återställda rader kom in via PR #24.
 
-**Pågår**
+**Pågår: #10 ÄB1 på grenen `issue-10-K10-ab1`** (ej sammanslagen; slås ihop först när 10.5 är klar och alla tester är gröna)
 
-- #10 ÄB1 (K10): konsekvensanalysen är i version 0.2 och ska granskas av gruppen. PO godkände ändringsbeslutet D1 2026-12-06. Designen ligger på grenen design-ab1 (541eae2) och är inte sammanslagen. Ingen ÄB1-kod finns i main.
-- Nästa, enligt analysens avsnitt 6: slå ihop designen, dela upp Parkeringssystem.js, committa testerna för AK10.a–c röda och implementera därefter.
+| Steg | Innehåll | Läge |
+|---|---|---|
+| 10.3 | Dygnsrapport och ObetaldaAvgifter utbrutna ur Parkeringssystem (225 → 193 rader) | Godkänt (eb89049). 129 gröna |
+| Testprotokoll v0.15 | TF79–TF83 rättade, TF102–TF119, D1-tabellen | Godkänt (afb5846, 8b0772c) |
+| 10.4 | Modell och regler: miljöklass och F24, halvtimmar, Laddzon (LADD), El-rabatt, avrundning per dygn, miljöklass i laggTillFordon och andraFordon | Godkänt (röd c72c161 → grön 620322a). 138 gröna, 4 röda (TF21, TF39, TF41, TF94 läser fil i version 1 och väntar på 10.5) |
+| 10.5 | Lagring och migrering: version 1 och 2 i storage/, logic/Filmigrering.js, migrering i Öppna-flödet. Testfall TF79, TF83, TF111–TF113, TF118 och D1-raderna för filen i version 1 | **Nästa.** Uppdraget är skrivet 2026-12-07 (se AI-loggen) och ska skickas till Codex |
+| 10.6 | Gränssnitt: V3 (LADD), V6 kolumnen Miljöklass, V7 och V8 med miljöklass, K15, T23, F24. Testfall TF114–TF117 och D1-raderna för V6 (TF63, TF85, TF90, TF96, TF97) | Efter 10.5 |
+
 - #7 K7: pågår löpande.
 
 **Kommande leveranser**
@@ -191,22 +210,32 @@ Uppdaterat 2026-12-06. Testsviten på main: 129 gröna, 0 röda.
 
 | # | Fråga | Till | Påverkar |
 |---|---|---|---|
-| 1 | Ö10.1: vilken miljöklass gäller när sluttiden ändras på ett Avslutat tillfälle i Laddzon efter att fordonets miljöklass har ändrats? Provisoriskt: fordonets aktuella klass (PO 2026-12-04). | Beställaren | Parkeringstillfalle.andraSluttid, filformat version 2, V16 |
-| 2 | Sluttid lika med starttid: 0 kr eller nekas? design.md säger 0 kr. (Testprotokollets fråga 1) | Beställaren | beraknaAvgift, X3 |
-| 3 | Är 24:00 ett giltigt klockslag? Provisoriskt nekas det. (Testprotokollets fråga 3) | Beställaren | Tidpunkt, TF26 |
+| 1 | Sluttid lika med starttid: 0 kr eller nekas? design.md säger 0 kr. (Testprotokollets fråga 1) | Beställaren | beraknaAvgift, X3 |
+| 2 | Är 24:00 ett giltigt klockslag? Provisoriskt nekas det. (Testprotokollets fråga 3) | Beställaren | Tidpunkt, TF26 |
+| 3 | Ska design-extern 1.6 få versionsraden "godkänd av PO 2026-12-07"? Rättelsen låg på grenen design-d1, som PO valde att inte slå ihop | PO | design-extern.md rad 4 |
 
-Status 2026-12-06: Ö2 och Ö8 är besvarade (beställarbeslut 4 och 5). Det finns inget dokumenterat svar på frågorna ovan, och Ö10.1 finns inte i bestallarbeslut.docx.
+Status 2026-12-07: Ö2, Ö8 och Ö10.1 är besvarade (beställarbeslut 4, 5 och 9).
 
 ---
 
 ## 6 Kända luckor och nästa steg
 
-**Före Lab 3b (7 dec)**
+**Före Lab 3b (7 dec 23:59), i den här ordningen**
 
-- **ÄB1:** tester, kod, en exempelfil i version 2 och version 2 i README.
-- **TF72:** står som godkänt vid c1a8d51, där flera vyer ännu saknades. Kör om på den färdiga versionen.
-- **Pull requests:** ingen har ett formellt godkännande på GitHub.
-- **Projektdirektivet och ÄB1 (PDF)** finns inte i repot. Bör läggas i docs/.
+1. **Steg 10.5** (lagring och migrering) till Codex. Granska röd och grön fas: kör `npm.cmd test` på båda commitarna, kontrollera att befintliga tester bara fått D1-värden och att alla tester är gröna efteråt.
+2. **Steg 10.6** (gränssnittet för miljöklass och LADD). Uppdraget är inte skrivet.
+3. **PR för `issue-10-K10-ab1`** till main när alla tester är gröna. Uppdatera README med filformat version 2.
+4. **TF72:** PO valde alternativ A 2026-12-07: gruppen kör den manuella granskningen mot aktuell main och fyller i verkligt resultat. Kända avvikelser: knappen Visa tillfällen för ett fordon i V10, V17 utan fält, Visa, T17 och fel, förslagslistor i V11 och V17, F20 för filnamn i ui/ (medveten), LF i sparade filer (PO-beslut). T15 åtgärdades i #8. ÄB1-delarna i 1.6 hör till #10.
+5. **Testprotokollet:** TF79–TF83 och TF102–TF119 körs och fylls i när #10 är klar.
+6. **Projektdirektivet och ÄB1 (PDF)** finns inte i repot. AK8.1, AK8.2, AK9.1 och AK10.a–c är inte avstämda mot direktivet (antagande 7).
+
+**Arbetssätt som TPL lärt sig i projektet**
+
+- PO byter gren samtidigt som TPL arbetar. Kontrollera alltid aktiv gren och ren arbetskopia före varje ändring, och hämta från GitHub innan du granskar.
+- Designer-AI och gruppen laddar ibland upp direkt till main. Kontrollera var en fil faktiskt ligger innan du granskar.
+- Kör vitest från PowerShell. I Git Bash ger vitest felet "failed to find the current suite" (enhetsbokstavens skiftläge).
+- Committa och pusha bara när PO ber om det. Skapa eller föreslå aldrig PR för AI-loggen.
+- `gh` är inte installerat och GitHub-kopplingen fungerar inte; PR:er skapas av PO i webbläsaren.
 
 **Kända avvikelser och luckor (till spårbarhetsmatrisen och slutrapporten)**
 
@@ -216,7 +245,8 @@ Status 2026-12-06: Ö2 och Ö8 är besvarade (beställarbeslut 4 och 5). Det fin
 - **Testtäckning #3:** TF30–TF31 (ogiltiga minuter) provar bara zontyp A.
 - **Zontypregistret:** Zontyp.register är en publik statisk Map som bara model/zontyper.js fyller; står i spänning mot regeln i AGENTS.md om globalt muterbart tillstånd. Zontyp ska alltid importeras från model/zontyper.js.
 - **Testerna i #5** läser exempelfilen relativt arbetskatalogen; npm test måste köras från repots rot. Ändringen gjordes efter röd commit med PO:s godkännande.
-- **Parkeringssystem.js har 225 rader** (riktvärde 100–200 per klass). Dygnsrapporten och obetalda avgifter bryts ut till egna moduler i logic/ som första steg i ÄB1.
+- **Parkeringssystem.js** har 197 rader på issue-10-K10-ab1 efter steg 10.3 och 10.4 (riktvärde 100–200 per klass).
+- **Parkeringstillfalle** kontrollerar `instanceof Laddzon` för El-rabatten. Följer pseudokoden i design.md men binder tillfället till en underklass.
 - **Commit-meddelanden** följer inte alltid mönstret "#nr Kkrav: …".
 
 **Design och gränssnitt**
