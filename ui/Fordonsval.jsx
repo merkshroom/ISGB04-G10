@@ -35,6 +35,12 @@ export default function Fordonsval({ fordon, ogiltigt }) {
     setOppen(false);
   }
 
+  // Utan markerat fordon betyder Enter samma sak som knappen Starta.
+  function skickaFormular(formular) {
+    setOppen(false);
+    formular.requestSubmit();
+  }
+
   function hanteraTangent(event) {
     if (!visas) return;
     if (event.key === 'ArrowDown') setMarkerad(Math.min(markerad + 1, traffar.length - 1));
@@ -42,8 +48,9 @@ export default function Fordonsval({ fordon, ogiltigt }) {
     else if (event.key === 'Escape') setOppen(false);
     else if (event.key === 'Enter') {
       if (markerad >= 0) valj(traffar[markerad]);
+      else skickaFormular(event.currentTarget.form);
     } else return;
-    // Tangenten gäller bara listan: formuläret varken skickas eller avbryts.
+    // Tangenten är hanterad här och ska inte nå formuläret eller webbläsarens standardåtgärd.
     event.preventDefault();
     event.stopPropagation();
   }
