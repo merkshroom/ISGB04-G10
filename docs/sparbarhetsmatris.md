@@ -105,7 +105,7 @@ K7 gäller hur projektet utvecklas och har därför inga egna filer i programmet
 | K6 | Att filnamnet inte är tomt (F20) kontrolleras i ui/, inte i model/. | Medvetet val: filnamnet hör bara till nedladdningen och inte till parkeringsdata. | Ingen. |
 | K5 | En fil med en tom rad före versionsraden godtas, trots att versionen ska stå på första raden. | Inläsningen hoppar över alla tomma rader, även före versionsraden. | Förslag: neka filen med radnummer 1 och lägg till ett testfall. |
 | K7, testprotokoll | TF79–TF83 och TF102–TF119 står som "Ej kört" i testprotokollet v0.16, men de automatiska testerna är gröna. | Protokollet skrevs före koden och har inte fyllts i efteråt. | Gruppen fyller i röd commit, datum och resultat. |
-| AK7.5 | Ingen pull request har ett formellt godkännande på GitHub. | GitHubs granskningsfunktion användes inte. TPL:s granskningar och PO:s beslut står i AI-loggen. | Förslag: kräv ett godkännande på GitHub för kommande pull requests. |
+| AK7.5 | Granskningarna är inte registrerade som godkännanden på GitHub. | En annan medlem än den som körde kodagenten granskade koden före sammanslagning, men GitHubs funktion Approve användes inte. #13 öppnades av granskaren och slogs ihop av den som körde kodagenten. | Kommande pull requests godkänns med Approve på GitHub. |
 | AK7.5 | #6 har ingen egen pull request. Koden kom in via #22. | Grenen för #8 utgick från grenen för #6, och pull requesten för #6 väntade på TF72. | Ingen. Koden är redan sammanslagen, och commitarna för #6 går att följa i historiken. |
 
 ## 3 Testfall till automatiskt test
