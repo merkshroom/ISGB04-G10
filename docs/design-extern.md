@@ -1,12 +1,13 @@
 # Extern designspecifikation – Parkeringsavgifterna (K6)
 
 Projektgrupp G10, ISGB04 Programutveckling, Karlstads universitet, HT 2026
-Version 1.7 (godkänd av PO), 2026-12-07
+Version 1.8 (godkänd av PO), 2026-12-07
 
 **Ändringslogg**
 
 | Version | Datum | Ändring |
 |---|---|---|
+| 1.8 | 2026-12-07 | V11: Fordon och Zon är vallistor utan förval (PO-beslut 2026-12-07), eftersom förslagslistan visades dåligt i webbläsaren. Första alternativet är "Välj fordon" respektive "Välj zon". Fordonen visas som "AAA 111 – beskrivning", sorterade på registreringsnummer, och zonerna som "A1 Torggatan (A)", i samma svenska ordning som zonlistan. Meningarna om skiftläge och fritext i de två fälten är borttagna. F20 visas när inget fordon eller ingen zon är vald. F03 står kvar och visas om logikdelen nekar zonen. F07, F01 och F22 kan inte uppstå från vallistorna, men logikdelen kontrollerar dem fortfarande. Avsnitt 1.3 anger att Fordon och Zon i V11 är vallistor utan förval och att övriga fält för befintliga fordon har en förslagslista. V3: zonkoden visas med versaler i kvitton, listor och vallistan i V11, i stället för i förslagslistan. Registreringsnummer i V17 är oförändrat. |
 | 1.7 | 2026-12-07 | Ö10.1 är besvarad (beställarbeslut 9) och flyttad till de besvarade frågorna i avsnitt 1.4. V16 anger beslutet i stället för det provisoriska PO-beslutet. Version 1.6 godkändes av PO 2026-12-07. Inget i vyerna, texterna eller felkoderna har ändrats. |
 | 1.6 | 2026-12-07 | ÄB1 (#10), PO-beslut 2026-12-04 och beställarbeslut 6–8. V3: Laddzon visas med koden LADD via registret. V6: ny kolumn Miljöklass. V7: vallistan Miljöklass med Övrig förvald. V8: vallistan Miljöklass med fordonets aktuella klass och texten T23 om BB8, och kvittot K15 när miljöklassen ändras. V16: avgiften räknas med fordonets aktuella miljöklass (provisoriskt, Ö10.1). V20: en fil i version 1 räknas om enligt BB6. Avsnitt 1.4 har den nya öppna frågan Ö10.1. Avsnitt 4: Miljöklass i T06 och T08, de nya texterna T23, T24 och K15 och felkoden F24 (ogiltig miljöklass), som också står i felordningen. V19: filen sparas i version 2. K15 visas också när både beskrivningen och miljöklassen ändras. Exempelavgifterna är omräknade med de nya reglerna enligt D1 (PO 2026-12-06): tillfälle 3 och 8 kostar 30 kr i exempeldatan, V10, V12, K08 och B03, Dygnsrapport 2026-11-24 i V18 blir 270 kr i ordningen 2, 1, 5, 8, CCC 333 får 60 kr i V22, och K11 visar tillfälle 3 med 50 kr (tidigare 30 kr). |
 | 1.5 | 2026-12-04 | V2: zonlistan sorteras på zonkod i svensk alfabetisk ordning, med Å, Ä och Ö sist (PO-beslut 2026-12-04). Zontypen visas med sin kod, BOENDE i stället för Boende, i avsnitt 3 (Exempeldata och V2) och i 5.3, och V3 anger att alternativen i Zontyp visas med zontypens kod (PO-beslut 2026-12-04). K8: V10 har fått knappen Visa obetalda avgifter, som öppnar den nya vyn V22 Obetalda avgifter. K9: V18 har fått knappen Exportera CSV med fältet Filnamn och knapparna Exportera och Avbryt. Navigeringsöversikten i avsnitt 2 visar V22. Avsnitt 4 har nya texter i T04, T05 och T08 och de nya id:na T22 och K14 (PO-beslut 2026-12-04). Ö8 är besvarad (beställarbeslut 5) och flyttad till de besvarade frågorna i avsnitt 1.4, och raden under ändringsloggen säger att inga frågor är öppna. Meningen efter exempeldatan i avsnitt 3 säger att tillfälle 6 hör till rapporten för 2026-11-26, och exemplet under V18 visar båda raderna och Summa 120 kr. |
@@ -74,7 +75,7 @@ Därför visas avgift och status alltid tydligt, och det finns inget fält där 
   - Etiketten står ovanför fältet. Formatet visas som platshållartext i fältet, till exempel "ÅÅÅÅ-MM-DD".
   - Den primära knappen står först och **Avbryt** sist.
   - Enter utför den primära knappen och Esc betyder Avbryt.
-- **Fält för befintliga zoner och fordon:** textfält med en förslagslista som visar alla befintliga zoner eller fordon. Användaren kan välja i listan eller skriva fritt.
+- **Fält för befintliga zoner och fordon:** Fordon och Zon i V11 är vallistor utan förval. Övriga fält för befintliga fordon är textfält med en förslagslista som visar alla befintliga fordon. Användaren kan välja i listan eller skriva fritt.
 - **Vid fel:**
   - Formuläret står kvar med det användaren skrivit.
   - Det felaktiga fältet markeras och får fokus.
@@ -209,7 +210,7 @@ Lägg till zon
 
 - **Nås från:** V2, knappen "Lägg till zon". Formuläret visas under zonlistan.
 - **Indata:**
-  - **Zonkod:** textfält. Logikdelen likställer stora och små bokstäver, så "a1" tolkas som "A1". Koden visas sedan alltid med versaler, både i kvitton, listor och förslagslistan.
+  - **Zonkod:** textfält. Logikdelen likställer stora och små bokstäver, så "a1" tolkas som "A1". Koden visas sedan alltid med versaler, både i kvitton, listor och vallistan i V11.
   - **Gatunamn:** textfält.
   - **Zontyp:** vallista med de zontyper som programmet känner till. Listan hämtas från logikdelen, så att framtida zontyper visas utan ändring i gränssnittet. Inget värde är förvalt, och listan visar "Välj zontyp" tills användaren har valt. Alternativen visas med zontypens kod, till exempel A, B och BOENDE, i den ordning logikdelen returnerar dem. Laddzon visas med koden LADD, eftersom listan hämtas från registret.
   - Knapparna **Lägg till** och **Avbryt**.
@@ -315,19 +316,18 @@ Tillfällen                 [Starta tillfälle] [Visa tillfällen för ett fordo
 
 - **Nås från:** V10, knappen "Starta tillfälle".
 - **Indata:**
-  - **Fordon:** registreringsnummer i ett textfält. Förslagslistan visar alla fordon som "AAA 111 – beskrivning".
-  - **Zon:** zonkod i ett textfält. Förslagslistan visar alla zoner som "A1 Torggatan (A)". Logikdelen likställer stora och små bokstäver, så "a1" tolkas som "A1". Koden visas sedan alltid med versaler, både i kvittot och i listan.
+  - **Fordon:** vallista. Första alternativet är "Välj fordon", och därefter kommer alla fordon som "AAA 111 – beskrivning", sorterade på registreringsnummer.
+  - **Zon:** vallista. Första alternativet är "Välj zon", och därefter kommer alla zoner som "A1 Torggatan (A)", i samma svenska ordning som zonlistan.
   - **Startdatum:** ÅÅÅÅ-MM-DD.
   - **Starttid:** HH:MM.
   - Knapparna **Starta** och **Avbryt**.
 - **Utdata:** kvitto K07 med tillfällets nya Nr. Tillfället syns i listan med status Pågående.
 - **Felmeddelanden:**
-  - F07: ogiltigt registreringsnummer.
-  - F01: fordonet finns inte.
-  - F22: ogiltig zonkod, även en kod med bara mellanslag.
-  - F03: zonkoden finns inte.
+  - F20: inget fordon eller ingen zon är vald, eller ett tomt fält.
+  - F03: zonkoden finns inte. Visas om logikdelen nekar zonen.
   - F06: fordonet har redan ett Pågående tillfälle.
-  - F18, F19, F20.
+  - F18, F19.
+  - F07, F01 och F22 kan inte uppstå från vallistorna. Logikdelen kontrollerar dem fortfarande.
 
 ### V12 Hantera tillfälle Nr
 
