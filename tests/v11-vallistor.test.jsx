@@ -4,7 +4,7 @@ import App from '../ui/App.jsx';
 import { Parkeringssystem } from '../logic/Parkeringssystem.js';
 import { Regelfel } from '../model/Regelfel.js';
 import { fyllFordon, fyllZon, oppnaRakneexempel, valjMeny } from './uiTesthjalp.js';
-import { kontrolleraOsparat, datarader } from './radTesthjalp.js';
+import { kontrolleraFaltfel, kontrolleraOsparat, datarader } from './radTesthjalp.js';
 
 afterEach(cleanup);
 
