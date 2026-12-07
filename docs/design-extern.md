@@ -1,7 +1,7 @@
 # Extern designspecifikation – Parkeringsavgifterna (K6)
 
 Projektgrupp G10, ISGB04 Programutveckling, Karlstads universitet, HT 2026
-Version 1.6 (för granskning av PO), 2026-12-07
+Version 1.6, godkänd av PO 2026-12-07
 
 **Ändringslogg**
 
