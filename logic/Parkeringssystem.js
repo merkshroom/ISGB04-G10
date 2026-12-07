@@ -63,12 +63,14 @@ export class Parkeringssystem {
     return zon;
   }
 
-  laggTillFordon(regnr, beskrivning) {
+  laggTillFordon(regnr, beskrivning, miljoklass) {
     const normaliseratRegnr = Fordon.valideraRegnr(regnr);
+    Fordon.valideraBeskrivning(beskrivning);
+    if (miljoklass !== undefined) Fordon.valideraMiljoklass(miljoklass);
     if (this.#fordon.some((fordon) => fordon.regnr === normaliseratRegnr)) {
       throw new Regelfel('F10', { regnr: normaliseratRegnr }, `Fordonet ${normaliseratRegnr} finns redan.`);
     }
-    const fordon = new Fordon(normaliseratRegnr, beskrivning);
+    const fordon = new Fordon(normaliseratRegnr, beskrivning, miljoklass);
     this.#fordon.push(fordon);
     return fordon;
   }
@@ -127,11 +129,13 @@ export class Parkeringssystem {
     return zon;
   }
 
-  andraFordon(regnr, beskrivning) {
+  andraFordon(regnr, beskrivning, miljoklass) {
     Fordon.valideraRegnr(regnr);
     Fordon.valideraBeskrivning(beskrivning);
+    if (miljoklass !== undefined) Fordon.valideraMiljoklass(miljoklass);
     const fordon = this.hamtaFordon(regnr);
     fordon.andraBeskrivning(beskrivning);
+    if (miljoklass !== undefined) fordon.andraMiljoklass(miljoklass);
     return fordon;
   }
 

@@ -3,6 +3,7 @@ import { Tidpunkt } from './Tidpunkt.js';
 import { Fordon } from './Fordon.js';
 import { Zon } from './Zon.js';
 import { Regelfel } from './Regelfel.js';
+import { Laddzon } from './Laddzon.js';
 
 export class Parkeringstillfalle {
   #nr;
@@ -90,7 +91,11 @@ export class Parkeringstillfalle {
       const minuter = (Math.min(sluttid.getTime(), dygnslut.getTime())
         - Math.max(this.#start.getTime(), dygnstart.getTime())) / 60000;
       if (minuter > 0) {
-        summa += this.#zon.zontyp.dygnsavgift(minuter);
+        let dygnsavgift = this.#zon.zontyp.dygnsavgift(minuter);
+        if (this.#zon.zontyp instanceof Laddzon && this.#fordon.miljoklass === 'El') {
+          dygnsavgift *= 0.5;
+        }
+        summa += Math.ceil(dygnsavgift);
       }
       dygnstart = dygnslut;
     }
