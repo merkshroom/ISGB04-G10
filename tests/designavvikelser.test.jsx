@@ -48,6 +48,14 @@ function vallista(etikett) {
   return Array.from(falt.options).map((option) => [option.textContent, option.value]);
 }
 
+function v11Fordonslista() {
+  const falt = screen.getByRole('combobox', { name: 'Fordon' });
+  expect(falt.tagName).toBe('INPUT');
+  fireEvent.focus(falt);
+  return within(screen.getByRole('listbox')).getAllByRole('option')
+    .map((alternativ) => alternativ.textContent);
+}
+
 function kontrolleraTomFordonsvy(regnr) {
   expect(screen.getByRole('heading', { name: 'Tillfällen för EEE 555 – Grön Saab', exact: true })).toBeVisible();
   expect(screen.getByText('Fordonet EEE 555 har inga tillfällen.', { exact: true })).toBeVisible();
@@ -143,16 +151,13 @@ test('test_AK6_1_V17_fran_V6_forifyllt', async () => {
 test('test_AK6_1_forslagslistor_fordon_och_zon', async () => {
   render(<App />);
   await oppnaRakneexempel();
-  const fordon = [
-    ['Välj fordon', ''], ...fordonsforslag().map((text) => [text, text.slice(0, 7)]),
-  ];
   const zoner = [
     ['Välj zon', ''], ['A1 Torggatan (A)', 'A1'], ['B2 Pendlarvägen (B)', 'B2'],
     ['BO Strandvägen (BOENDE)', 'BO'],
   ];
   valjMeny('Tillfällen');
   fireEvent.click(screen.getByRole('button', { name: 'Starta tillfälle' }));
-  expect(vallista('Fordon')).toEqual(fordon);
+  expect(v11Fordonslista()).toEqual(fordonsforslag());
   expect(vallista('Zon')).toEqual(zoner);
   fireEvent.click(screen.getByRole('button', { name: 'Avbryt', exact: true }));
   fireEvent.click(screen.getByRole('button', { name: 'Visa tillfällen för ett fordon', exact: true }));
@@ -169,7 +174,7 @@ test('test_AK6_1_forslagslistor_fordon_och_zon', async () => {
 
   valjMeny('Tillfällen');
   fireEvent.click(screen.getByRole('button', { name: 'Starta tillfälle' }));
-  expect(vallista('Fordon')).toEqual([...fordon, ['EEE 555 – Grön Saab', 'EEE 555']]);
+  expect(v11Fordonslista()).toEqual([...fordonsforslag(), 'EEE 555 – Grön Saab']);
   expect(vallista('Zon')).toEqual([...zoner, ['L1 Laddgatan (LADD)', 'L1']]);
   fireEvent.change(screen.getByLabelText('Fordon'), { target: { value: 'EEE 555' } });
   fireEvent.change(screen.getByLabelText('Zon'), { target: { value: 'L1' } });

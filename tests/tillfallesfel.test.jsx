@@ -24,15 +24,15 @@ test('test_AK6_2_fel_i_granssnittet', async () => {
   const ursprungligaTillfallen = datarader(7);
   expect(ursprungligaTillfallen).toHaveLength(8);
   fireEvent.click(screen.getByRole('button', { name: 'Starta tillfälle' }));
-  expect(screen.getByLabelText('Fordon').tagName).toBe('SELECT');
   expect(screen.getByLabelText('Zon').tagName).toBe('SELECT');
-  fyllFalt('Fordon', '');
+  fyllFalt('Fordon', 'EEE 555');
   fyllFalt('Zon', 'A1');
   fyllFalt('Startdatum', '2026-11-26');
   fyllFalt('Starttid', '10:00');
   fireEvent.click(screen.getByRole('button', { name: 'Starta', exact: true }));
-  kontrolleraFaltfel('Fordon', '', 'Fel: Fordon måste fyllas i.');
-  kontrolleraStartformular('', 'A1');
+  kontrolleraFaltfel('Fordon', 'EEE 555',
+    'Fel: Fordonet EEE 555 finns inte. Lägg till det under Fordon först.');
+  kontrolleraStartformular('EEE 555', 'A1');
   expect(datarader(7)).toEqual(ursprungligaTillfallen);
   fyllFalt('Fordon', 'BBB 222');
   fyllFalt('Zon', '');
