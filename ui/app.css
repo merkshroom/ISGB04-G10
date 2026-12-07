@@ -131,3 +131,38 @@
 .app-skal dd {
   margin: 0;
 }
+
+.fordonsval {
+  position: relative;
+  max-width: 24rem;
+  margin-bottom: 0.75rem;
+}
+
+.app-skal .fordonsval label {
+  margin-bottom: 0;
+}
+
+.fordonsval [role="listbox"] {
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 15rem;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  background: white;
+  border: 1px solid #244e70;
+}
+
+.fordonsval [role="option"] {
+  padding: 0.5rem;
+  cursor: pointer;
+}
+
+.fordonsval [role="option"]:hover,
+.fordonsval [role="option"][aria-selected="true"] {
+  background: #e4edf5;
+}
