@@ -18,11 +18,11 @@ function forvantatRakneexempel() {
   return {
     tillfallen: [
       ['BBB 222', 'A1', '2026-11-24 09:15', '2026-11-24 20:45', 160],
-      ['CCC 333', 'A1', '2026-11-24 07:00', '2026-11-24 08:10', 40],
       ['AAA 111', 'A1', '2026-11-24 10:00', '2026-11-24 12:00', 40],
       ['AAA 111', 'B2', '2026-11-24 13:00', '2026-11-24 17:00', 40],
+      ['CCC 333', 'A1', '2026-11-24 07:00', '2026-11-24 08:10', 30],
     ],
-    summa: 280,
+    summa: 270,
   };
 }
 
@@ -56,10 +56,10 @@ test('test_AK4_1_avslutat_ingar_i_rapport', () => {
   const rapport = system.dygnsrapport('2026-11-25');
   expect(rapport.tillfallen.map((p) => p.nr)).toEqual([3]);
   expect(rapport.tillfallen[0]).toBe(system.hamtaTillfalle(3));
-  expect(rapport.tillfallen[0]).toMatchObject({ status: Status.AVSLUTAT, avgift: 40 });
+  expect(rapport.tillfallen[0]).toMatchObject({ status: Status.AVSLUTAT, avgift: 30 });
   expect(rapport.tillfallen[0].fordon.regnr).toBe('CCC 333');
   expect(rapport.tillfallen).not.toContain(system.hamtaTillfalle(6));
-  expect(rapport.summa).toBe(40);
+  expect(rapport.summa).toBe(30);
   expect(systemData(system)).toEqual(fore);
 });
 

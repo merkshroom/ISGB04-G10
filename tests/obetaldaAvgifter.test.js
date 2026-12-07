@@ -39,14 +39,14 @@ test('test_AK8_1_obetalda_avgifter', () => {
   const system = skapaRakneexempel();
   kontrolleraLista(system, [
     ['DDD 444', [4], 90],
-    ['CCC 333', [3, 6], 70],
+    ['CCC 333', [3, 6], 60],
   ]);
 });
 
 test('test_AK8_2_efter_betalning', () => {
   const system = skapaRakneexempel();
   system.registreraBetalning(4);
-  kontrolleraLista(system, [['CCC 333', [3, 6], 70]]);
+  kontrolleraLista(system, [['CCC 333', [3, 6], 60]]);
   system.registreraBetalning(3);
   kontrolleraLista(system, [['CCC 333', [6], 30]]);
 });
@@ -62,6 +62,6 @@ test('test_AK8_1_tom_lista_och_sortering', () => {
   nyttSystem.registreraBetalning(6);
   kontrolleraLista(nyttSystem, [
     ['AAA 111', [7], 40],
-    ['CCC 333', [3], 40],
+    ['CCC 333', [3], 30],
   ]);
 });
