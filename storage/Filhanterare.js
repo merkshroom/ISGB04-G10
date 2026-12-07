@@ -45,7 +45,7 @@ function tolkaFil(text) {
   const sektioner = ['[ZONER]', '[FORDON]', '[TILLFALLEN]'];
   let sektion = -1;
   rader.forEach((rad, index) => {
-    if (rad.trim() === '') return;
+    if (index > 0 && rad.trim() === '') return;
     try {
       if (!data.version) {
         data.version = kontrolleraVersion(rad);

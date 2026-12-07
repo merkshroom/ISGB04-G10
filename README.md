@@ -72,8 +72,9 @@ data ersätts.
 Zonkoder och registreringsnummer normaliseras även vid inläsning och som
 referenser. Zonkoden `a1` hittar därför `A1`, och `aaa111` hittar `AAA 111`.
 
-Sparade rader avslutas med `\n`. Vid inläsning godtas även `\r\n` och tomma
-rader ignoreras. Radnummer räknas från 1 och inkluderar versionsraden och
+Sparade rader avslutas med `\n`. Versionsraden ska stå på första raden.
+Vid inläsning godtas även `\r\n`, och tomma rader efter versionsraden ignoreras.
+Radnummer räknas från 1 och inkluderar versionsraden och
 tomma rader. Fel anges som `Rad N: orsak`.
 
 Inläsningen nekar saknad eller okänd version, saknade, okända eller
