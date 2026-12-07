@@ -5,16 +5,19 @@ import Startformular from './Startformular.jsx';
 import Avslutsformular from './Avslutsformular.jsx';
 import Tidsrattningsformular from './Tidsrattningsformular.jsx';
 import ObetaldaAvgiftervy from './ObetaldaAvgiftervy.jsx';
+import Fordonstillfallesvy from './Fordonstillfallesvy.jsx';
 import {
   tillfalleStartat, tillfalleAvslutat, betalningRegistrerad, starttidRattad, sluttidAndrad,
 } from './kvittotext.js';
 import { betalningText } from './dialogtext.js';
-import { fordonstillfallenText, tomTillfalleslistaText, visaObetaldaAvgifterText } from './informationstext.js';
+import { tomTillfalleslistaText, visaObetaldaAvgifterText, visaFordonstillfallenText } from './informationstext.js';
 
 export default function Tillfallesomrade({ system, regnr, onAndring, onFel, onRensa, onBekrafta }) {
   const [valtNr, setValtNr] = useState(null);
   const [formular, setFormular] = useState(null);
   const [obetalda, setObetalda] = useState(null);
+  const [fordonsvy, setFordonsvy] = useState(regnr !== null);
+  const [valtRegnr, setValtRegnr] = useState(regnr);
 
   function visaObetalda() {
     try {
@@ -96,16 +99,24 @@ export default function Tillfallesomrade({ system, regnr, onAndring, onFel, onRe
     );
   }
 
-  const tillfallen = regnr === null ? system.tillfallen : system.listaTillfallen(regnr);
-  const rubrik = regnr === null ? 'Tillfällen' : fordonstillfallenText(system.hamtaFordon(regnr));
+  if (fordonsvy) {
+    return <Fordonstillfallesvy system={system} regnr={valtRegnr} onVisa={setValtRegnr}
+      onValj={valjTillfalle} onFel={onFel} onRensa={onRensa}
+      onTillbaka={() => { onRensa(); setFordonsvy(false); }} />;
+  }
+
+  const tillfallen = system.tillfallen;
   return (
     <>
-      <h2>{rubrik}</h2>
-      {regnr === null && tillfallen.length === 0 && <p>{tomTillfalleslistaText()}</p>}
-      <Tillfallesvy tillfallen={tillfallen} fordon={regnr !== null} onValj={valjTillfalle} />
-      {regnr === null && <button type="button" onClick={() => visaFormular('starta')}>Starta tillfälle</button>}
-      {regnr === null && <button type="button" onClick={visaObetalda}>{visaObetaldaAvgifterText()}</button>}
-      {formular === 'starta' && <Startformular onSpara={starta} onFel={onFel}
+      <h2>Tillfällen</h2>
+      <button type="button" onClick={() => visaFormular('starta')}>Starta tillfälle</button>
+      <button type="button" onClick={() => {
+        onRensa(); setFormular(null); setValtRegnr(null); setFordonsvy(true);
+      }}>{visaFordonstillfallenText()}</button>
+      <button type="button" onClick={visaObetalda}>{visaObetaldaAvgifterText()}</button>
+      {tillfallen.length === 0 && <p>{tomTillfalleslistaText()}</p>}
+      <Tillfallesvy tillfallen={tillfallen} onValj={valjTillfalle} />
+      {formular === 'starta' && <Startformular system={system} onSpara={starta} onFel={onFel}
         onAvbryt={() => visaFormular(null)} />}
     </>
   );

@@ -9,6 +9,7 @@ export function useInmatningsformular({ onSpara, onAvbryt, onFel, faltetiketter 
     event.preventDefault();
     try {
       onSpara(Object.fromEntries(new FormData(event.currentTarget)));
+      setFelFalt(null);
     } catch (fel) {
       const falt = faltForFel(fel);
       setFelFalt(falt);

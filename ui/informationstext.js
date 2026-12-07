@@ -2,6 +2,34 @@ export function fordonstillfallenText(fordon) {
   return `Tillfällen för ${fordon.regnr} – ${fordon.beskrivning}`;
 }
 
+export function visaFordonstillfallenText() {
+  return 'Visa tillfällen för ett fordon';
+}
+
+export function fordonstillfallenRubrik() {
+  return 'Tillfällen för ett fordon';
+}
+
+export function registreringsnummerText() {
+  return 'Registreringsnummer';
+}
+
+export function visaFordonText() {
+  return 'Visa';
+}
+
+export function ingaFordonstillfallenText(fordon) {
+  return `Fordonet ${fordon.regnr} har inga tillfällen.`;
+}
+
+export function fordonsforslagText(fordon) {
+  return `${fordon.regnr} – ${fordon.beskrivning}`;
+}
+
+export function zonforslagText(zon) {
+  return `${zon.kod} ${zon.gatunamn} (${zon.zontyp.kod})`;
+}
+
 export function dygnsrapportText(datum) {
   return `Dygnsrapport ${datum}`;
 }
